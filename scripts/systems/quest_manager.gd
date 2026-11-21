@@ -6,6 +6,7 @@ signal current_party_reorganised(party: Array[Hero])
 signal on_quest_accepted(quest: Quest)
 signal on_quest_started(quest: Quest)
 signal on_quest_finished(quest: Quest)
+signal on_quest_reward_claimed(quest: Quest)
 signal on_quest_abandoned(quest: Quest)
 
 var quest_database := load("res://resources/quest_database.tres") as QuestDatabase
@@ -68,6 +69,12 @@ func start_current_quest() -> void:
 	current_party_reorganised.emit(current_party)
 	on_quest_started.emit(quest)
 
+func advance_quest_deadlines() -> void:
+	for quest in accepted_quests:
+		if quest.status == Quest.ACCEPTED and quest.deadline > 0:
+			quest.deadline -= 1
+			quest.progress_changed.emit()
+
 func advance_missions() -> void:
 	for quest: Quest in process_quests.duplicate():
 		quest.remaining_days -= 1
@@ -80,6 +87,21 @@ func advance_missions() -> void:
 				HeroManager.make_hero_available(hero, true)
 			on_quest_finished.emit(quest)
 		quest.progress_changed.emit()
+
+func claim_current_quest_reward() -> void:
+	var quest := current_quest
+	if quest == null or quest.status != Quest.COMPLETED or quest.reward_claimed:
+		return
+
+	var amount := quest.get_completion_reward()
+	if amount <= 0:
+		return
+
+	quest.reward_claimed = true
+	accepted_quests.erase(quest)
+	GameState.gold += amount
+	quest.progress_changed.emit()
+	on_quest_reward_claimed.emit(quest)
 
 func update_available_quests(count: int) -> void:
 	
@@ -98,9 +120,13 @@ func generate_quest() -> Quest:
 	return Quest.new(quest)
 	
 func accept_quest(quest: Quest) -> void:
-	
+	if quest == null or quest.status != Quest.ACCEPTED or quest in accepted_quests:
+		return
+
 	print("Manager accepted: ", quest)
 	accepted_quests.append(quest)
+	if quest.upfront > 0:
+		GameState.gold += quest.upfront
 	on_quest_accepted.emit(quest)
 	
 func get_accepted_quests() -> Array[Quest]: 

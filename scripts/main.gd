@@ -2,6 +2,7 @@ extends Control
 
 @onready var new_quest_info_panel := %NewQuestView as NewQuestView
 @onready var start_button := %StartDayButton
+@onready var gold_label: RichTextLabel = %GoldLabel
 
 var _first_day_pending := true
 
@@ -9,16 +10,15 @@ var _first_day_pending := true
 func _ready() -> void:
 	
 	GameManager.start_new_day()
-	new_quest_info_panel.offers_exhausted.connect(_on_offers_exhausted)
+	GameState.gold_changed.connect(_on_gold_changed)
+	_on_gold_changed(GameState.gold)
+
+func _on_gold_changed(amount: int) -> void:
+	gold_label.text = ": %d" % amount
 
 func _on_button_pressed() -> void:
-	
-	start_button.hide()
 	if not _first_day_pending:
 		GameManager.start_new_day()
 	_first_day_pending = false
-	new_quest_info_panel.try_update_quest()
-
-func _on_offers_exhausted() -> void:
 	start_button.text = "Следующий день"
-	start_button.show()
+	new_quest_info_panel.try_update_quest()

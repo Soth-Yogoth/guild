@@ -7,7 +7,7 @@ func _ready() -> void:
 	title_label = %TitleLabel
 	description_label = %ContentLabel
 	deadline_label = %DeadlineLabel
-		
+
 func _get_drag_data(pos) -> Variant:
 	_click_pending = false
 	var preview_dragable_instance := preview_dragable_scene.instantiate() as QuestPreviewDragged
@@ -30,3 +30,10 @@ func _gui_input(event: InputEvent) -> void:
 	if open_details:
 		accept_event()
 		UiManager.SelectQuest(quest)
+		
+func _refresh_quest_state() -> void:
+	super._refresh_quest_state()
+	match quest.status:
+		Quest.ACCEPTED: %Panel.self_modulate = Color(0.75, 0.5, 0.275, 1.0)
+		Quest.IN_PROGRESS: %Panel.self_modulate = Color(0.5, 0.275, 0.275, 1.0)
+		Quest.COMPLETED: %Panel.self_modulate = Color(0.275, 0.5, 0.275, 1.0)

@@ -10,7 +10,9 @@ func _on_gui_input(event: InputEvent) -> void:
 		finish_animation()
 
 func start_animation() -> void:
-	
+	if tween != null:
+		tween.kill()
+
 	hide_text()
 	
 	tween = create_tween()

@@ -21,10 +21,10 @@ func fill(quest: Quest) -> void:
 	
 	title_label.text = quest.title
 	description_label.text = quest.description
-	deadline_label.text = "Осталось " + str(quest.deadline) + " дня"
 	_refresh_quest_state()
 
 func _refresh_quest_state() -> void:
+	deadline_label.text = "Осталось %d дн." % quest.deadline
 	if status_label == null:
 		return
 

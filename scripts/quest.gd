@@ -11,6 +11,7 @@ var title: String
 var description: String
 var deadline: int
 var completion_time: int
+var upfront: int
 var reward: int
 var status := ACCEPTED
 var assigned_party: Array[Hero]
@@ -20,6 +21,12 @@ var positive_scenario: Array[QuestResult]
 var negative_scenario: Array[QuestResult]
 
 var result: QuestResult
+var reward_claimed := false
+
+func get_completion_reward() -> int:
+	if result == null:
+		return 0
+	return maxi(0, roundi(reward * result.reward_modifier))
 
 func _init(data: QuestData) -> void:
 
@@ -27,6 +34,7 @@ func _init(data: QuestData) -> void:
 	self.description = data.description
 	self.deadline = data.deadline
 	self.completion_time = data.completion_time
+	self.upfront = data.upfront
 	self.reward = data.reward
 	
 	self.positive_scenario = data.positive_scenario

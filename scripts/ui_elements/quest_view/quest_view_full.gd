@@ -5,6 +5,8 @@ signal on_close_button_pressed
 @onready var hero_slots := %HeroSlots as HBoxContainer
 @onready var party_section := hero_slots.get_parent() as HBoxContainer
 @onready var result_description: RichTextLabel = %QuestResultDescription
+@onready var reward_label: Label = %QuestRewardLabel
+@onready var claim_reward_button: Button = %ClaimRewardButton
 
 var start_quest_button: BaseButton
 var chance_preview: RichTextLabel
@@ -23,6 +25,7 @@ func _ready() -> void:
 	chance_preview = %ChancePreviewLabel
 	completion_time_preview = %CompletionTimeLabel
 	start_quest_button.pressed.connect(QuestManager.start_current_quest)
+	claim_reward_button.pressed.connect(QuestManager.claim_current_quest_reward)
 	
 func _on_close_button_pressed() -> void:
 	
@@ -43,6 +46,7 @@ func _refresh_quest_state() -> void:
 	party_section.visible = not is_completed
 	result_description.visible = is_completed
 	result_description.text = _get_result_description() if is_completed else ""
+	_refresh_reward(is_completed)
 
 	if quest.status == Quest.IN_PROGRESS:
 		var index := 0
@@ -52,6 +56,16 @@ func _refresh_quest_state() -> void:
 				slot.show_assignment(assigned_hero, true)
 				index += 1
 	_on_party_reorganised(QuestManager.current_party)
+
+func _refresh_reward(is_completed: bool) -> void:
+	var amount := quest.get_completion_reward() if is_completed else quest.reward
+	claim_reward_button.visible = is_completed and amount > 0 and not quest.reward_claimed
+	if quest.reward_claimed:
+		reward_label.text = "Награда получена: %d" % amount
+	elif is_completed:
+		reward_label.text = "Награда: %d" % amount
+	else:
+		reward_label.text = "Базовая награда: %d" % amount
 
 func _get_result_description() -> String:
 	if quest.result == null:

@@ -52,7 +52,8 @@ layout_mode = 2
 texture = ExtResource("2_o6xl0")
 expand_mode = 2
 
-[node name="RichTextLabel" type="RichTextLabel" parent="VBoxContainer/HBoxContainer/Container" unique_id=64160716]
+[node name="GoldLabel" type="RichTextLabel" parent="VBoxContainer/HBoxContainer/Container" unique_id=64160716]
+unique_name_in_owner = true
 layout_mode = 2
 theme_override_font_sizes/normal_font_size = 28
 text = ": 0"
