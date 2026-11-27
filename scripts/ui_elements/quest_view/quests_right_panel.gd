@@ -7,7 +7,7 @@ func _ready() -> void:
 	
 	var quests = QuestManager.get_accepted_quests()
 	QuestManager.on_quest_accepted.connect(add_quest)
-	QuestManager.on_quest_reward_claimed.connect(remove_quest)
+	QuestManager.on_quest_removed.connect(remove_quest)
 	
 	for quest in quests:
 		add_quest(quest)

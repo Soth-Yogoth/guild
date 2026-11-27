@@ -1,0 +1,68 @@
+[gd_scene format=3 uid="uid://b1e6ir2oi5erd"]
+
+[ext_resource type="Texture2D" uid="uid://c5l0ebqrnpmyp" path="res://assets/img/Tab4warm.png" id="1_rgxe1"]
+[ext_resource type="Texture2D" uid="uid://dpaob7nhxk7lc" path="res://assets/img/UI_elements.png" id="2_citqx"]
+[ext_resource type="Texture2D" uid="uid://cvc5kw3ps8pj3" path="res://assets/img/dungeon_map_full(cut).png" id="3_lt3q0"]
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_l1x2f"]
+texture = ExtResource("1_rgxe1")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_e10ce"]
+texture = ExtResource("2_citqx")
+texture_margin_left = 110.7056
+texture_margin_top = 99.71685
+texture_margin_right = 112.13202
+texture_margin_bottom = 98.765656
+region_rect = Rect2(684.96643, 373.0744, 130, 120)
+
+[node name="Control" type="Control" unique_id=933372790]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="DungeonsTabPanel" type="PanelContainer" parent="." unique_id=1256048581]
+texture_filter = 1
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_styles/panel = SubResource("StyleBoxTexture_l1x2f")
+
+[node name="VBoxContainer" type="VBoxContainer" parent="DungeonsTabPanel" unique_id=925748141]
+layout_mode = 2
+
+[node name="CenterContainer" type="CenterContainer" parent="DungeonsTabPanel/VBoxContainer" unique_id=1581806325]
+custom_minimum_size = Vector2(0, 100)
+layout_mode = 2
+size_flags_vertical = 0
+
+[node name="MarginContainer" type="MarginContainer" parent="DungeonsTabPanel/VBoxContainer" unique_id=1565284037]
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_constants/margin_left = 10
+theme_override_constants/margin_top = 10
+theme_override_constants/margin_right = 10
+theme_override_constants/margin_bottom = 10
+
+[node name="HBoxContainer" type="HBoxContainer" parent="DungeonsTabPanel/VBoxContainer/MarginContainer" unique_id=860279034]
+layout_mode = 2
+
+[node name="PanelContainer" type="PanelContainer" parent="DungeonsTabPanel/VBoxContainer/MarginContainer/HBoxContainer" unique_id=1281709602]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_styles/panel = SubResource("StyleBoxTexture_e10ce")
+
+[node name="TextureRect" type="TextureRect" parent="DungeonsTabPanel/VBoxContainer/MarginContainer/HBoxContainer/PanelContainer" unique_id=2119191914]
+layout_mode = 2
+texture = ExtResource("3_lt3q0")
+expand_mode = 3
+stretch_mode = 3
+
+[node name="VBoxContainer" type="VBoxContainer" parent="DungeonsTabPanel/VBoxContainer/MarginContainer/HBoxContainer" unique_id=2134599896]
+custom_minimum_size = Vector2(400, 0)
+layout_mode = 2

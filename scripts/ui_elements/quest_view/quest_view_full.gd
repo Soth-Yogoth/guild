@@ -25,7 +25,7 @@ func _ready() -> void:
 	chance_preview = %ChancePreviewLabel
 	completion_time_preview = %CompletionTimeLabel
 	start_quest_button.pressed.connect(QuestManager.start_current_quest)
-	claim_reward_button.pressed.connect(QuestManager.claim_current_quest_reward)
+	claim_reward_button.pressed.connect(QuestManager.finalize_current_quest)
 	
 func _on_close_button_pressed() -> void:
 	
@@ -59,7 +59,8 @@ func _refresh_quest_state() -> void:
 
 func _refresh_reward(is_completed: bool) -> void:
 	var amount := quest.get_completion_reward() if is_completed else quest.reward
-	claim_reward_button.visible = is_completed and amount > 0 and not quest.reward_claimed
+	claim_reward_button.visible = is_completed and quest in QuestManager.get_accepted_quests()
+	claim_reward_button.text = "Забрать награду" if amount > 0 else "Завершить"
 	if quest.reward_claimed:
 		reward_label.text = "Награда получена: %d" % amount
 	elif is_completed:

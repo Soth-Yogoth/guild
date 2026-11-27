@@ -6,7 +6,7 @@ signal current_party_reorganised(party: Array[Hero])
 signal on_quest_accepted(quest: Quest)
 signal on_quest_started(quest: Quest)
 signal on_quest_finished(quest: Quest)
-signal on_quest_reward_claimed(quest: Quest)
+signal on_quest_removed(quest: Quest)
 signal on_quest_abandoned(quest: Quest)
 
 var quest_database := load("res://resources/quest_database.tres") as QuestDatabase
@@ -88,20 +88,18 @@ func advance_missions() -> void:
 			on_quest_finished.emit(quest)
 		quest.progress_changed.emit()
 
-func claim_current_quest_reward() -> void:
+func finalize_current_quest() -> void:
 	var quest := current_quest
-	if quest == null or quest.status != Quest.COMPLETED or quest.reward_claimed:
+	if quest == null or quest.status != Quest.COMPLETED or quest not in accepted_quests:
 		return
 
 	var amount := quest.get_completion_reward()
-	if amount <= 0:
-		return
-
-	quest.reward_claimed = true
 	accepted_quests.erase(quest)
-	GameState.gold += amount
+	if amount > 0:
+		quest.reward_claimed = true
+		GameState.gold += amount
 	quest.progress_changed.emit()
-	on_quest_reward_claimed.emit(quest)
+	on_quest_removed.emit(quest)
 
 func update_available_quests(count: int) -> void:
 	

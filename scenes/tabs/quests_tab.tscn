@@ -1,0 +1,40 @@
+[gd_scene format=3 uid="uid://cro8fscte2ukf"]
+
+[ext_resource type="Texture2D" uid="uid://dxkgc44jh5f85" path="res://assets/img/Tab3warm.png" id="1_a1rub"]
+[ext_resource type="Texture2D" uid="uid://dpaob7nhxk7lc" path="res://assets/img/UI_elements.png" id="2_ynukx"]
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_an4w8"]
+texture = ExtResource("1_a1rub")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_asl68"]
+texture = ExtResource("2_ynukx")
+texture_margin_left = 110.7056
+texture_margin_top = 99.71685
+texture_margin_right = 112.13202
+texture_margin_bottom = 98.765656
+region_rect = Rect2(70, 200, 130, 120)
+
+[node name="Control" type="Control" unique_id=1258611793]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="QuestTabPanel" type="PanelContainer" parent="." unique_id=1801050050]
+texture_filter = 1
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_styles/panel = SubResource("StyleBoxTexture_an4w8")
+
+[node name="PanelContainer" type="PanelContainer" parent="." unique_id=1520132540]
+visible = false
+layout_mode = 0
+offset_right = 40.0
+offset_bottom = 40.0
+theme_override_styles/panel = SubResource("StyleBoxTexture_asl68")

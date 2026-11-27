@@ -22,7 +22,7 @@ func fill(quest: Quest) -> void:
 	%QuestDescription.text = quest.description
 	%Deadline.text = "Срок: " + str(quest.deadline) + " дня"
 	%RewardText.text = "Награда: " + str(quest.reward + quest.upfront) \
-		+ " (предоплата " + str(100/(quest.reward + quest.upfront) * quest.upfront) + "%)"
+		+ " (предоплата " + str(100.0/(quest.reward + quest.upfront) * quest.upfront) + "%)"
 	
 	%QuestDescription.start_animation()
 

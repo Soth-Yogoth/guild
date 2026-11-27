@@ -9,8 +9,9 @@
 [ext_resource type="PackedScene" uid="uid://cw27eml1ptyk" path="res://scenes/panels/quests_right_panel.tscn" id="3_sugp2"]
 [ext_resource type="PackedScene" uid="uid://b2x84yplhk7ui" path="res://scenes/panels/heroes_bottom_panel.tscn" id="4_jyhfs"]
 [ext_resource type="PackedScene" uid="uid://da784c0sglvn8" path="res://scenes/panels/hero_details_popup.tscn" id="9_hero_details"]
+[ext_resource type="Texture2D" uid="uid://bj4iupp01hca6" path="res://assets/img/guild_tutorial.png" id="10_tutorial"]
 
-[node name="Control" type="Control" unique_id=709173346]
+[node name="Control2" type="Control" unique_id=709173346]
 layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
@@ -92,5 +93,20 @@ size_flags_vertical = 8
 [node name="HeroDetailsPopup" parent="." unique_id=1845419262 instance=ExtResource("9_hero_details")]
 visible = false
 
+[node name="TutorialOverlay" type="TextureRect" parent="." unique_id=258300515]
+unique_name_in_owner = true
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 0
+texture = ExtResource("10_tutorial")
+expand_mode = 1
+stretch_mode = 5
+
 [connection signal="pressed" from="VBoxContainer/HBoxContainer/StartDayButton" to="." method="_on_button_pressed"]
 [connection signal="on_close_button_pressed" from="VBoxContainer/HBoxContainer2/Workspace/QuestView" to="VBoxContainer/HBoxContainer2/Workspace" method="_on_quest_info_closed"]
+[connection signal="gui_input" from="TutorialOverlay" to="." method="_on_tutorial_overlay_gui_input"]

@@ -1,0 +1,43 @@
+[gd_scene format=3 uid="uid://cdf5n70v7rvhu"]
+
+[ext_resource type="Texture2D" uid="uid://dpaob7nhxk7lc" path="res://assets/img/UI_elements.png" id="1_83aay"]
+[ext_resource type="Texture2D" uid="uid://kev83ir7n3we" path="res://assets/img/buttons/yellow_button_free.png" id="2_rdmol"]
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_asl68"]
+texture = ExtResource("1_83aay")
+texture_margin_left = 17.20237
+texture_margin_top = 16.908401
+texture_margin_right = 17.366152
+texture_margin_bottom = 17.627928
+region_rect = Rect2(859.26337, 535.13635, 81.14209, 83.546265)
+
+[node name="PanelContainer" type="PanelContainer" unique_id=350269151]
+texture_filter = 1
+offset_right = 134.56851
+offset_bottom = 172.53633
+size_flags_horizontal = 0
+size_flags_vertical = 0
+theme_override_styles/panel = SubResource("StyleBoxTexture_asl68")
+
+[node name="VBoxContainer" type="VBoxContainer" parent="." unique_id=848274089]
+layout_mode = 2
+size_flags_vertical = 0
+
+[node name="TextureRect" type="TextureRect" parent="VBoxContainer" unique_id=781959431]
+custom_minimum_size = Vector2(100, 100)
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+texture = ExtResource("2_rdmol")
+expand_mode = 1
+stretch_mode = 4
+
+[node name="RichTextLabel" type="RichTextLabel" parent="VBoxContainer" unique_id=177447741]
+layout_mode = 2
+theme_override_font_sizes/normal_font_size = 12
+bbcode_enabled = true
+text = "Скромное 
+(10[img=16x16]res://assets/img/icons/coin.png[/img]/день)"
+fit_content = true
+autowrap_mode = 0
+horizontal_alignment = 1

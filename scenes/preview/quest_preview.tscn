@@ -32,7 +32,8 @@ mouse_filter = 2
 
 [node name="Panel" type="Panel" parent="." unique_id=539521261]
 unique_name_in_owner = true
-self_modulate = Color(0.78175175, 0.5725548, 0.33360693, 1)
+modulate = Color(4.415934, 4.415934, 4.415934, 1)
+self_modulate = Color(0.75, 0.5, 0.275, 1)
 custom_minimum_size = Vector2(0, 120)
 custom_maximum_size = Vector2(-1, 120)
 layout_mode = 1

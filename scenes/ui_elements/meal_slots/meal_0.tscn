@@ -1,0 +1,9 @@
+[gd_scene format=3 uid="uid://cgxles68n2bta"]
+
+[ext_resource type="PackedScene" uid="uid://cdf5n70v7rvhu" path="res://scenes/ui_elements/expense_slot.tscn" id="1_1eb1s"]
+
+[node name="PanelContainer" unique_id=350269151 instance=ExtResource("1_1eb1s")]
+
+[node name="RichTextLabel" parent="VBoxContainer" parent_id_path=PackedInt32Array(848274089) index="1" unique_id=177447741]
+text = "Без питания
+(0[img=24x24]res://assets/img/icons/coin.png[/img]/день)"

@@ -1,25 +1,26 @@
-[gd_scene format=3]
+[gd_scene format=3 uid="uid://cpagmbpngxelj"]
 
-[ext_resource type="Script" path="res://scripts/ui_elements/hero_view/hero_stats.gd" id="1_stats"]
-[ext_resource type="Texture2D" path="res://assets/img/progress_bar/progress_bar_background.png" id="2_background"]
-[ext_resource type="Texture2D" path="res://assets/img/icons/heart.png" id="3_icon"]
-[ext_resource type="Texture2D" path="res://assets/img/progress_bar/progress_bar_dark_pink.png" id="3_bar"]
-[ext_resource type="Texture2D" path="res://assets/img/icons/sword.png" id="4_icon"]
-[ext_resource type="Texture2D" path="res://assets/img/progress_bar/progress_bar_gold.png" id="4_bar"]
-[ext_resource type="Texture2D" path="res://assets/img/icons/brain.png" id="5_icon"]
-[ext_resource type="Texture2D" path="res://assets/img/progress_bar/progress_bar_indigo.png" id="5_bar"]
-[ext_resource type="Texture2D" path="res://assets/img/icons/clover.png" id="6_icon"]
-[ext_resource type="Texture2D" path="res://assets/img/progress_bar/progress_bar_green.png" id="6_bar"]
+[ext_resource type="Script" uid="uid://vtieny3qn2kr" path="res://scripts/ui_elements/hero_view/hero_stats.gd" id="1_stats"]
+[ext_resource type="Texture2D" uid="uid://c6wxfpxywct4t" path="res://assets/img/progress_bar/progress_bar_background.png" id="2_background"]
+[ext_resource type="Texture2D" uid="uid://bco5y2e2br0g3" path="res://assets/img/progress_bar/progress_bar_dark_pink.png" id="3_bar"]
+[ext_resource type="Texture2D" uid="uid://blhhjopqmn830" path="res://assets/img/icons/heart.png" id="3_icon"]
+[ext_resource type="Texture2D" uid="uid://cj1ihgwurutwh" path="res://assets/img/progress_bar/progress_bar_gold.png" id="4_bar"]
+[ext_resource type="Texture2D" uid="uid://bp6hqnso3g87m" path="res://assets/img/icons/sword.png" id="4_icon"]
+[ext_resource type="Texture2D" uid="uid://h6sipl1xh5ip" path="res://assets/img/progress_bar/progress_bar_indigo.png" id="5_bar"]
+[ext_resource type="Texture2D" uid="uid://8787y3jp5280" path="res://assets/img/icons/brain.png" id="5_icon"]
+[ext_resource type="Texture2D" uid="uid://bou07nd1ocv4x" path="res://assets/img/progress_bar/progress_bar_green.png" id="6_bar"]
+[ext_resource type="Texture2D" uid="uid://cbpdw7mimnb4d" path="res://assets/img/icons/clover.png" id="6_icon"]
 
-[node name="HeroStats" type="VBoxContainer"]
+[node name="HeroStats" type="VBoxContainer" unique_id=1636890719]
+custom_minimum_size = Vector2(120, 0)
 theme_override_constants/separation = 3
 script = ExtResource("1_stats")
 
-[node name="Health" type="HBoxContainer" parent="."]
+[node name="Health" type="HBoxContainer" parent="." unique_id=867145183]
 layout_mode = 2
 theme_override_constants/separation = 4
 
-[node name="Icon" type="TextureRect" parent="Health"]
+[node name="Icon" type="TextureRect" parent="Health" unique_id=1297363509]
 custom_minimum_size = Vector2(20, 20)
 layout_mode = 2
 mouse_filter = 2
@@ -27,7 +28,7 @@ texture = ExtResource("3_icon")
 expand_mode = 1
 stretch_mode = 5
 
-[node name="HealthBar" type="TextureProgressBar" parent="Health"]
+[node name="HealthBar" type="TextureProgressBar" parent="Health" unique_id=27100936]
 unique_name_in_owner = true
 texture_filter = 1
 custom_minimum_size = Vector2(0, 15)
@@ -40,11 +41,11 @@ nine_patch_stretch = true
 texture_under = ExtResource("2_background")
 texture_progress = ExtResource("3_bar")
 
-[node name="Might" type="HBoxContainer" parent="."]
+[node name="Might" type="HBoxContainer" parent="." unique_id=1055256873]
 layout_mode = 2
 theme_override_constants/separation = 4
 
-[node name="Icon" type="TextureRect" parent="Might"]
+[node name="Icon" type="TextureRect" parent="Might" unique_id=796846066]
 custom_minimum_size = Vector2(20, 20)
 layout_mode = 2
 mouse_filter = 2
@@ -52,7 +53,7 @@ texture = ExtResource("4_icon")
 expand_mode = 1
 stretch_mode = 5
 
-[node name="MightBar" type="TextureProgressBar" parent="Might"]
+[node name="MightBar" type="TextureProgressBar" parent="Might" unique_id=2107179582]
 unique_name_in_owner = true
 texture_filter = 1
 custom_minimum_size = Vector2(0, 15)
@@ -65,11 +66,11 @@ nine_patch_stretch = true
 texture_under = ExtResource("2_background")
 texture_progress = ExtResource("4_bar")
 
-[node name="Intelligence" type="HBoxContainer" parent="."]
+[node name="Intelligence" type="HBoxContainer" parent="." unique_id=1935902193]
 layout_mode = 2
 theme_override_constants/separation = 4
 
-[node name="Icon" type="TextureRect" parent="Intelligence"]
+[node name="Icon" type="TextureRect" parent="Intelligence" unique_id=1553802985]
 custom_minimum_size = Vector2(20, 20)
 layout_mode = 2
 mouse_filter = 2
@@ -77,7 +78,7 @@ texture = ExtResource("5_icon")
 expand_mode = 1
 stretch_mode = 5
 
-[node name="IntelligenceBar" type="TextureProgressBar" parent="Intelligence"]
+[node name="IntelligenceBar" type="TextureProgressBar" parent="Intelligence" unique_id=948426437]
 unique_name_in_owner = true
 texture_filter = 1
 custom_minimum_size = Vector2(0, 15)
@@ -90,11 +91,11 @@ nine_patch_stretch = true
 texture_under = ExtResource("2_background")
 texture_progress = ExtResource("5_bar")
 
-[node name="Luck" type="HBoxContainer" parent="."]
+[node name="Luck" type="HBoxContainer" parent="." unique_id=1980656113]
 layout_mode = 2
 theme_override_constants/separation = 4
 
-[node name="Icon" type="TextureRect" parent="Luck"]
+[node name="Icon" type="TextureRect" parent="Luck" unique_id=937454174]
 custom_minimum_size = Vector2(20, 20)
 layout_mode = 2
 mouse_filter = 2
@@ -102,7 +103,7 @@ texture = ExtResource("6_icon")
 expand_mode = 1
 stretch_mode = 5
 
-[node name="LuckBar" type="TextureProgressBar" parent="Luck"]
+[node name="LuckBar" type="TextureProgressBar" parent="Luck" unique_id=1671628550]
 unique_name_in_owner = true
 texture_filter = 1
 custom_minimum_size = Vector2(0, 15)
