@@ -8,7 +8,7 @@
 [ext_resource type="Script" uid="uid://cnt7d63unuyw3" path="res://scripts/ui_elements/workspace.gd" id="2_tefeu"]
 [ext_resource type="PackedScene" uid="uid://cw27eml1ptyk" path="res://scenes/panels/quests_right_panel.tscn" id="3_sugp2"]
 [ext_resource type="PackedScene" uid="uid://b2x84yplhk7ui" path="res://scenes/panels/heroes_bottom_panel.tscn" id="4_jyhfs"]
-[ext_resource type="PackedScene" uid="uid://da784c0sglvn8" path="res://scenes/panels/hero_details_popup.tscn" id="9_hero_details"]
+[ext_resource type="PackedScene" uid="uid://da784c0sglvn8" path="res://scenes/panels/hero_details.tscn" id="9_hero_details"]
 [ext_resource type="Texture2D" uid="uid://bj4iupp01hca6" path="res://assets/img/guild_tutorial.png" id="10_tutorial"]
 
 [node name="Control2" type="Control" unique_id=709173346]

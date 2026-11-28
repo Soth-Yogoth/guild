@@ -1,0 +1,103 @@
+[gd_scene format=3 uid="uid://bxl53vh0gccqx"]
+
+[ext_resource type="Texture2D" uid="uid://dpaob7nhxk7lc" path="res://assets/img/UI_elements.png" id="1_urad5"]
+[ext_resource type="PackedScene" uid="uid://381bmg0cmj7v" path="res://scenes/preview/quest_preview.tscn" id="2_urad5"]
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_asl68"]
+content_margin_left = 20.0
+content_margin_top = 20.0
+content_margin_right = 20.0
+content_margin_bottom = 20.0
+texture = ExtResource("1_urad5")
+texture_margin_left = 16.644508
+texture_margin_top = 16.41888
+texture_margin_right = 16.422009
+texture_margin_bottom = 16.388561
+region_rect = Rect2(863.6154, 203.83087, 80.57776, 82.49588)
+
+[node name="HeroesPanelContainer" type="PanelContainer" unique_id=1442573087]
+custom_minimum_size = Vector2(480, 0)
+anchors_preset = 13
+anchor_left = 0.5
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -16.533258
+offset_right = 16.533258
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_styles/panel = SubResource("StyleBoxTexture_asl68")
+
+[node name="TabContainer" type="TabContainer" parent="." unique_id=1353726719]
+layout_mode = 2
+current_tab = 0
+tab_0/title = "Принято"
+tab_1/title = "Выполняется"
+tab_2/title = "Завершено"
+
+[node name="MarginContainer" type="MarginContainer" parent="TabContainer" unique_id=1928698161]
+layout_mode = 2
+theme_override_constants/margin_left = 10
+theme_override_constants/margin_top = 10
+theme_override_constants/margin_right = 10
+theme_override_constants/margin_bottom = 10
+metadata/_tab_index = 0
+metadata/_tab_name = "Принято"
+
+[node name="AcceptedQuests" type="VBoxContainer" parent="TabContainer/MarginContainer" unique_id=641069670]
+layout_mode = 2
+theme_override_constants/separation = 10
+
+[node name="Control" parent="TabContainer/MarginContainer/AcceptedQuests" unique_id=833948027 instance=ExtResource("2_urad5")]
+layout_mode = 2
+
+[node name="Control2" parent="TabContainer/MarginContainer/AcceptedQuests" unique_id=193608027 instance=ExtResource("2_urad5")]
+layout_mode = 2
+
+[node name="Control3" parent="TabContainer/MarginContainer/AcceptedQuests" unique_id=1975085331 instance=ExtResource("2_urad5")]
+layout_mode = 2
+
+[node name="MarginContainer2" type="MarginContainer" parent="TabContainer" unique_id=854822420]
+visible = false
+layout_mode = 2
+theme_override_constants/margin_left = 10
+theme_override_constants/margin_top = 10
+theme_override_constants/margin_right = 10
+theme_override_constants/margin_bottom = 10
+metadata/_tab_index = 1
+metadata/_tab_name = "Выполняется"
+
+[node name="StartedQuests" type="VBoxContainer" parent="TabContainer/MarginContainer2" unique_id=1451207847]
+layout_mode = 2
+theme_override_constants/separation = 10
+
+[node name="Control" parent="TabContainer/MarginContainer2/StartedQuests" unique_id=1941788066 instance=ExtResource("2_urad5")]
+layout_mode = 2
+
+[node name="Control2" parent="TabContainer/MarginContainer2/StartedQuests" unique_id=122143564 instance=ExtResource("2_urad5")]
+layout_mode = 2
+
+[node name="Control3" parent="TabContainer/MarginContainer2/StartedQuests" unique_id=700017667 instance=ExtResource("2_urad5")]
+layout_mode = 2
+
+[node name="MarginContainer3" type="MarginContainer" parent="TabContainer" unique_id=606158088]
+visible = false
+layout_mode = 2
+theme_override_constants/margin_left = 10
+theme_override_constants/margin_top = 10
+theme_override_constants/margin_right = 10
+theme_override_constants/margin_bottom = 10
+metadata/_tab_index = 2
+metadata/_tab_name = "Завершено"
+
+[node name="CompletedQuests" type="VBoxContainer" parent="TabContainer/MarginContainer3" unique_id=302886072]
+layout_mode = 2
+theme_override_constants/separation = 10
+
+[node name="Control" parent="TabContainer/MarginContainer3/CompletedQuests" unique_id=639075628 instance=ExtResource("2_urad5")]
+layout_mode = 2
+
+[node name="Control2" parent="TabContainer/MarginContainer3/CompletedQuests" unique_id=993569758 instance=ExtResource("2_urad5")]
+layout_mode = 2
+
+[node name="Control3" parent="TabContainer/MarginContainer3/CompletedQuests" unique_id=1721306908 instance=ExtResource("2_urad5")]
+layout_mode = 2

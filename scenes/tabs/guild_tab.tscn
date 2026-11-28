@@ -3,10 +3,11 @@
 [ext_resource type="Texture2D" uid="uid://bk74jmt8x7a2x" path="res://assets/img/Tab1warm.png" id="1_gmn04"]
 [ext_resource type="PackedScene" uid="uid://cgxles68n2bta" path="res://scenes/ui_elements/meal_slots/meal_0.tscn" id="2_k51k2"]
 [ext_resource type="Texture2D" uid="uid://dpaob7nhxk7lc" path="res://assets/img/UI_elements.png" id="2_orakw"]
-[ext_resource type="Texture2D" uid="uid://itg7ff3txt1a" path="res://assets/img/New quest background.png" id="3_dfd1b"]
+[ext_resource type="Texture2D" uid="uid://cf6ryd104h2qk" path="res://assets/img/New quest background.png" id="3_dfd1b"]
 [ext_resource type="PackedScene" uid="uid://b8dua7myx1afl" path="res://scenes/ui_elements/meal_slots/meal_1.tscn" id="3_nl2q5"]
 [ext_resource type="PackedScene" uid="uid://bmhkv56j6bux8" path="res://scenes/ui_elements/meal_slots/meal_3.tscn" id="4_4myp0"]
 [ext_resource type="PackedScene" uid="uid://bp0ldhayvvm2x" path="res://scenes/ui_elements/meal_slots/meal_2.tscn" id="4_nl2q5"]
+[ext_resource type="PackedScene" uid="uid://mih5m0vif8pt" path="res://scenes/view/new_quest_view.tscn" id="8_4myp0"]
 
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_fkss4"]
 texture = ExtResource("1_gmn04")
@@ -45,11 +46,15 @@ corner_radius_bottom_right = 10
 corner_radius_bottom_left = 10
 
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_umcyh"]
+content_margin_left = 0.0
+content_margin_top = 0.0
+content_margin_right = 0.0
+content_margin_bottom = 0.0
 texture = ExtResource("2_orakw")
-texture_margin_left = 110.7056
+texture_margin_left = 100.0
 texture_margin_top = 99.71685
-texture_margin_right = 112.13202
-texture_margin_bottom = 98.765656
+texture_margin_right = 100.0
+texture_margin_bottom = 100.0
 region_rect = Rect2(684.96643, 373.0744, 130, 120)
 
 [node name="Control" type="Control" unique_id=1258611793]
@@ -60,7 +65,7 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 
-[node name="QuestTabPanel" type="PanelContainer" parent="." unique_id=644374987]
+[node name="GuildTabPanel" type="PanelContainer" parent="." unique_id=644374987]
 texture_filter = 1
 layout_mode = 1
 anchors_preset = 15
@@ -70,15 +75,15 @@ grow_horizontal = 2
 grow_vertical = 2
 theme_override_styles/panel = SubResource("StyleBoxTexture_fkss4")
 
-[node name="VBoxContainer" type="VBoxContainer" parent="QuestTabPanel" unique_id=2095098558]
+[node name="VBoxContainer" type="VBoxContainer" parent="GuildTabPanel" unique_id=2095098558]
 layout_mode = 2
 
-[node name="CenterContainer" type="CenterContainer" parent="QuestTabPanel/VBoxContainer" unique_id=796079001]
+[node name="CenterContainer" type="CenterContainer" parent="GuildTabPanel/VBoxContainer" unique_id=796079001]
 custom_minimum_size = Vector2(0, 100)
 layout_mode = 2
 size_flags_vertical = 0
 
-[node name="MarginContainer" type="MarginContainer" parent="QuestTabPanel/VBoxContainer" unique_id=1386707340]
+[node name="MarginContainer" type="MarginContainer" parent="GuildTabPanel/VBoxContainer" unique_id=1386707340]
 layout_mode = 2
 size_flags_vertical = 3
 theme_override_constants/margin_left = 10
@@ -86,43 +91,51 @@ theme_override_constants/margin_top = 10
 theme_override_constants/margin_right = 10
 theme_override_constants/margin_bottom = 10
 
-[node name="HBoxContainer" type="HBoxContainer" parent="QuestTabPanel/VBoxContainer/MarginContainer" unique_id=1997334095]
+[node name="HBoxContainer" type="HBoxContainer" parent="GuildTabPanel/VBoxContainer/MarginContainer" unique_id=1997334095]
 layout_mode = 2
 
-[node name="VBoxContainer" type="VBoxContainer" parent="QuestTabPanel/VBoxContainer/MarginContainer/HBoxContainer" unique_id=1865738032]
+[node name="VBoxContainer" type="VBoxContainer" parent="GuildTabPanel/VBoxContainer/MarginContainer/HBoxContainer" unique_id=1865738032]
 custom_minimum_size = Vector2(400, 0)
 layout_mode = 2
 size_flags_horizontal = 3
 theme_override_constants/separation = 20
 
-[node name="RichTextLabel" type="RichTextLabel" parent="QuestTabPanel/VBoxContainer/MarginContainer/HBoxContainer/VBoxContainer" unique_id=1680455620]
+[node name="RichTextLabel" type="RichTextLabel" parent="GuildTabPanel/VBoxContainer/MarginContainer/HBoxContainer/VBoxContainer" unique_id=1680455620]
 layout_mode = 2
 theme_override_fonts/normal_font = SubResource("FontFile_yexpf")
 theme_override_font_sizes/normal_font_size = 32
 theme_override_styles/normal = SubResource("StyleBoxFlat_fy4tc")
 bbcode_enabled = true
-text = "[img=56x56]res://assets/img/icons/coin.png[/img]: 1000"
+text = "[img=56x56]res://assets/img/icons/coin.png[/img]: 1000 
+"
 fit_content = true
 
-[node name="MealOptionsContainer" type="HBoxContainer" parent="QuestTabPanel/VBoxContainer/MarginContainer/HBoxContainer/VBoxContainer" unique_id=1607964833]
+[node name="RichTextLabel2" type="RichTextLabel" parent="GuildTabPanel/VBoxContainer/MarginContainer/HBoxContainer/VBoxContainer" unique_id=1585527197]
+layout_mode = 2
+theme_override_font_sizes/normal_font_size = 24
+bbcode_enabled = true
+text = "Расходы: 20[img=28x28]res://assets/img/icons/coin.png[/img]/день"
+fit_content = true
+
+[node name="MealOptionsContainer" type="HBoxContainer" parent="GuildTabPanel/VBoxContainer/MarginContainer/HBoxContainer/VBoxContainer" unique_id=1607964833]
 layout_mode = 2
 size_flags_horizontal = 0
 size_flags_vertical = 2
 theme_override_constants/separation = 10
 
-[node name="PanelContainer" parent="QuestTabPanel/VBoxContainer/MarginContainer/HBoxContainer/VBoxContainer/MealOptionsContainer" unique_id=350269151 instance=ExtResource("2_k51k2")]
+[node name="PanelContainer" parent="GuildTabPanel/VBoxContainer/MarginContainer/HBoxContainer/VBoxContainer/MealOptionsContainer" unique_id=350269151 instance=ExtResource("2_k51k2")]
 layout_mode = 2
 
-[node name="PanelContainer2" parent="QuestTabPanel/VBoxContainer/MarginContainer/HBoxContainer/VBoxContainer/MealOptionsContainer" unique_id=245659667 instance=ExtResource("3_nl2q5")]
+[node name="PanelContainer2" parent="GuildTabPanel/VBoxContainer/MarginContainer/HBoxContainer/VBoxContainer/MealOptionsContainer" unique_id=245659667 instance=ExtResource("3_nl2q5")]
 layout_mode = 2
 
-[node name="PanelContainer3" parent="QuestTabPanel/VBoxContainer/MarginContainer/HBoxContainer/VBoxContainer/MealOptionsContainer" unique_id=1872233002 instance=ExtResource("4_nl2q5")]
+[node name="PanelContainer3" parent="GuildTabPanel/VBoxContainer/MarginContainer/HBoxContainer/VBoxContainer/MealOptionsContainer" unique_id=1872233002 instance=ExtResource("4_nl2q5")]
 layout_mode = 2
 
-[node name="PanelContainer4" parent="QuestTabPanel/VBoxContainer/MarginContainer/HBoxContainer/VBoxContainer/MealOptionsContainer" unique_id=450569750 instance=ExtResource("4_4myp0")]
+[node name="PanelContainer4" parent="GuildTabPanel/VBoxContainer/MarginContainer/HBoxContainer/VBoxContainer/MealOptionsContainer" unique_id=450569750 instance=ExtResource("4_4myp0")]
 layout_mode = 2
 
-[node name="PanelContainer" type="PanelContainer" parent="QuestTabPanel/VBoxContainer/MarginContainer/HBoxContainer" unique_id=392339306]
+[node name="PanelContainer" type="PanelContainer" parent="GuildTabPanel/VBoxContainer/MarginContainer/HBoxContainer" unique_id=392339306]
 custom_minimum_size = Vector2(940, 740)
 custom_maximum_size = Vector2(940, 740)
 layout_mode = 2
@@ -130,8 +143,13 @@ size_flags_horizontal = 4
 size_flags_vertical = 0
 theme_override_styles/panel = SubResource("StyleBoxTexture_umcyh")
 
-[node name="TextureRect" type="TextureRect" parent="QuestTabPanel/VBoxContainer/MarginContainer/HBoxContainer/PanelContainer" unique_id=8405]
+[node name="TextureRect" type="TextureRect" parent="GuildTabPanel/VBoxContainer/MarginContainer/HBoxContainer/PanelContainer" unique_id=8405]
 layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
 texture = ExtResource("3_dfd1b")
 expand_mode = 3
 stretch_mode = 3
+
+[node name="NewQuestView" parent="GuildTabPanel/VBoxContainer/MarginContainer/HBoxContainer/PanelContainer" unique_id=1362477642 instance=ExtResource("8_4myp0")]
+layout_mode = 2

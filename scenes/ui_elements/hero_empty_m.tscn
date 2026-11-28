@@ -1,0 +1,35 @@
+[gd_scene format=3 uid="uid://d2q6ix4yhla2h"]
+
+[ext_resource type="Texture2D" uid="uid://dpaob7nhxk7lc" path="res://assets/img/UI_elements.png" id="1_5ghem"]
+[ext_resource type="Texture2D" uid="uid://baf5oxwc5j3bt" path="res://assets/img/plus.png" id="2_vixod"]
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_asl68"]
+texture = ExtResource("1_5ghem")
+texture_margin_left = 8.672933
+texture_margin_top = 8.340983
+texture_margin_right = 7.9924517
+texture_margin_bottom = 8.424263
+region_rect = Rect2(67.76192, 869.8035, 70.29402, 70.45447)
+
+[node name="Control" type="PanelContainer" unique_id=767824839]
+offset_right = 32.6369
+offset_bottom = 33.024536
+size_flags_horizontal = 3
+theme_override_styles/panel = SubResource("StyleBoxTexture_asl68")
+
+[node name="MarginContainer" type="MarginContainer" parent="." unique_id=1529390001]
+layout_mode = 2
+theme_override_constants/margin_left = 2
+theme_override_constants/margin_top = 2
+theme_override_constants/margin_right = 2
+theme_override_constants/margin_bottom = 2
+
+[node name="TextureRect" type="TextureRect" parent="MarginContainer" unique_id=1373352201]
+texture_filter = 1
+custom_minimum_size = Vector2(0, 120)
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+texture = ExtResource("2_vixod")
+expand_mode = 3
+stretch_mode = 4

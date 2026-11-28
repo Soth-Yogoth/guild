@@ -1,6 +1,16 @@
 [gd_scene format=3 uid="uid://381bmg0cmj7v"]
 
 [ext_resource type="Script" uid="uid://dwussc7rmtjad" path="res://scripts/ui_elements/quest_view/quest_preview.gd" id="1_b47ij"]
+[ext_resource type="Texture2D" uid="uid://dpaob7nhxk7lc" path="res://assets/img/UI_elements.png" id="2_66f1k"]
+[ext_resource type="Texture2D" uid="uid://cfhee022r0jyf" path="res://assets/img/buttons/help_button.png" id="3_4wfoy"]
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_asl68"]
+texture = ExtResource("2_66f1k")
+texture_margin_left = 17.703926
+texture_margin_top = 16.655565
+texture_margin_right = 16.655565
+texture_margin_bottom = 16.34713
+region_rect = Rect2(862.1024, 374.02454, 80.50189, 82.04408)
 
 [node name="Control" type="Control" unique_id=833948027]
 custom_minimum_size = Vector2(0, 120)
@@ -15,8 +25,8 @@ grow_vertical = 2
 size_flags_vertical = 0
 script = ExtResource("1_b47ij")
 
-[node name="BackgroundPanel" type="Panel" parent="." unique_id=1041969518]
-visible = false
+[node name="Panel" type="PanelContainer" parent="." unique_id=1763173721]
+unique_name_in_owner = true
 custom_minimum_size = Vector2(0, 120)
 custom_maximum_size = Vector2(-1, 120)
 layout_mode = 1
@@ -29,29 +39,10 @@ offset_bottom = 60.0
 grow_horizontal = 2
 grow_vertical = 2
 mouse_filter = 2
-
-[node name="Panel" type="Panel" parent="." unique_id=539521261]
-unique_name_in_owner = true
-modulate = Color(4.415934, 4.415934, 4.415934, 1)
-self_modulate = Color(0.75, 0.5, 0.275, 1)
-custom_minimum_size = Vector2(0, 120)
-custom_maximum_size = Vector2(-1, 120)
-layout_mode = 1
-anchors_preset = 14
-anchor_top = 0.5
-anchor_right = 1.0
-anchor_bottom = 0.5
-grow_horizontal = 2
-grow_vertical = 2
-mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxTexture_asl68")
 
 [node name="MarginContainer" type="MarginContainer" parent="Panel" unique_id=680696775]
-layout_mode = 1
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-grow_horizontal = 2
-grow_vertical = 2
+layout_mode = 2
 mouse_filter = 2
 theme_override_constants/margin_left = 5
 theme_override_constants/margin_top = 5
@@ -63,14 +54,18 @@ layout_mode = 2
 mouse_filter = 2
 theme_override_constants/separation = 5
 
-[node name="ColorRect" type="ColorRect" parent="Panel/MarginContainer/HBoxContainer" unique_id=101668129]
-custom_minimum_size = Vector2(60, 60)
+[node name="ColorRect" type="TextureRect" parent="Panel/MarginContainer/HBoxContainer" unique_id=1029778043]
 layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
 mouse_filter = 2
+texture = ExtResource("3_4wfoy")
+stretch_mode = 2
 
 [node name="VBoxContainer" type="VBoxContainer" parent="Panel/MarginContainer/HBoxContainer" unique_id=395125021]
 layout_mode = 2
 size_flags_horizontal = 3
+size_flags_vertical = 4
 mouse_filter = 2
 theme_override_constants/separation = 2
 
@@ -79,27 +74,12 @@ unique_name_in_owner = true
 custom_minimum_size = Vector2(0, 20)
 layout_mode = 2
 mouse_filter = 2
-theme_override_font_sizes/normal_font_size = 12
-text = "Картельные сговоры не допускают ситуации, при которой реплицированные с зарубежных источников, современные исследования призывают нас к новым свершениям, которые, в свою очередь, должны быть превращены в посмешище, хотя само их существование приносит несомненную пользу обществу. Противоположная точка зрения подразумевает, что стремящиеся вытеснить традиционное производство, нанотехнологии призывают нас к новым свершениям, которые, в свою очередь, должны быть ассоциативно распределены по отраслям. Банальные, но неопровержимые выводы, а также сторонники тоталитаризма в науке функционально разнесены на независимые элементы."
+theme_override_font_sizes/normal_font_size = 16
+text = "Крысы в подвале"
 scroll_active = false
 scroll_following = true
 autowrap_mode = 0
 autowrap_trim_flags = 0
-visible_characters = 60
-visible_ratio = 0.0955414
-
-[node name="ContentLabel" type="RichTextLabel" parent="Panel/MarginContainer/HBoxContainer/VBoxContainer" unique_id=897726990]
-unique_name_in_owner = true
-custom_minimum_size = Vector2(0, 53)
-custom_maximum_size = Vector2(-1, 53)
-layout_mode = 2
-mouse_filter = 2
-theme_override_font_sizes/normal_font_size = 12
-text = "Картельные сговоры не допускают ситуации, при которой реплицированные с зарубежных источников, современные исследования призывают нас к новым свершениям, которые, в свою очередь, должны быть превращены в посмешище, хотя само их существование приносит несомненную пользу обществу. Противоположная точка зрения подразумевает, что стремящиеся вытеснить традиционное производство, нанотехнологии призывают нас к новым свершениям, которые, в свою очередь, должны быть ассоциативно распределены по отраслям. Банальные, но неопровержимые выводы, а также сторонники тоталитаризма в науке функционально разнесены на независимые элементы."
-scroll_active = false
-visible_characters = 150
-visible_characters_behavior = 1
-visible_ratio = 0.2388535
 
 [node name="DeadlineLabel" type="RichTextLabel" parent="Panel/MarginContainer/HBoxContainer/VBoxContainer" unique_id=788075980]
 unique_name_in_owner = true
@@ -108,10 +88,19 @@ custom_maximum_size = Vector2(-1, 12)
 layout_mode = 2
 mouse_filter = 2
 theme_override_font_sizes/normal_font_size = 10
-text = "Картельные сговоры не допускают ситуации, при которой реплицированные с зарубежных источников, современные исследования призывают нас к новым свершениям, которые, в свою очередь, должны быть превращены в посмешище, хотя само их существование приносит несомненную пользу обществу. Противоположная точка зрения подразумевает, что стремящиеся вытеснить традиционное производство, нанотехнологии призывают нас к новым свершениям, которые, в свою очередь, должны быть ассоциативно распределены по отраслям. Банальные, но неопровержимые выводы, а также сторонники тоталитаризма в науке функционально разнесены на независимые элементы."
+text = "Срок: 3 дня"
 scroll_active = false
-visible_characters = 60
-visible_ratio = 0.0955414
+
+[node name="DeadlineLabel2" type="RichTextLabel" parent="Panel/MarginContainer/HBoxContainer/VBoxContainer" unique_id=1872630597]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 12)
+custom_maximum_size = Vector2(-1, 12)
+layout_mode = 2
+mouse_filter = 2
+theme_override_font_sizes/normal_font_size = 10
+bbcode_enabled = true
+text = "Награда: 300[img=12x12]res://assets/img/icons/coin.png[/img]"
+scroll_active = false
 
 [node name="StatusLabel" type="Label" parent="Panel/MarginContainer/HBoxContainer/VBoxContainer" unique_id=1153323150]
 unique_name_in_owner = true

@@ -1,0 +1,358 @@
+[gd_scene format=3 uid="uid://da784c0sglvn8"]
+
+[ext_resource type="Texture2D" uid="uid://dpaob7nhxk7lc" path="res://assets/img/UI_elements.png" id="1_6o0bg"]
+[ext_resource type="Texture2D" uid="uid://blhhjopqmn830" path="res://assets/img/icons/heart.png" id="2_ucia0"]
+[ext_resource type="Texture2D" uid="uid://c6wxfpxywct4t" path="res://assets/img/progress_bar/progress_bar_background.png" id="3_0wdh0"]
+[ext_resource type="Texture2D" uid="uid://yk2xvebliv2e" path="res://assets/img/portrets/female_portret.png" id="3_hvn2w"]
+[ext_resource type="Texture2D" uid="uid://bco5y2e2br0g3" path="res://assets/img/progress_bar/progress_bar_dark_pink.png" id="4_ujgnp"]
+[ext_resource type="Texture2D" uid="uid://beeo4h7mvcxh0" path="res://assets/img/icons/power_icon_b.png" id="5_0wdh0"]
+[ext_resource type="Script" uid="uid://vtieny3qn2kr" path="res://scripts/ui_elements/hero_view/hero_stats.gd" id="5_plr3k"]
+[ext_resource type="Texture2D" uid="uid://bp6hqnso3g87m" path="res://assets/img/icons/sword.png" id="6_tdcjb"]
+[ext_resource type="Texture2D" uid="uid://0ekb8p20hnul" path="res://assets/img/progress_bar/long_progress_bar_backgorund.png" id="6_ujgnp"]
+[ext_resource type="Texture2D" uid="uid://cj1ihgwurutwh" path="res://assets/img/progress_bar/progress_bar_gold.png" id="7_6o0bg"]
+[ext_resource type="Texture2D" uid="uid://8787y3jp5280" path="res://assets/img/icons/brain.png" id="8_hvn2w"]
+[ext_resource type="Texture2D" uid="uid://da5us377tv7tt" path="res://assets/img/progress_bar/progress_bar_blue.png" id="8_r54fc"]
+[ext_resource type="Texture2D" uid="uid://h6sipl1xh5ip" path="res://assets/img/progress_bar/progress_bar_indigo.png" id="9_r54fc"]
+[ext_resource type="Texture2D" uid="uid://de5bq4s2xpxtj" path="res://assets/img/progress_bar/long_progress_bar_soft_yellow.png" id="9_x2dxq"]
+[ext_resource type="Texture2D" uid="uid://cbpdw7mimnb4d" path="res://assets/img/icons/clover.png" id="10_x2dxq"]
+[ext_resource type="Texture2D" uid="uid://bou07nd1ocv4x" path="res://assets/img/progress_bar/progress_bar_green.png" id="11_u8wom"]
+[ext_resource type="PackedScene" uid="uid://dc2d46w1xouy0" path="res://scenes/ui_elements/trait.tscn" id="18_r54fc"]
+[ext_resource type="Texture2D" uid="uid://bs0w7jexpb27o" path="res://assets/img/buttons/close_button.png" id="20_u8wom"]
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_asl68"]
+texture = ExtResource("1_6o0bg")
+texture_margin_left = 16.585234
+texture_margin_top = 15.380135
+texture_margin_right = 16.0911
+texture_margin_bottom = 16.334396
+region_rect = Rect2(684.3221, 703.6258, 128.62775, 118.38104)
+
+[node name="Margin" type="MarginContainer" unique_id=430935948]
+offset_left = 16.46861
+offset_top = 16.367172
+offset_right = 463.6866
+offset_bottom = 883.56775
+size_flags_vertical = 3
+theme_override_constants/margin_left = 20
+theme_override_constants/margin_top = 20
+theme_override_constants/margin_right = 20
+theme_override_constants/margin_bottom = 20
+
+[node name="HeroContainer" type="VBoxContainer" parent="." unique_id=84690090]
+layout_mode = 2
+
+[node name="Info" type="VBoxContainer" parent="HeroContainer" unique_id=38550310]
+layout_mode = 2
+theme_override_constants/separation = 20
+
+[node name="InfoContainer" type="HBoxContainer" parent="HeroContainer/Info" unique_id=952027196]
+layout_mode = 2
+size_flags_horizontal = 0
+theme_override_constants/separation = 10
+
+[node name="ColorRect" type="TextureRect" parent="HeroContainer/Info/InfoContainer" unique_id=882664188]
+texture_filter = 1
+custom_minimum_size = Vector2(120, 160)
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+texture = ExtResource("3_hvn2w")
+expand_mode = 3
+stretch_mode = 4
+
+[node name="VBoxContainer" type="VBoxContainer" parent="HeroContainer/Info/InfoContainer" unique_id=937445366]
+layout_mode = 2
+size_flags_horizontal = 2
+size_flags_vertical = 4
+theme_override_constants/separation = 10
+
+[node name="RichTextLabel" type="RichTextLabel" parent="HeroContainer/Info/InfoContainer/VBoxContainer" unique_id=1621612904]
+layout_mode = 2
+text = "Имя"
+fit_content = true
+
+[node name="RichTextLabel2" type="RichTextLabel" parent="HeroContainer/Info/InfoContainer/VBoxContainer" unique_id=602935309]
+layout_mode = 2
+theme_override_font_sizes/normal_font_size = 12
+text = "Раса: человек"
+fit_content = true
+
+[node name="Health" type="HBoxContainer" parent="HeroContainer/Info/InfoContainer/VBoxContainer" unique_id=867145183]
+layout_mode = 2
+theme_override_constants/separation = 4
+
+[node name="Icon" type="TextureRect" parent="HeroContainer/Info/InfoContainer/VBoxContainer/Health" unique_id=1297363509]
+texture_filter = 1
+custom_minimum_size = Vector2(20, 20)
+layout_mode = 2
+mouse_filter = 2
+texture = ExtResource("2_ucia0")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="HealthBar" type="TextureProgressBar" parent="HeroContainer/Info/InfoContainer/VBoxContainer/Health" unique_id=27100936]
+unique_name_in_owner = true
+texture_filter = 1
+custom_minimum_size = Vector2(140, 20)
+layout_mode = 2
+size_flags_vertical = 4
+tooltip_text = "Здоровье"
+max_value = 8.0
+value = 7.0
+nine_patch_stretch = true
+texture_under = ExtResource("3_0wdh0")
+texture_progress = ExtResource("4_ujgnp")
+
+[node name="Energy" type="HBoxContainer" parent="HeroContainer/Info/InfoContainer/VBoxContainer" unique_id=219369036]
+layout_mode = 2
+theme_override_constants/separation = 4
+
+[node name="Icon" type="TextureRect" parent="HeroContainer/Info/InfoContainer/VBoxContainer/Energy" unique_id=1305255303]
+texture_filter = 1
+custom_minimum_size = Vector2(20, 20)
+layout_mode = 2
+mouse_filter = 2
+texture = ExtResource("5_0wdh0")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="EnergyBar" type="TextureProgressBar" parent="HeroContainer/Info/InfoContainer/VBoxContainer/Energy" unique_id=861743139]
+texture_filter = 1
+custom_minimum_size = Vector2(140, 20)
+layout_mode = 2
+size_flags_vertical = 4
+tooltip_text = "Здоровье"
+max_value = 8.0
+value = 6.0
+nine_patch_stretch = true
+texture_under = ExtResource("3_0wdh0")
+texture_progress = ExtResource("8_r54fc")
+
+[node name="HeroLvLInfo" type="HBoxContainer" parent="HeroContainer/Info" unique_id=280830747]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 0
+
+[node name="RichTextLabel" type="RichTextLabel" parent="HeroContainer/Info/HeroLvLInfo" unique_id=850446377]
+layout_mode = 2
+size_flags_horizontal = 2
+size_flags_vertical = 4
+text = "LvL.: 1"
+fit_content = true
+autowrap_mode = 0
+
+[node name="TextureProgressBar" type="TextureProgressBar" parent="HeroContainer/Info/HeroLvLInfo" unique_id=370270822]
+texture_filter = 1
+custom_minimum_size = Vector2(240, 0)
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 4
+value = 10.0
+nine_patch_stretch = true
+stretch_margin_left = 20
+stretch_margin_top = 10
+stretch_margin_right = 40
+stretch_margin_bottom = 10
+texture_under = ExtResource("6_ujgnp")
+texture_progress = ExtResource("9_x2dxq")
+
+[node name="StatusLabel" type="RichTextLabel" parent="HeroContainer/Info" unique_id=1688322346]
+layout_mode = 2
+text = "Статус: отдыхает"
+fit_content = true
+
+[node name="HeroStats" type="VBoxContainer" parent="HeroContainer/Info" unique_id=844658425]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(120, 0)
+layout_mode = 2
+size_flags_horizontal = 0
+size_flags_vertical = 4
+theme_override_constants/separation = 10
+script = ExtResource("5_plr3k")
+
+[node name="StatsLabel" type="RichTextLabel" parent="HeroContainer/Info/HeroStats" unique_id=1068053604]
+layout_mode = 2
+text = "Характеристики:"
+fit_content = true
+autowrap_mode = 0
+
+[node name="Might" type="HBoxContainer" parent="HeroContainer/Info/HeroStats" unique_id=1055256873]
+layout_mode = 2
+theme_override_constants/separation = 4
+
+[node name="Icon" type="TextureRect" parent="HeroContainer/Info/HeroStats/Might" unique_id=796846066]
+custom_minimum_size = Vector2(20, 20)
+layout_mode = 2
+mouse_filter = 2
+texture = ExtResource("6_tdcjb")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="MightBar" type="TextureProgressBar" parent="HeroContainer/Info/HeroStats/Might" unique_id=2107179582]
+unique_name_in_owner = true
+texture_filter = 1
+custom_minimum_size = Vector2(140, 20)
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 4
+tooltip_text = "Мощь"
+max_value = 8.0
+value = 1.0
+nine_patch_stretch = true
+texture_under = ExtResource("3_0wdh0")
+texture_progress = ExtResource("7_6o0bg")
+
+[node name="Intelligence" type="HBoxContainer" parent="HeroContainer/Info/HeroStats" unique_id=1935902193]
+layout_mode = 2
+theme_override_constants/separation = 4
+
+[node name="Icon" type="TextureRect" parent="HeroContainer/Info/HeroStats/Intelligence" unique_id=1553802985]
+custom_minimum_size = Vector2(20, 20)
+layout_mode = 2
+mouse_filter = 2
+texture = ExtResource("8_hvn2w")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="IntelligenceBar" type="TextureProgressBar" parent="HeroContainer/Info/HeroStats/Intelligence" unique_id=948426437]
+unique_name_in_owner = true
+texture_filter = 1
+custom_minimum_size = Vector2(140, 20)
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 4
+tooltip_text = "Интеллект"
+max_value = 8.0
+value = 1.0
+nine_patch_stretch = true
+texture_under = ExtResource("3_0wdh0")
+texture_progress = ExtResource("9_r54fc")
+
+[node name="Luck" type="HBoxContainer" parent="HeroContainer/Info/HeroStats" unique_id=1980656113]
+layout_mode = 2
+theme_override_constants/separation = 4
+
+[node name="Icon" type="TextureRect" parent="HeroContainer/Info/HeroStats/Luck" unique_id=937454174]
+custom_minimum_size = Vector2(20, 20)
+layout_mode = 2
+mouse_filter = 2
+texture = ExtResource("10_x2dxq")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="LuckBar" type="TextureProgressBar" parent="HeroContainer/Info/HeroStats/Luck" unique_id=1671628550]
+unique_name_in_owner = true
+texture_filter = 1
+custom_minimum_size = Vector2(140, 20)
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 4
+tooltip_text = "Удача"
+max_value = 8.0
+value = 1.0
+nine_patch_stretch = true
+texture_under = ExtResource("3_0wdh0")
+texture_progress = ExtResource("11_u8wom")
+
+[node name="HeroTraits" type="VBoxContainer" parent="HeroContainer/Info" unique_id=1351146135]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(120, 0)
+layout_mode = 2
+size_flags_vertical = 4
+theme_override_constants/separation = 10
+script = ExtResource("5_plr3k")
+
+[node name="TraitsLabel" type="RichTextLabel" parent="HeroContainer/Info/HeroTraits" unique_id=163639067]
+layout_mode = 2
+text = "Черты и навыки:"
+fit_content = true
+autowrap_mode = 0
+
+[node name="GridContainer" type="GridContainer" parent="HeroContainer/Info/HeroTraits" unique_id=1230425222]
+layout_mode = 2
+columns = 2
+
+[node name="Control" parent="HeroContainer/Info/HeroTraits/GridContainer" unique_id=1153238161 instance=ExtResource("18_r54fc")]
+layout_mode = 2
+
+[node name="Control2" parent="HeroContainer/Info/HeroTraits/GridContainer" unique_id=1948091604 instance=ExtResource("18_r54fc")]
+layout_mode = 2
+
+[node name="Control3" parent="HeroContainer/Info/HeroTraits/GridContainer" unique_id=2139768480 instance=ExtResource("18_r54fc")]
+layout_mode = 2
+
+[node name="Control4" parent="HeroContainer/Info/HeroTraits/GridContainer" unique_id=1167172112 instance=ExtResource("18_r54fc")]
+layout_mode = 2
+
+[node name="ActionContainer" type="HBoxContainer" parent="HeroContainer" unique_id=922580055]
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 3
+theme_override_constants/separation = 20
+alignment = 2
+
+[node name="TrainButton" type="Button" parent="HeroContainer/ActionContainer" unique_id=683058908]
+custom_minimum_size = Vector2(140, 50)
+layout_mode = 2
+size_flags_vertical = 8
+theme_override_styles/normal = SubResource("StyleBoxTexture_asl68")
+
+[node name="VBoxContainer" type="VBoxContainer" parent="HeroContainer/ActionContainer/TrainButton" unique_id=126600147]
+layout_mode = 0
+offset_left = 10.0
+offset_top = 9.0
+offset_right = 130.0
+offset_bottom = 40.0
+size_flags_horizontal = 4
+size_flags_vertical = 4
+
+[node name="RichTextLabel" type="RichTextLabel" parent="HeroContainer/ActionContainer/TrainButton/VBoxContainer" unique_id=909869461]
+layout_mode = 2
+size_flags_horizontal = 0
+text = "Тренировка"
+fit_content = true
+autowrap_mode = 0
+
+[node name="RichTextLabel2" type="RichTextLabel" parent="HeroContainer/ActionContainer/TrainButton/VBoxContainer" unique_id=1133759568]
+layout_mode = 2
+size_flags_horizontal = 0
+theme_override_font_sizes/normal_font_size = 10
+text = "+1 к Силе"
+fit_content = true
+autowrap_mode = 0
+
+[node name="LearnButton" type="Button" parent="HeroContainer/ActionContainer" unique_id=853920002]
+custom_minimum_size = Vector2(140, 50)
+layout_mode = 2
+size_flags_vertical = 8
+theme_override_styles/normal = SubResource("StyleBoxTexture_asl68")
+
+[node name="VBoxContainer" type="VBoxContainer" parent="HeroContainer/ActionContainer/LearnButton" unique_id=310446536]
+layout_mode = 0
+offset_left = 10.0
+offset_top = 9.0
+offset_right = 130.0
+offset_bottom = 40.0
+size_flags_horizontal = 4
+size_flags_vertical = 4
+
+[node name="RichTextLabel" type="RichTextLabel" parent="HeroContainer/ActionContainer/LearnButton/VBoxContainer" unique_id=1668630929]
+layout_mode = 2
+size_flags_horizontal = 0
+text = "Обучение"
+fit_content = true
+autowrap_mode = 0
+
+[node name="RichTextLabel2" type="RichTextLabel" parent="HeroContainer/ActionContainer/LearnButton/VBoxContainer" unique_id=168053248]
+layout_mode = 2
+size_flags_horizontal = 0
+theme_override_font_sizes/normal_font_size = 10
+text = "+1 к Интеллекту"
+fit_content = true
+autowrap_mode = 0
+
+[node name="TextureButton2" type="TextureButton" parent="HeroContainer/ActionContainer" unique_id=509612565]
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 8
+texture_normal = ExtResource("20_u8wom")

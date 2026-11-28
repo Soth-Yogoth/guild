@@ -4,8 +4,8 @@
 [ext_resource type="PackedScene" uid="uid://bsork0adkuki1" path="res://scenes/preview/hero_preview.tscn" id="2_yfwk3"]
 
 [node name="Control" type="Control" unique_id=2110942247]
-custom_minimum_size = Vector2(150, 200)
-custom_maximum_size = Vector2(150, 200)
+custom_minimum_size = Vector2(120, 160)
+custom_maximum_size = Vector2(120, 160)
 layout_mode = 3
 anchors_preset = 13
 anchor_left = 0.5

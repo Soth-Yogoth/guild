@@ -1,9 +1,22 @@
 [gd_scene format=3 uid="uid://bcrqwml6t2317"]
 
 [ext_resource type="Texture2D" uid="uid://cgjwcllplfvvd" path="res://assets/img/Tab2warm.png" id="1_4n3y8"]
+[ext_resource type="PackedScene" uid="uid://cgtjmomfdwnvo" path="res://scenes/ui_elements/hero_view_m.tscn" id="2_bm2a5"]
+[ext_resource type="PackedScene" uid="uid://da784c0sglvn8" path="res://scenes/panels/hero_details.tscn" id="2_cjt88"]
+[ext_resource type="PackedScene" uid="uid://d2q6ix4yhla2h" path="res://scenes/ui_elements/hero_empty_m.tscn" id="3_ee6qt"]
+[ext_resource type="Texture2D" uid="uid://dpaob7nhxk7lc" path="res://assets/img/UI_elements.png" id="4_bm2a5"]
+[ext_resource type="PackedScene" uid="uid://dqu4ll7c6wnki" path="res://scenes/panels/hero_details_hiring.tscn" id="5_ee6qt"]
 
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_3sre1"]
 texture = ExtResource("1_4n3y8")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_plr3k"]
+texture = ExtResource("4_bm2a5")
+texture_margin_left = 16.46861
+texture_margin_top = 16.367172
+texture_margin_right = 16.313385
+texture_margin_bottom = 16.432299
+region_rect = Rect2(545.6695, 535.86725, 80.47693, 82.22418)
 
 [node name="Control" type="Control" unique_id=857794431]
 layout_mode = 3
@@ -22,3 +35,63 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 theme_override_styles/panel = SubResource("StyleBoxTexture_3sre1")
+
+[node name="VBoxContainer" type="VBoxContainer" parent="HeroesTabPanel" unique_id=1696661575]
+layout_mode = 2
+
+[node name="CenterContainer" type="CenterContainer" parent="HeroesTabPanel/VBoxContainer" unique_id=1045265409]
+custom_minimum_size = Vector2(0, 100)
+layout_mode = 2
+size_flags_vertical = 0
+
+[node name="MarginContainer" type="MarginContainer" parent="HeroesTabPanel/VBoxContainer" unique_id=1436300679]
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_constants/margin_left = 10
+theme_override_constants/margin_top = 10
+theme_override_constants/margin_right = 10
+theme_override_constants/margin_bottom = 10
+
+[node name="HBoxContainer" type="HBoxContainer" parent="HeroesTabPanel/VBoxContainer/MarginContainer" unique_id=115836219]
+layout_mode = 2
+
+[node name="VBoxContainer" type="VBoxContainer" parent="HeroesTabPanel/VBoxContainer/MarginContainer/HBoxContainer" unique_id=1710963647]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="RichTextLabel" type="RichTextLabel" parent="HeroesTabPanel/VBoxContainer/MarginContainer/HBoxContainer/VBoxContainer" unique_id=949746920]
+layout_mode = 2
+theme_override_font_sizes/normal_font_size = 24
+text = "Герои:"
+fit_content = true
+
+[node name="GridContainer" type="GridContainer" parent="HeroesTabPanel/VBoxContainer/MarginContainer/HBoxContainer/VBoxContainer" unique_id=965497115]
+layout_mode = 2
+theme_override_constants/h_separation = 10
+theme_override_constants/v_separation = 10
+columns = 3
+
+[node name="Control" parent="HeroesTabPanel/VBoxContainer/MarginContainer/HBoxContainer/VBoxContainer/GridContainer" unique_id=767824839 instance=ExtResource("2_bm2a5")]
+layout_mode = 2
+
+[node name="Control2" parent="HeroesTabPanel/VBoxContainer/MarginContainer/HBoxContainer/VBoxContainer/GridContainer" unique_id=2064206560 instance=ExtResource("3_ee6qt")]
+layout_mode = 2
+
+[node name="HeroDetails" type="PanelContainer" parent="HeroesTabPanel/VBoxContainer/MarginContainer/HBoxContainer" unique_id=31889757]
+custom_minimum_size = Vector2(480, 0)
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxTexture_plr3k")
+
+[node name="Margin" parent="HeroesTabPanel/VBoxContainer/MarginContainer/HBoxContainer/HeroDetails" unique_id=430935948 instance=ExtResource("2_cjt88")]
+visible = false
+layout_mode = 2
+
+[node name="HiringHeroInfo" parent="HeroesTabPanel/VBoxContainer/MarginContainer/HBoxContainer/HeroDetails" unique_id=1025903997 instance=ExtResource("5_ee6qt")]
+visible = false
+layout_mode = 2
+
+[node name="RichTextLabel" type="RichTextLabel" parent="HeroesTabPanel/VBoxContainer/MarginContainer/HBoxContainer/HeroDetails" unique_id=1745693992]
+layout_mode = 2
+text = "Нажми или перетащи героя сюда, чтобы увидеть подробную информацию о нём"
+horizontal_alignment = 1
+vertical_alignment = 1

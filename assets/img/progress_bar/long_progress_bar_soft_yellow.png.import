@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://fx6jlh8ywkl5"
-path="res://.godot/imported/dungeon_map_full(cut).png-08c237665aea93af854c45c82c6418cb.ctex"
+uid="uid://de5bq4s2xpxtj"
+path="res://.godot/imported/long_progress_bar_soft_yellow.png-004c364fa55c77551b4456102c2ba980.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/dungeon_map_full(cut).png"
-dest_files=["res://.godot/imported/dungeon_map_full(cut).png-08c237665aea93af854c45c82c6418cb.ctex"]
+source_file="res://assets/img/progress_bar/long_progress_bar_soft_yellow.png"
+dest_files=["res://.godot/imported/long_progress_bar_soft_yellow.png-004c364fa55c77551b4456102c2ba980.ctex"]
 
 [params]
 

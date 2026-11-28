@@ -1,0 +1,52 @@
+[gd_scene format=3 uid="uid://bjreqx4vxnkhw"]
+
+[ext_resource type="Texture2D" uid="uid://dpaob7nhxk7lc" path="res://assets/img/UI_elements.png" id="1_d3qbx"]
+[ext_resource type="PackedScene" uid="uid://cgtjmomfdwnvo" path="res://scenes/ui_elements/hero_view_m.tscn" id="2_20jmq"]
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_asl68"]
+content_margin_left = 20.0
+content_margin_top = 20.0
+content_margin_right = 20.0
+content_margin_bottom = 20.0
+texture = ExtResource("1_d3qbx")
+texture_margin_left = 16.644508
+texture_margin_top = 16.41888
+texture_margin_right = 16.422009
+texture_margin_bottom = 16.388561
+region_rect = Rect2(863.6154, 203.83087, 80.57776, 82.49588)
+
+[node name="HeroesPanelContainer" type="PanelContainer" unique_id=1442573087]
+custom_minimum_size = Vector2(400, 0)
+anchors_preset = 13
+anchor_left = 0.5
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -16.533258
+offset_right = 16.533258
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_styles/panel = SubResource("StyleBoxTexture_asl68")
+
+[node name="VBoxContainer2" type="VBoxContainer" parent="." unique_id=641069670]
+layout_mode = 2
+theme_override_constants/separation = 20
+
+[node name="RichTextLabel" type="RichTextLabel" parent="VBoxContainer2" unique_id=1789039568]
+layout_mode = 2
+theme_override_font_sizes/normal_font_size = 24
+text = "Свободные герои"
+fit_content = true
+horizontal_alignment = 1
+
+[node name="VBoxContainer" type="VBoxContainer" parent="VBoxContainer2" unique_id=470548795]
+layout_mode = 2
+theme_override_constants/separation = 10
+
+[node name="Control" parent="VBoxContainer2/VBoxContainer" unique_id=767824839 instance=ExtResource("2_20jmq")]
+layout_mode = 2
+
+[node name="Control2" parent="VBoxContainer2/VBoxContainer" unique_id=1339367731 instance=ExtResource("2_20jmq")]
+layout_mode = 2
+
+[node name="Control3" parent="VBoxContainer2/VBoxContainer" unique_id=1864934315 instance=ExtResource("2_20jmq")]
+layout_mode = 2

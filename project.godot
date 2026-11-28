@@ -33,6 +33,10 @@ window/size/viewport_height=900
 
 project/assembly_name="guild"
 
+[gui]
+
+theme/custom_font="uid://hvw2dt8crvbi"
+
 [physics]
 
 3d/physics_engine="Jolt Physics"
