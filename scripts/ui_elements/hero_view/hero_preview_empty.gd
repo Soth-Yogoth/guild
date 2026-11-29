@@ -1,34 +1,49 @@
 class_name QuestHeroSlot extends Control
 
+@export var is_dungeon_slot := false
+
 @onready var hero_preview := %HeroPreview as HeroPreview
 
 var hero: Hero
 var _read_only := false
 
-func _can_drop_data(pos, data) -> bool:
-	var quest := QuestManager.current_quest
-	if _read_only or quest == null or quest.status != Quest.ACCEPTED:
+func _can_drop_data(_position: Vector2, data: Variant) -> bool:
+	if _read_only:
 		return false
-	if data is Hero:
-		return data not in QuestManager.current_party and not QuestManager.is_hero_on_mission(data)
-	return data is HeroPreview and data.drag_enabled and data.hero != null \
-		and data != hero_preview and not QuestManager.is_hero_on_mission(data.hero)
+	if not is_dungeon_slot:
+		var quest := QuestManager.current_quest
+		if quest == null or quest.status != Quest.ACCEPTED:
+			return false
 
-func _drop_data(pos, data) -> void:
-	if not _can_drop_data(pos, data):
+	if data is Hero:
+		return HeroManager.is_hero_available(data)
+	if not data is HeroPreview or not data.drag_enabled or data.hero == null:
+		return false
+	var source_slot := data.get_parent() as QuestHeroSlot
+	return source_slot != null and source_slot != self and source_slot.get_parent() == get_parent() \
+		and not QuestManager.is_hero_on_mission(data.hero)
+
+func _drop_data(position: Vector2, data: Variant) -> void:
+	if not _can_drop_data(position, data):
 		return
 
 	var previous_hero := hero
 	if data is HeroPreview:
 		var source_slot := data.get_parent() as QuestHeroSlot
-		if source_slot != null:
-			_set_hero(data.hero)
-			source_slot._set_hero(previous_hero)
-			return
+		_set_hero(data.hero)
+		source_slot._set_hero(previous_hero)
+		return
 
-	_set_hero(data.hero if data is HeroPreview else data)
-	_return_to_roster(previous_hero)
-	QuestManager.add_hero_to_party(hero)
+	_set_hero(data)
+	_update_party(previous_hero, hero)
+
+func _update_party(previous: Hero, replacement: Hero) -> void:
+	if is_dungeon_slot:
+		HeroManager.replace_dungeon_hero(previous, replacement)
+	else:
+		QuestManager.remove_hero_from_party(previous)
+		if replacement != null:
+			QuestManager.add_hero_to_party(replacement)
 
 func _set_hero(new_hero: Hero) -> void:
 	
@@ -41,21 +56,17 @@ func _set_hero(new_hero: Hero) -> void:
 	hero_preview.fill(hero)
 	hero_preview.mouse_filter = MOUSE_FILTER_PASS
 
-func _return_to_roster(returned_hero: Hero) -> void:
-	
-	if returned_hero == null:
-		return
-
-	HeroManager.return_hero_into_stuck(returned_hero)
-	QuestManager.remove_hero_from_party(returned_hero)
-
 func return_hero_to_roster() -> void:
 	if _read_only:
 		return
 
 	var previous_hero := hero
 	_set_hero(null)
-	_return_to_roster(previous_hero)
+	_update_party(previous_hero, null)
+
+func _exit_tree() -> void:
+	if is_dungeon_slot and hero != null:
+		HeroManager.replace_dungeon_hero(hero, null)
 
 func show_assignment(assigned_hero: Hero, read_only: bool) -> void:
 	_read_only = read_only

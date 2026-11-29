@@ -5,6 +5,8 @@
 [ext_resource type="PackedScene" uid="uid://bcrqwml6t2317" path="res://scenes/tabs/heroes_tab.tscn" id="3_heroes"]
 [ext_resource type="PackedScene" uid="uid://cro8fscte2ukf" path="res://scenes/tabs/quests_tab.tscn" id="4_quests"]
 [ext_resource type="PackedScene" uid="uid://b1e6ir2oi5erd" path="res://scenes/tabs/dungeons_tab.tscn" id="5_dungeons"]
+[ext_resource type="Texture2D" uid="uid://dw2uxvffmdbu1" path="res://assets/img/buttons/menu_button.png" id="6_eb6dy"]
+[ext_resource type="Texture2D" uid="uid://bs0w7jexpb27o" path="res://assets/img/buttons/close_button.png" id="7_trceg"]
 
 [node name="Main" type="Control" unique_id=709173346]
 layout_mode = 3
@@ -30,7 +32,7 @@ layout_mode = 1
 visible = false
 layout_mode = 1
 
-[node name="TabButtons" type="Control" parent="."]
+[node name="TabButtons" type="Control" parent="." unique_id=1615374561]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -39,43 +41,114 @@ grow_horizontal = 2
 grow_vertical = 2
 mouse_filter = 2
 
-[node name="GuildButton" type="TextureButton" parent="TabButtons"]
+[node name="GuildButton" type="Button" parent="TabButtons" unique_id=462027553]
+self_modulate = Color(1, 1, 1, 0)
 layout_mode = 1
+anchors_preset = -1
 anchor_left = 0.01976744
 anchor_top = 0.02222222
-anchor_right = 0.16162791
+anchor_right = 0.1616279
 anchor_bottom = 0.07222222
 tooltip_text = "Гильдия"
 mouse_default_cursor_shape = 2
 
-[node name="HeroesButton" type="TextureButton" parent="TabButtons"]
+[node name="GuildTabLabel" type="Label" parent="TabButtons/GuildButton" unique_id=185105137]
 layout_mode = 1
-anchor_left = 0.16279070
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+text = "Гильдия"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="HeroesButton" type="Button" parent="TabButtons" unique_id=161716593]
+self_modulate = Color(1, 1, 1, 0)
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.1627907
 anchor_top = 0.02222222
-anchor_right = 0.29651163
+anchor_right = 0.29651162
 anchor_bottom = 0.07222222
 tooltip_text = "Герои"
 mouse_default_cursor_shape = 2
 
-[node name="QuestsButton" type="TextureButton" parent="TabButtons"]
+[node name="HeroesTabLabel" type="Label" parent="TabButtons/HeroesButton" unique_id=499905492]
 layout_mode = 1
-anchor_left = 0.30000000
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+text = "Герои"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="QuestsButton" type="Button" parent="TabButtons" unique_id=1887545847]
+self_modulate = Color(1, 1, 1, 0)
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.3
 anchor_top = 0.02222222
 anchor_right = 0.43430233
 anchor_bottom = 0.07222222
 tooltip_text = "Квесты"
 mouse_default_cursor_shape = 2
 
-[node name="DungeonsButton" type="TextureButton" parent="TabButtons"]
+[node name="QuestTabLabel" type="Label" parent="TabButtons/QuestsButton" unique_id=508763602]
 layout_mode = 1
-anchor_left = 0.43837209
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+text = "Задания"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="DungeonsButton" type="Button" parent="TabButtons" unique_id=1053507953]
+self_modulate = Color(1, 1, 1, 0)
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.43837208
 anchor_top = 0.02222222
-anchor_right = 0.57674419
+anchor_right = 0.5767442
 anchor_bottom = 0.07222222
 tooltip_text = "Подземелья"
 mouse_default_cursor_shape = 2
 
-[connection signal="pressed" from="TabButtons/GuildButton" to="." method="_show_tab" binds=[NodePath("GuildTab")]]
-[connection signal="pressed" from="TabButtons/HeroesButton" to="." method="_show_tab" binds=[NodePath("HeroesTab")]]
-[connection signal="pressed" from="TabButtons/QuestsButton" to="." method="_show_tab" binds=[NodePath("QuestsTab")]]
-[connection signal="pressed" from="TabButtons/DungeonsButton" to="." method="_show_tab" binds=[NodePath("DungeonsTab")]]
+[node name="DungeonTabLabel" type="Label" parent="TabButtons/DungeonsButton" unique_id=532403950]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+text = "Экспедиции"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="HUDContainer" type="HBoxContainer" parent="." unique_id=472223738]
+layout_mode = 1
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -480.0
+offset_bottom = 56.0
+grow_horizontal = 0
+theme_override_constants/separation = 10
+alignment = 2
+
+[node name="TextureButton" type="TextureButton" parent="HUDContainer" unique_id=1066750622]
+layout_mode = 2
+texture_normal = ExtResource("6_eb6dy")
+
+[node name="TextureButton2" type="TextureButton" parent="HUDContainer" unique_id=464680264]
+layout_mode = 2
+texture_normal = ExtResource("7_trceg")
+
+[connection signal="pressed" from="TabButtons/GuildButton" to="." method="_show_tab" binds= [NodePath("GuildTab")]]
+[connection signal="pressed" from="TabButtons/HeroesButton" to="." method="_show_tab" binds= [NodePath("HeroesTab")]]
+[connection signal="pressed" from="TabButtons/QuestsButton" to="." method="_show_tab" binds= [NodePath("QuestsTab")]]
+[connection signal="pressed" from="TabButtons/DungeonsButton" to="." method="_show_tab" binds= [NodePath("DungeonsTab")]]

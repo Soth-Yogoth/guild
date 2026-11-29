@@ -12,7 +12,8 @@ func _ready() -> void:
 		hero_card.queue_free()
 
 	HeroManager.hero_hired.connect(_add_hero)
-	QuestManager.current_party_reorganised.connect(_refresh_availability)
+	HeroManager.dungeon_party_changed.connect(_refresh_availability)
+	QuestManager.current_party_reorganised.connect(_on_quest_party_changed)
 	QuestManager.on_quest_finished.connect(_on_quest_finished)
 	
 	for hero in HeroManager.guild_heroes:
@@ -23,11 +24,14 @@ func _add_hero(hero: Hero) -> void:
 	hero_list.add_child(card)
 	card.fill(hero)
 	_cards[hero] = card
-	card.visible = hero not in QuestManager.current_party and not QuestManager.is_hero_on_mission(hero)
+	card.visible = HeroManager.is_hero_available(hero)
 
-func _refresh_availability(party: Array[Hero]) -> void:
+func _refresh_availability() -> void:
 	for hero in _cards:
-		_cards[hero].visible = hero not in party and not QuestManager.is_hero_on_mission(hero)
+		_cards[hero].visible = HeroManager.is_hero_available(hero)
+
+func _on_quest_party_changed(_party: Array[Hero]) -> void:
+	_refresh_availability()
 
 func _on_quest_finished(_quest: Quest) -> void:
-	_refresh_availability(QuestManager.current_party)
+	_refresh_availability()

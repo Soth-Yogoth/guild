@@ -1,10 +1,10 @@
 extends Control
 
+@onready var tip_label: Control = %TipLabel
 @onready var quest_view: QuestView = %QuestView
 @onready var detail_container: PanelContainer = %QuestDeatailContainer
 
 func _ready() -> void:
-	UiManager.quest_selected.connect(_show_quest)
 	QuestManager.on_quest_removed.connect(_on_quest_removed)
 	detail_container.set_drag_forwarding(Callable(), _can_drop_quest, _drop_quest)
 
@@ -14,8 +14,10 @@ func _show_quest(quest: Quest) -> void:
 	QuestManager.set_current_quest(quest)
 	quest_view.fill(quest)
 	quest_view.show()
+	tip_label.hide()
 
 func _close_quest() -> void:
+	tip_label.show()
 	quest_view.hide()
 	QuestManager.set_current_quest(null)
 

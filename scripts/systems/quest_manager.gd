@@ -31,7 +31,7 @@ func set_current_quest(quest: Quest) -> void:
 func add_hero_to_party(hero: Hero) -> void:
 	if current_quest == null or current_quest.status != Quest.ACCEPTED:
 		return
-	if hero == null or hero in current_party or is_hero_on_mission(hero):
+	if not HeroManager.is_hero_available(hero):
 		return
 
 	current_party.append(hero)
@@ -62,8 +62,6 @@ func start_current_quest() -> void:
 	quest.status = Quest.IN_PROGRESS
 	process_quests.append(quest)
 	current_party.clear()
-	for hero in quest.assigned_party:
-		HeroManager.make_hero_available(hero, false)
 
 	quest.progress_changed.emit()
 	current_party_reorganised.emit(current_party)
@@ -83,8 +81,6 @@ func advance_missions() -> void:
 			quest.status = Quest.COMPLETED
 			process_quests.erase(quest)
 			completed_quests.append(quest)
-			for hero in quest.assigned_party:
-				HeroManager.make_hero_available(hero, true)
 			on_quest_finished.emit(quest)
 		quest.progress_changed.emit()
 
@@ -112,16 +108,10 @@ func update_available_quests(count: int) -> void:
 func take_available() -> Quest:
 	return available_quests.pop_back()
 
-func generate_quest() -> Quest:
-	
-	var quest = quest_database.quests.pick_random()
-	return Quest.new(quest)
-	
 func accept_quest(quest: Quest) -> void:
 	if quest == null or quest.status != Quest.ACCEPTED or quest in accepted_quests:
 		return
 
-	print("Manager accepted: ", quest)
 	accepted_quests.append(quest)
 	if quest.upfront > 0:
 		GameState.gold += quest.upfront

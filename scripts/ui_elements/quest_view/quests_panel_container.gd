@@ -1,5 +1,7 @@
 extends PanelContainer
 
+signal quest_selected(quest: Quest)
+
 const QUEST_CARD := preload("res://scenes/preview/quest_preview.tscn")
 
 @onready var accepted: VBoxContainer = %AcceptedQuests
@@ -22,6 +24,7 @@ func _add_quest(quest: Quest) -> void:
 		Quest.IN_PROGRESS: list = started
 		Quest.COMPLETED: list = completed
 	var card := QUEST_CARD.instantiate() as QuestPreview
+	card.quest_selected.connect(quest_selected.emit)
 	list.add_child(card)
 	card.fill(quest)
 	_cards[quest] = card

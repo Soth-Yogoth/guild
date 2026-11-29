@@ -6,4 +6,4 @@
 
 [node name="RichTextLabel" parent="VBoxContainer" parent_id_path=PackedInt32Array(848274089) index="1" unique_id=177447741]
 text = "Сытно
-(80[img=24x24]res://assets/img/icons/coin.png[/img]/день)"
+(80[img=16x16]res://assets/img/icons/coin.png[/img]/день)"

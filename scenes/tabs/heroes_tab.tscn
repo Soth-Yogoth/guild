@@ -1,11 +1,16 @@
 [gd_scene format=3 uid="uid://bcrqwml6t2317"]
 
 [ext_resource type="Texture2D" uid="uid://cgjwcllplfvvd" path="res://assets/img/Tab2warm.png" id="1_4n3y8"]
-[ext_resource type="PackedScene" uid="uid://cgtjmomfdwnvo" path="res://scenes/ui_elements/hero_view_m.tscn" id="2_bm2a5"]
 [ext_resource type="PackedScene" uid="uid://da784c0sglvn8" path="res://scenes/panels/hero_details.tscn" id="2_cjt88"]
-[ext_resource type="PackedScene" uid="uid://d2q6ix4yhla2h" path="res://scenes/ui_elements/hero_empty_m.tscn" id="3_ee6qt"]
+[ext_resource type="Script" uid="uid://uc5vk2c3hwvg" path="res://scripts/ui_elements/hero_view/heroes_tab.gd" id="2_tab"]
+[ext_resource type="Script" uid="uid://b4v2mihu4ss0t" path="res://scripts/ui_elements/gold_label.gd" id="3_usetk"]
 [ext_resource type="Texture2D" uid="uid://dpaob7nhxk7lc" path="res://assets/img/UI_elements.png" id="4_bm2a5"]
+[ext_resource type="Texture2D" uid="uid://cr4mxm0lkwwl" path="res://assets/img/icons/famous_bad.png" id="4_tg3pt"]
+[ext_resource type="Texture2D" uid="uid://vc25mpifh5an" path="res://assets/img/progress_bar/bidirectional/2d_progress_bar_back.png" id="5_dbnnd"]
 [ext_resource type="PackedScene" uid="uid://dqu4ll7c6wnki" path="res://scenes/panels/hero_details_hiring.tscn" id="5_ee6qt"]
+[ext_resource type="Texture2D" uid="uid://bns6gbu7caarw" path="res://assets/img/progress_bar/bidirectional/2d_progress_bar_over.png" id="6_l1q5w"]
+[ext_resource type="Texture2D" uid="uid://nl6fauhfcex3" path="res://assets/img/progress_bar/bidirectional/2d_progress_bar_fill.png" id="7_45v3r"]
+[ext_resource type="Texture2D" uid="uid://datq47sym5kq" path="res://assets/img/icons/famous_good.png" id="8_ia045"]
 
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_3sre1"]
 texture = ExtResource("1_4n3y8")
@@ -25,6 +30,7 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
+script = ExtResource("2_tab")
 
 [node name="HeroesTabPanel" type="PanelContainer" parent="." unique_id=1949381616]
 texture_filter = 1
@@ -36,62 +42,130 @@ grow_horizontal = 2
 grow_vertical = 2
 theme_override_styles/panel = SubResource("StyleBoxTexture_3sre1")
 
-[node name="VBoxContainer" type="VBoxContainer" parent="HeroesTabPanel" unique_id=1696661575]
-layout_mode = 2
-
-[node name="CenterContainer" type="CenterContainer" parent="HeroesTabPanel/VBoxContainer" unique_id=1045265409]
-custom_minimum_size = Vector2(0, 100)
-layout_mode = 2
-size_flags_vertical = 0
-
-[node name="MarginContainer" type="MarginContainer" parent="HeroesTabPanel/VBoxContainer" unique_id=1436300679]
+[node name="MarginContainer" type="MarginContainer" parent="HeroesTabPanel" unique_id=1436300679]
 layout_mode = 2
 size_flags_vertical = 3
 theme_override_constants/margin_left = 10
-theme_override_constants/margin_top = 10
+theme_override_constants/margin_top = 80
 theme_override_constants/margin_right = 10
 theme_override_constants/margin_bottom = 10
 
-[node name="HBoxContainer" type="HBoxContainer" parent="HeroesTabPanel/VBoxContainer/MarginContainer" unique_id=115836219]
+[node name="VBoxContainer" type="VBoxContainer" parent="HeroesTabPanel/MarginContainer" unique_id=13075240]
+layout_mode = 2
+theme_override_constants/separation = 20
+
+[node name="PanelContainer" type="PanelContainer" parent="HeroesTabPanel/MarginContainer/VBoxContainer" unique_id=236698714]
+custom_minimum_size = Vector2(0, 40)
 layout_mode = 2
 
-[node name="VBoxContainer" type="VBoxContainer" parent="HeroesTabPanel/VBoxContainer/MarginContainer/HBoxContainer" unique_id=1710963647]
+[node name="HBoxContainer" type="HBoxContainer" parent="HeroesTabPanel/MarginContainer/VBoxContainer/PanelContainer" unique_id=1294890966]
+layout_mode = 2
+size_flags_vertical = 4
+theme_override_constants/separation = 0
+alignment = 1
+
+[node name="CenterContainer" type="CenterContainer" parent="HeroesTabPanel/MarginContainer/VBoxContainer/PanelContainer/HBoxContainer" unique_id=27449424]
 layout_mode = 2
 size_flags_horizontal = 3
 
-[node name="RichTextLabel" type="RichTextLabel" parent="HeroesTabPanel/VBoxContainer/MarginContainer/HBoxContainer/VBoxContainer" unique_id=949746920]
+[node name="GoldLabel" type="RichTextLabel" parent="HeroesTabPanel/MarginContainer/VBoxContainer/PanelContainer/HBoxContainer/CenterContainer" unique_id=99808402]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+theme_override_font_sizes/normal_font_size = 32
+bbcode_enabled = true
+text = "[img=36x36]res://assets/img/icons/coin.png[/img]: 1000 
+"
+fit_content = true
+autowrap_mode = 0
+script = ExtResource("3_usetk")
+
+[node name="CenterContainer2" type="CenterContainer" parent="HeroesTabPanel/MarginContainer/VBoxContainer/PanelContainer/HBoxContainer" unique_id=1521455137]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="ReputationProgressBar" type="HBoxContainer" parent="HeroesTabPanel/MarginContainer/VBoxContainer/PanelContainer/HBoxContainer/CenterContainer2" unique_id=1970666492]
+layout_mode = 2
+size_flags_horizontal = 8
+size_flags_vertical = 4
+alignment = 2
+
+[node name="TextureRect" type="TextureRect" parent="HeroesTabPanel/MarginContainer/VBoxContainer/PanelContainer/HBoxContainer/CenterContainer2/ReputationProgressBar" unique_id=1869257002]
+texture_filter = 1
+layout_mode = 2
+size_flags_horizontal = 8
+texture = ExtResource("4_tg3pt")
+expand_mode = 3
+
+[node name="FamousProgressBar" type="TextureProgressBar" parent="HeroesTabPanel/MarginContainer/VBoxContainer/PanelContainer/HBoxContainer/CenterContainer2/ReputationProgressBar" unique_id=1433579895]
+texture_filter = 1
+layout_mode = 2
+size_flags_horizontal = 8
+size_flags_vertical = 0
+min_value = -100.0
+value = 10.0
+stretch_margin_left = 43
+stretch_margin_top = 6
+stretch_margin_right = 43
+stretch_margin_bottom = 7
+texture_under = ExtResource("5_dbnnd")
+texture_over = ExtResource("6_l1q5w")
+texture_progress = ExtResource("7_45v3r")
+
+[node name="TextureRect3" type="TextureRect" parent="HeroesTabPanel/MarginContainer/VBoxContainer/PanelContainer/HBoxContainer/CenterContainer2/ReputationProgressBar" unique_id=344811331]
+texture_filter = 1
+layout_mode = 2
+size_flags_horizontal = 8
+texture = ExtResource("8_ia045")
+expand_mode = 3
+
+[node name="TabContentContainer" type="HBoxContainer" parent="HeroesTabPanel/MarginContainer/VBoxContainer" unique_id=115836219]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="VBoxContainer" type="VBoxContainer" parent="HeroesTabPanel/MarginContainer/VBoxContainer/TabContentContainer" unique_id=1710963647]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="RichTextLabel" type="RichTextLabel" parent="HeroesTabPanel/MarginContainer/VBoxContainer/TabContentContainer/VBoxContainer" unique_id=949746920]
 layout_mode = 2
 theme_override_font_sizes/normal_font_size = 24
 text = "Герои:"
 fit_content = true
 
-[node name="GridContainer" type="GridContainer" parent="HeroesTabPanel/VBoxContainer/MarginContainer/HBoxContainer/VBoxContainer" unique_id=965497115]
+[node name="ScrollContainer" type="ScrollContainer" parent="HeroesTabPanel/MarginContainer/VBoxContainer/TabContentContainer/VBoxContainer" unique_id=336159202]
 layout_mode = 2
+size_flags_vertical = 3
+
+[node name="GridContainer" type="GridContainer" parent="HeroesTabPanel/MarginContainer/VBoxContainer/TabContentContainer/VBoxContainer/ScrollContainer" unique_id=965497115]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
 theme_override_constants/h_separation = 10
 theme_override_constants/v_separation = 10
 columns = 3
 
-[node name="Control" parent="HeroesTabPanel/VBoxContainer/MarginContainer/HBoxContainer/VBoxContainer/GridContainer" unique_id=767824839 instance=ExtResource("2_bm2a5")]
-layout_mode = 2
-
-[node name="Control2" parent="HeroesTabPanel/VBoxContainer/MarginContainer/HBoxContainer/VBoxContainer/GridContainer" unique_id=2064206560 instance=ExtResource("3_ee6qt")]
-layout_mode = 2
-
-[node name="HeroDetails" type="PanelContainer" parent="HeroesTabPanel/VBoxContainer/MarginContainer/HBoxContainer" unique_id=31889757]
+[node name="HeroDetails" type="PanelContainer" parent="HeroesTabPanel/MarginContainer/VBoxContainer/TabContentContainer" unique_id=31889757]
+unique_name_in_owner = true
 custom_minimum_size = Vector2(480, 0)
 layout_mode = 2
 theme_override_styles/panel = SubResource("StyleBoxTexture_plr3k")
 
-[node name="Margin" parent="HeroesTabPanel/VBoxContainer/MarginContainer/HBoxContainer/HeroDetails" unique_id=430935948 instance=ExtResource("2_cjt88")]
+[node name="GuildHeroInfo" parent="HeroesTabPanel/MarginContainer/VBoxContainer/TabContentContainer/HeroDetails" unique_id=430935948 instance=ExtResource("2_cjt88")]
+unique_name_in_owner = true
 visible = false
 layout_mode = 2
 
-[node name="HiringHeroInfo" parent="HeroesTabPanel/VBoxContainer/MarginContainer/HBoxContainer/HeroDetails" unique_id=1025903997 instance=ExtResource("5_ee6qt")]
+[node name="HiringHeroInfo" parent="HeroesTabPanel/MarginContainer/VBoxContainer/TabContentContainer/HeroDetails" unique_id=1025903997 instance=ExtResource("5_ee6qt")]
+unique_name_in_owner = true
 visible = false
 layout_mode = 2
 
-[node name="RichTextLabel" type="RichTextLabel" parent="HeroesTabPanel/VBoxContainer/MarginContainer/HBoxContainer/HeroDetails" unique_id=1745693992]
+[node name="TipLabel" type="RichTextLabel" parent="HeroesTabPanel/MarginContainer/VBoxContainer/TabContentContainer/HeroDetails" unique_id=1745693992]
+unique_name_in_owner = true
 layout_mode = 2
+mouse_filter = 2
 text = "Нажми или перетащи героя сюда, чтобы увидеть подробную информацию о нём"
 horizontal_alignment = 1
 vertical_alignment = 1

@@ -1,5 +1,7 @@
 class_name QuestPreview extends QuestView
 
+signal quest_selected(quest: Quest)
+
 var preview_dragable_scene = preload("res://scenes/preview/quest_preview_dragged.tscn")
 var _click_pending := false
 
@@ -32,7 +34,7 @@ func _gui_input(event: InputEvent) -> void:
 	_click_pending = false
 	if open_details:
 		accept_event()
-		UiManager.SelectQuest(quest)
+		quest_selected.emit(quest)
 		
 func _refresh_quest_state() -> void:
 	super._refresh_quest_state()

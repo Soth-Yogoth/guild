@@ -2,12 +2,18 @@
 
 [ext_resource type="Texture2D" uid="uid://c5l0ebqrnpmyp" path="res://assets/img/Tab4warm.png" id="1_rgxe1"]
 [ext_resource type="Texture2D" uid="uid://dpaob7nhxk7lc" path="res://assets/img/UI_elements.png" id="2_citqx"]
+[ext_resource type="Script" uid="uid://b4v2mihu4ss0t" path="res://scripts/ui_elements/gold_label.gd" id="2_h4fn7"]
 [ext_resource type="Texture2D" uid="uid://fx6jlh8ywkl5" path="res://assets/img/dungeon_map_full(cut).png" id="3_lt3q0"]
+[ext_resource type="Texture2D" uid="uid://cr4mxm0lkwwl" path="res://assets/img/icons/famous_bad.png" id="3_tkqgm"]
 [ext_resource type="ButtonGroup" uid="uid://bqctnq2wntiqk" path="res://resources/dungeons_button_group.tres" id="4_5e0di"]
+[ext_resource type="Texture2D" uid="uid://vc25mpifh5an" path="res://assets/img/progress_bar/bidirectional/2d_progress_bar_back.png" id="4_7ugfl"]
 [ext_resource type="PackedScene" uid="uid://kw05h2cjepgv" path="res://scenes/preview/hero_preview_empty.tscn" id="4_lt3q0"]
 [ext_resource type="Texture2D" uid="uid://pbrgv3cy1wms" path="res://assets/img/cross.png" id="5_2g42i"]
 [ext_resource type="PackedScene" uid="uid://bjreqx4vxnkhw" path="res://scenes/panels/heroes_panel_container.tscn" id="5_e10ce"]
+[ext_resource type="Texture2D" uid="uid://bns6gbu7caarw" path="res://assets/img/progress_bar/bidirectional/2d_progress_bar_over.png" id="5_iubpo"]
 [ext_resource type="Texture2D" uid="uid://l5dhd4owxyku" path="res://assets/img/cross_selected_gold.png" id="6_j1e34"]
+[ext_resource type="Texture2D" uid="uid://nl6fauhfcex3" path="res://assets/img/progress_bar/bidirectional/2d_progress_bar_fill.png" id="6_xkjkl"]
+[ext_resource type="Texture2D" uid="uid://datq47sym5kq" path="res://assets/img/icons/famous_good.png" id="7_15bg7"]
 [ext_resource type="Texture2D" uid="uid://bh8uid1pneyqx" path="res://assets/img/cross_selected_silver.png" id="7_e3mev"]
 [ext_resource type="PackedScene" uid="uid://dd41p0v4hswli" path="res://scenes/panels/dungeon_detail_panel.tscn" id="8_2g42i"]
 
@@ -40,44 +46,107 @@ grow_horizontal = 2
 grow_vertical = 2
 theme_override_styles/panel = SubResource("StyleBoxTexture_l1x2f")
 
-[node name="VBoxContainer" type="VBoxContainer" parent="DungeonsTabPanel" unique_id=150391918]
-layout_mode = 2
-
-[node name="CenterContainer" type="CenterContainer" parent="DungeonsTabPanel/VBoxContainer" unique_id=38794149]
-custom_minimum_size = Vector2(0, 100)
-layout_mode = 2
-size_flags_vertical = 0
-
-[node name="MarginContainer" type="MarginContainer" parent="DungeonsTabPanel/VBoxContainer" unique_id=1532430140]
+[node name="MarginContainer" type="MarginContainer" parent="DungeonsTabPanel" unique_id=1532430140]
 layout_mode = 2
 size_flags_vertical = 3
 theme_override_constants/margin_left = 10
-theme_override_constants/margin_top = 10
+theme_override_constants/margin_top = 80
 theme_override_constants/margin_right = 10
 theme_override_constants/margin_bottom = 10
 
-[node name="HBoxContainer" type="HBoxContainer" parent="DungeonsTabPanel/VBoxContainer/MarginContainer" unique_id=1547703792]
+[node name="VBoxContainer" type="VBoxContainer" parent="DungeonsTabPanel/MarginContainer" unique_id=150391918]
+layout_mode = 2
+theme_override_constants/separation = 10
+
+[node name="PanelContainer" type="PanelContainer" parent="DungeonsTabPanel/MarginContainer/VBoxContainer" unique_id=1785164756]
+custom_minimum_size = Vector2(0, 40)
 layout_mode = 2
 
-[node name="PanelContainer" type="PanelContainer" parent="DungeonsTabPanel/VBoxContainer/MarginContainer/HBoxContainer" unique_id=622114251]
+[node name="HBoxContainer" type="HBoxContainer" parent="DungeonsTabPanel/MarginContainer/VBoxContainer/PanelContainer" unique_id=74028801]
+layout_mode = 2
+size_flags_vertical = 4
+theme_override_constants/separation = 0
+alignment = 1
+
+[node name="CenterContainer" type="CenterContainer" parent="DungeonsTabPanel/MarginContainer/VBoxContainer/PanelContainer/HBoxContainer" unique_id=1861052500]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="GoldLabel" type="RichTextLabel" parent="DungeonsTabPanel/MarginContainer/VBoxContainer/PanelContainer/HBoxContainer/CenterContainer" unique_id=1362632808]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+theme_override_font_sizes/normal_font_size = 32
+bbcode_enabled = true
+text = "[img=36x36]res://assets/img/icons/coin.png[/img]: 1000 
+"
+fit_content = true
+autowrap_mode = 0
+script = ExtResource("2_h4fn7")
+
+[node name="CenterContainer2" type="CenterContainer" parent="DungeonsTabPanel/MarginContainer/VBoxContainer/PanelContainer/HBoxContainer" unique_id=47016975]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="ReputationProgressBar" type="HBoxContainer" parent="DungeonsTabPanel/MarginContainer/VBoxContainer/PanelContainer/HBoxContainer/CenterContainer2" unique_id=1224251497]
+layout_mode = 2
+size_flags_horizontal = 8
+size_flags_vertical = 4
+alignment = 2
+
+[node name="TextureRect" type="TextureRect" parent="DungeonsTabPanel/MarginContainer/VBoxContainer/PanelContainer/HBoxContainer/CenterContainer2/ReputationProgressBar" unique_id=325284942]
+texture_filter = 1
+layout_mode = 2
+size_flags_horizontal = 8
+texture = ExtResource("3_tkqgm")
+expand_mode = 3
+
+[node name="FamousProgressBar" type="TextureProgressBar" parent="DungeonsTabPanel/MarginContainer/VBoxContainer/PanelContainer/HBoxContainer/CenterContainer2/ReputationProgressBar" unique_id=1553630084]
+texture_filter = 1
+layout_mode = 2
+size_flags_horizontal = 8
+size_flags_vertical = 0
+min_value = -100.0
+value = 10.0
+stretch_margin_left = 43
+stretch_margin_top = 6
+stretch_margin_right = 43
+stretch_margin_bottom = 7
+texture_under = ExtResource("4_7ugfl")
+texture_over = ExtResource("5_iubpo")
+texture_progress = ExtResource("6_xkjkl")
+
+[node name="TextureRect3" type="TextureRect" parent="DungeonsTabPanel/MarginContainer/VBoxContainer/PanelContainer/HBoxContainer/CenterContainer2/ReputationProgressBar" unique_id=1967627194]
+texture_filter = 1
+layout_mode = 2
+size_flags_horizontal = 8
+texture = ExtResource("7_15bg7")
+expand_mode = 3
+
+[node name="HBoxContainer" type="HBoxContainer" parent="DungeonsTabPanel/MarginContainer/VBoxContainer" unique_id=1547703792]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="PanelContainer" type="PanelContainer" parent="DungeonsTabPanel/MarginContainer/VBoxContainer/HBoxContainer" unique_id=622114251]
 layout_mode = 2
 size_flags_horizontal = 3
 theme_override_styles/panel = SubResource("StyleBoxTexture_ehs3j")
 
-[node name="MarginContainer" type="MarginContainer" parent="DungeonsTabPanel/VBoxContainer/MarginContainer/HBoxContainer/PanelContainer" unique_id=599650444]
+[node name="MarginContainer" type="MarginContainer" parent="DungeonsTabPanel/MarginContainer/VBoxContainer/HBoxContainer/PanelContainer" unique_id=599650444]
 layout_mode = 2
 size_flags_horizontal = 3
 theme_override_constants/margin_left = 60
 theme_override_constants/margin_bottom = 60
 
-[node name="TextureRect" type="TextureRect" parent="DungeonsTabPanel/VBoxContainer/MarginContainer/HBoxContainer/PanelContainer/MarginContainer" unique_id=391635878]
+[node name="TextureRect" type="TextureRect" parent="DungeonsTabPanel/MarginContainer/VBoxContainer/HBoxContainer/PanelContainer/MarginContainer" unique_id=391635878]
 self_modulate = Color(1, 1, 1, 0.5)
 layout_mode = 2
 texture = ExtResource("3_lt3q0")
 expand_mode = 3
 stretch_mode = 5
 
-[node name="DungeonA" type="TextureButton" parent="DungeonsTabPanel/VBoxContainer/MarginContainer/HBoxContainer/PanelContainer/MarginContainer/TextureRect" unique_id=670395944]
+[node name="DungeonA" type="TextureButton" parent="DungeonsTabPanel/MarginContainer/VBoxContainer/HBoxContainer/PanelContainer/MarginContainer/TextureRect" unique_id=670395944]
 texture_filter = 1
 custom_minimum_size = Vector2(10, 10)
 custom_maximum_size = Vector2(60, 60)
@@ -104,7 +173,7 @@ texture_hover = ExtResource("7_e3mev")
 ignore_texture_size = true
 stretch_mode = 4
 
-[node name="DungeonB" type="TextureButton" parent="DungeonsTabPanel/VBoxContainer/MarginContainer/HBoxContainer/PanelContainer/MarginContainer/TextureRect" unique_id=544762232]
+[node name="DungeonB" type="TextureButton" parent="DungeonsTabPanel/MarginContainer/VBoxContainer/HBoxContainer/PanelContainer/MarginContainer/TextureRect" unique_id=544762232]
 texture_filter = 1
 custom_minimum_size = Vector2(10, 10)
 custom_maximum_size = Vector2(60, 60)
@@ -130,7 +199,7 @@ texture_hover = ExtResource("7_e3mev")
 ignore_texture_size = true
 stretch_mode = 4
 
-[node name="DungeonC" type="TextureButton" parent="DungeonsTabPanel/VBoxContainer/MarginContainer/HBoxContainer/PanelContainer/MarginContainer/TextureRect" unique_id=761528003]
+[node name="DungeonC" type="TextureButton" parent="DungeonsTabPanel/MarginContainer/VBoxContainer/HBoxContainer/PanelContainer/MarginContainer/TextureRect" unique_id=761528003]
 texture_filter = 1
 custom_minimum_size = Vector2(10, 10)
 custom_maximum_size = Vector2(60, 60)
@@ -156,7 +225,7 @@ texture_hover = ExtResource("7_e3mev")
 ignore_texture_size = true
 stretch_mode = 4
 
-[node name="DungeonD" type="TextureButton" parent="DungeonsTabPanel/VBoxContainer/MarginContainer/HBoxContainer/PanelContainer/MarginContainer/TextureRect" unique_id=1400383259]
+[node name="DungeonD" type="TextureButton" parent="DungeonsTabPanel/MarginContainer/VBoxContainer/HBoxContainer/PanelContainer/MarginContainer/TextureRect" unique_id=1400383259]
 texture_filter = 1
 custom_minimum_size = Vector2(10, 10)
 custom_maximum_size = Vector2(60, 60)
@@ -182,28 +251,36 @@ texture_hover = ExtResource("7_e3mev")
 ignore_texture_size = true
 stretch_mode = 4
 
-[node name="Control" parent="DungeonsTabPanel/VBoxContainer/MarginContainer/HBoxContainer/PanelContainer" unique_id=1611745471 instance=ExtResource("8_2g42i")]
+[node name="Control" parent="DungeonsTabPanel/MarginContainer/VBoxContainer/HBoxContainer/PanelContainer" unique_id=1611745471 instance=ExtResource("8_2g42i")]
 layout_mode = 2
 size_flags_horizontal = 0
 size_flags_vertical = 0
 
-[node name="HBoxContainer" type="HBoxContainer" parent="DungeonsTabPanel/VBoxContainer/MarginContainer/HBoxContainer/PanelContainer" unique_id=2089516096]
+[node name="HeroSlotsContainer" type="HBoxContainer" parent="DungeonsTabPanel/MarginContainer/VBoxContainer/HBoxContainer/PanelContainer" unique_id=2089516096]
 layout_mode = 2
 size_flags_horizontal = 8
 size_flags_vertical = 8
 theme_override_constants/separation = 10
 
-[node name="Control3" parent="DungeonsTabPanel/VBoxContainer/MarginContainer/HBoxContainer/PanelContainer/HBoxContainer" unique_id=2110942247 instance=ExtResource("4_lt3q0")]
+[node name="Control3" parent="DungeonsTabPanel/MarginContainer/VBoxContainer/HBoxContainer/PanelContainer/HeroSlotsContainer" unique_id=2110942247 instance=ExtResource("4_lt3q0")]
+custom_maximum_size = Vector2(150, 200)
 layout_mode = 2
+is_dungeon_slot = true
 
-[node name="Control" parent="DungeonsTabPanel/VBoxContainer/MarginContainer/HBoxContainer/PanelContainer/HBoxContainer" unique_id=1467263893 instance=ExtResource("4_lt3q0")]
+[node name="Control" parent="DungeonsTabPanel/MarginContainer/VBoxContainer/HBoxContainer/PanelContainer/HeroSlotsContainer" unique_id=1467263893 instance=ExtResource("4_lt3q0")]
+custom_maximum_size = Vector2(150, 200)
 layout_mode = 2
+is_dungeon_slot = true
 
-[node name="Control2" parent="DungeonsTabPanel/VBoxContainer/MarginContainer/HBoxContainer/PanelContainer/HBoxContainer" unique_id=540816316 instance=ExtResource("4_lt3q0")]
+[node name="Control2" parent="DungeonsTabPanel/MarginContainer/VBoxContainer/HBoxContainer/PanelContainer/HeroSlotsContainer" unique_id=540816316 instance=ExtResource("4_lt3q0")]
+custom_maximum_size = Vector2(150, 200)
 layout_mode = 2
+is_dungeon_slot = true
 
-[node name="Control4" parent="DungeonsTabPanel/VBoxContainer/MarginContainer/HBoxContainer/PanelContainer/HBoxContainer" unique_id=1970811453 instance=ExtResource("4_lt3q0")]
+[node name="Control4" parent="DungeonsTabPanel/MarginContainer/VBoxContainer/HBoxContainer/PanelContainer/HeroSlotsContainer" unique_id=1970811453 instance=ExtResource("4_lt3q0")]
+custom_maximum_size = Vector2(150, 200)
 layout_mode = 2
+is_dungeon_slot = true
 
-[node name="HeroesPanelContainer" parent="DungeonsTabPanel/VBoxContainer/MarginContainer/HBoxContainer" unique_id=1442573087 instance=ExtResource("5_e10ce")]
+[node name="HeroesPanelContainer" parent="DungeonsTabPanel/MarginContainer/VBoxContainer/HBoxContainer" unique_id=1442573087 instance=ExtResource("5_e10ce")]
 layout_mode = 2

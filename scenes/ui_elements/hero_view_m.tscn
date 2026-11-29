@@ -3,11 +3,11 @@
 [ext_resource type="Texture2D" uid="uid://dpaob7nhxk7lc" path="res://assets/img/UI_elements.png" id="1_3i7vl"]
 [ext_resource type="Texture2D" uid="uid://yk2xvebliv2e" path="res://assets/img/portrets/female_portret.png" id="2_wdd8l"]
 [ext_resource type="Texture2D" uid="uid://blhhjopqmn830" path="res://assets/img/icons/heart.png" id="3_fy4gx"]
-[ext_resource type="Texture2D" uid="uid://c6wxfpxywct4t" path="res://assets/img/progress_bar/progress_bar_background.png" id="4_h3jv8"]
-[ext_resource type="Texture2D" uid="uid://bco5y2e2br0g3" path="res://assets/img/progress_bar/progress_bar_dark_pink.png" id="5_i47qe"]
+[ext_resource type="Texture2D" uid="uid://c6wxfpxywct4t" path="res://assets/img/progress_bar/segments/progress_bar_background.png" id="4_h3jv8"]
+[ext_resource type="Texture2D" uid="uid://bco5y2e2br0g3" path="res://assets/img/progress_bar/segments/progress_bar_dark_pink.png" id="5_i47qe"]
 [ext_resource type="Texture2D" uid="uid://beeo4h7mvcxh0" path="res://assets/img/icons/power_icon_b.png" id="6_x3f0s"]
-[ext_resource type="Texture2D" uid="uid://da5us377tv7tt" path="res://assets/img/progress_bar/progress_bar_blue.png" id="7_thujb"]
-[ext_resource type="Script" path="res://scripts/ui_elements/hero_view/hero_roster_card.gd" id="8_card"]
+[ext_resource type="Texture2D" uid="uid://da5us377tv7tt" path="res://assets/img/progress_bar/segments/progress_bar_blue.png" id="7_thujb"]
+[ext_resource type="Script" uid="uid://b6i20ivqmsqne" path="res://scripts/ui_elements/hero_view/hero_roster_card.gd" id="8_card"]
 
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_asl68"]
 texture = ExtResource("1_3i7vl")
@@ -34,7 +34,8 @@ theme_override_constants/margin_bottom = 2
 [node name="HBoxContainer" type="HBoxContainer" parent="MarginContainer" unique_id=756044814]
 layout_mode = 2
 
-[node name="TextureRect" type="TextureRect" parent="MarginContainer/HBoxContainer" unique_id=498945431]
+[node name="Portrait" type="TextureRect" parent="MarginContainer/HBoxContainer" unique_id=498945431]
+unique_name_in_owner = true
 custom_minimum_size = Vector2(0, 120)
 layout_mode = 2
 texture = ExtResource("2_wdd8l")
@@ -97,13 +98,14 @@ expand_mode = 1
 stretch_mode = 5
 
 [node name="EnergyBar" type="TextureProgressBar" parent="MarginContainer/HBoxContainer/VBoxContainer/VBoxContainer/Energy" unique_id=1923169775]
+unique_name_in_owner = true
 texture_filter = 1
 custom_minimum_size = Vector2(140, 20)
 layout_mode = 2
 size_flags_vertical = 4
-tooltip_text = "Здоровье"
+tooltip_text = "Энергия"
 max_value = 8.0
-value = 6.0
+value = 8.0
 nine_patch_stretch = true
 texture_under = ExtResource("4_h3jv8")
 texture_progress = ExtResource("7_thujb")

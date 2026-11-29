@@ -4,6 +4,7 @@ static var lastID := 0
 
 signal max_hp_value_changed(value: int)
 signal current_hp_value_changed(value: int)
+signal energy_changed(value: int)
 signal atk_value_changed(value: int)
 signal intelligence_value_changed(value: int)
 signal luck_value_changed(value: int)
@@ -16,6 +17,13 @@ var hp_current: int :
 	set(value):
 		hp_current = value
 		current_hp_value_changed.emit(value)
+
+var energy: int = 8:
+	set(value):
+		if energy == value:
+			return
+		energy = value
+		energy_changed.emit(value)
 
 var atk: int :
 	set(value):
@@ -55,6 +63,10 @@ static func create_from_data(data: HeroData) -> Hero:
 	
 	return instance
 	
+func get_stat_signals() -> Array[Signal]:
+	return [max_hp_value_changed, current_hp_value_changed, energy_changed,
+		atk_value_changed, intelligence_value_changed, luck_value_changed]
+
 func get_skill_value(skill_name: SkillRequirement.Skill) -> int:
 	
 	match skill_name:

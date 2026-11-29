@@ -4,50 +4,20 @@
 [ext_resource type="PackedScene" uid="uid://cgxles68n2bta" path="res://scenes/ui_elements/meal_slots/meal_0.tscn" id="2_k51k2"]
 [ext_resource type="Texture2D" uid="uid://dpaob7nhxk7lc" path="res://assets/img/UI_elements.png" id="2_orakw"]
 [ext_resource type="Texture2D" uid="uid://cf6ryd104h2qk" path="res://assets/img/New quest background.png" id="3_dfd1b"]
+[ext_resource type="Texture2D" uid="uid://vc25mpifh5an" path="res://assets/img/progress_bar/bidirectional/2d_progress_bar_back.png" id="3_exe55"]
 [ext_resource type="PackedScene" uid="uid://b8dua7myx1afl" path="res://scenes/ui_elements/meal_slots/meal_1.tscn" id="3_nl2q5"]
+[ext_resource type="Script" uid="uid://b4v2mihu4ss0t" path="res://scripts/ui_elements/gold_label.gd" id="3_nq1ge"]
 [ext_resource type="PackedScene" uid="uid://bmhkv56j6bux8" path="res://scenes/ui_elements/meal_slots/meal_3.tscn" id="4_4myp0"]
 [ext_resource type="PackedScene" uid="uid://bp0ldhayvvm2x" path="res://scenes/ui_elements/meal_slots/meal_2.tscn" id="4_nl2q5"]
+[ext_resource type="Texture2D" uid="uid://cr4mxm0lkwwl" path="res://assets/img/icons/famous_bad.png" id="4_pyuwv"]
+[ext_resource type="Texture2D" uid="uid://bns6gbu7caarw" path="res://assets/img/progress_bar/bidirectional/2d_progress_bar_over.png" id="4_vqjw3"]
+[ext_resource type="Texture2D" uid="uid://nl6fauhfcex3" path="res://assets/img/progress_bar/bidirectional/2d_progress_bar_fill.png" id="5_wfkff"]
 [ext_resource type="PackedScene" uid="uid://mih5m0vif8pt" path="res://scenes/view/new_quest_view.tscn" id="8_4myp0"]
+[ext_resource type="Texture2D" uid="uid://datq47sym5kq" path="res://assets/img/icons/famous_good.png" id="8_bl4ph"]
 [ext_resource type="Script" uid="uid://fc7rmbp16qd7" path="res://scripts/ui_elements/guild_tab.gd" id="9_guild"]
 
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_fkss4"]
 texture = ExtResource("1_gmn04")
-
-[sub_resource type="FontFile" id="FontFile_yexpf"]
-subpixel_positioning = 0
-msdf_pixel_range = 14
-msdf_size = 128
-cache/0/variation_coordinates = {}
-cache/0/face_index = 0
-cache/0/embolden = 0.0
-cache/0/transform = Transform2D(1, 0, 0, 1, 0, 0)
-cache/0/spacing_top = 0
-cache/0/spacing_bottom = 0
-cache/0/spacing_space = 0
-cache/0/spacing_glyph = 0
-cache/0/baseline_offset = 0.0
-cache/0/16/0/ascent = 0.0
-cache/0/16/0/descent = 0.0
-cache/0/16/0/underline_position = 0.0
-cache/0/16/0/underline_thickness = 0.0
-cache/0/16/0/scale = 1.0
-cache/0/32/0/ascent = 0.0
-cache/0/32/0/descent = 0.0
-cache/0/32/0/underline_position = 0.0
-cache/0/32/0/underline_thickness = 0.0
-cache/0/32/0/scale = 1.0
-
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_fy4tc"]
-bg_color = Color(0.7294118, 0.38039216, 0.3372549, 1)
-border_width_left = 3
-border_width_top = 3
-border_width_right = 3
-border_width_bottom = 3
-border_color = Color(0.9490196, 0.6509804, 0.36862746, 1)
-corner_radius_top_left = 10
-corner_radius_top_right = 10
-corner_radius_bottom_right = 10
-corner_radius_bottom_left = 10
 
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_umcyh"]
 content_margin_left = 0.0
@@ -59,7 +29,7 @@ texture_margin_left = 100.0
 texture_margin_top = 99.71685
 texture_margin_right = 100.0
 texture_margin_bottom = 100.0
-region_rect = Rect2(684.96643, 373.0744, 130, 120)
+region_rect = Rect2(65.748245, 701.7184, 128.31502, 118.4151)
 
 [node name="Control" type="Control" unique_id=1258611793]
 layout_mode = 3
@@ -80,85 +50,136 @@ grow_horizontal = 2
 grow_vertical = 2
 theme_override_styles/panel = SubResource("StyleBoxTexture_fkss4")
 
-[node name="VBoxContainer" type="VBoxContainer" parent="GuildTabPanel" unique_id=2095098558]
-layout_mode = 2
-
-[node name="CenterContainer" type="CenterContainer" parent="GuildTabPanel/VBoxContainer" unique_id=796079001]
-custom_minimum_size = Vector2(0, 100)
-layout_mode = 2
-size_flags_vertical = 0
-
-[node name="MarginContainer" type="MarginContainer" parent="GuildTabPanel/VBoxContainer" unique_id=1386707340]
+[node name="MarginContainer" type="MarginContainer" parent="GuildTabPanel" unique_id=1386707340]
 layout_mode = 2
 size_flags_vertical = 3
 theme_override_constants/margin_left = 10
-theme_override_constants/margin_top = 10
+theme_override_constants/margin_top = 80
 theme_override_constants/margin_right = 10
 theme_override_constants/margin_bottom = 10
 
-[node name="HBoxContainer" type="HBoxContainer" parent="GuildTabPanel/VBoxContainer/MarginContainer" unique_id=1997334095]
+[node name="VBoxContainer" type="VBoxContainer" parent="GuildTabPanel/MarginContainer" unique_id=665598412]
+layout_mode = 2
+theme_override_constants/separation = 10
+
+[node name="PanelContainer" type="PanelContainer" parent="GuildTabPanel/MarginContainer/VBoxContainer" unique_id=952134050]
+custom_minimum_size = Vector2(0, 40)
 layout_mode = 2
 
-[node name="VBoxContainer" type="VBoxContainer" parent="GuildTabPanel/VBoxContainer/MarginContainer/HBoxContainer" unique_id=1865738032]
+[node name="HBoxContainer" type="HBoxContainer" parent="GuildTabPanel/MarginContainer/VBoxContainer/PanelContainer" unique_id=1276085331]
+layout_mode = 2
+size_flags_vertical = 4
+theme_override_constants/separation = 0
+alignment = 1
+
+[node name="CenterContainer" type="CenterContainer" parent="GuildTabPanel/MarginContainer/VBoxContainer/PanelContainer/HBoxContainer" unique_id=1579939839]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="GoldLabel" type="RichTextLabel" parent="GuildTabPanel/MarginContainer/VBoxContainer/PanelContainer/HBoxContainer/CenterContainer" unique_id=1680455620]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+theme_override_font_sizes/normal_font_size = 32
+bbcode_enabled = true
+text = "[img=36x36]res://assets/img/icons/coin.png[/img]: 1000 
+"
+fit_content = true
+autowrap_mode = 0
+script = ExtResource("3_nq1ge")
+
+[node name="CenterContainer2" type="CenterContainer" parent="GuildTabPanel/MarginContainer/VBoxContainer/PanelContainer/HBoxContainer" unique_id=1212936645]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="ReputationProgressBar" type="HBoxContainer" parent="GuildTabPanel/MarginContainer/VBoxContainer/PanelContainer/HBoxContainer/CenterContainer2" unique_id=1933962117]
+layout_mode = 2
+size_flags_horizontal = 8
+size_flags_vertical = 4
+alignment = 2
+
+[node name="TextureRect" type="TextureRect" parent="GuildTabPanel/MarginContainer/VBoxContainer/PanelContainer/HBoxContainer/CenterContainer2/ReputationProgressBar" unique_id=1773622389]
+texture_filter = 1
+layout_mode = 2
+size_flags_horizontal = 8
+texture = ExtResource("4_pyuwv")
+expand_mode = 3
+
+[node name="FamousProgressBar" type="TextureProgressBar" parent="GuildTabPanel/MarginContainer/VBoxContainer/PanelContainer/HBoxContainer/CenterContainer2/ReputationProgressBar" unique_id=1136181171]
+texture_filter = 1
+layout_mode = 2
+size_flags_horizontal = 8
+size_flags_vertical = 0
+min_value = -100.0
+value = 10.0
+stretch_margin_left = 43
+stretch_margin_top = 6
+stretch_margin_right = 43
+stretch_margin_bottom = 7
+texture_under = ExtResource("3_exe55")
+texture_over = ExtResource("4_vqjw3")
+texture_progress = ExtResource("5_wfkff")
+
+[node name="TextureRect3" type="TextureRect" parent="GuildTabPanel/MarginContainer/VBoxContainer/PanelContainer/HBoxContainer/CenterContainer2/ReputationProgressBar" unique_id=701508777]
+texture_filter = 1
+layout_mode = 2
+size_flags_horizontal = 8
+texture = ExtResource("8_bl4ph")
+expand_mode = 3
+
+[node name="HBoxContainer" type="HBoxContainer" parent="GuildTabPanel/MarginContainer/VBoxContainer" unique_id=1997334095]
+layout_mode = 2
+
+[node name="VBoxContainer" type="VBoxContainer" parent="GuildTabPanel/MarginContainer/VBoxContainer/HBoxContainer" unique_id=1865738032]
 custom_minimum_size = Vector2(400, 0)
 layout_mode = 2
 size_flags_horizontal = 3
 theme_override_constants/separation = 20
 
-[node name="VBoxContainer" type="VBoxContainer" parent="GuildTabPanel/VBoxContainer/MarginContainer/HBoxContainer/VBoxContainer" unique_id=78853373]
+[node name="VBoxContainer" type="VBoxContainer" parent="GuildTabPanel/MarginContainer/VBoxContainer/HBoxContainer/VBoxContainer" unique_id=78853373]
 layout_mode = 2
 size_flags_vertical = 3
 theme_override_constants/separation = 20
 
-[node name="GoldLabel" type="RichTextLabel" parent="GuildTabPanel/VBoxContainer/MarginContainer/HBoxContainer/VBoxContainer/VBoxContainer" unique_id=1680455620]
-unique_name_in_owner = true
-layout_mode = 2
-theme_override_fonts/normal_font = SubResource("FontFile_yexpf")
-theme_override_font_sizes/normal_font_size = 32
-theme_override_styles/normal = SubResource("StyleBoxFlat_fy4tc")
-bbcode_enabled = true
-text = "[img=56x56]res://assets/img/icons/coin.png[/img]: 1000 
-"
-fit_content = true
-
-[node name="RichTextLabel2" type="RichTextLabel" parent="GuildTabPanel/VBoxContainer/MarginContainer/HBoxContainer/VBoxContainer/VBoxContainer" unique_id=1585527197]
+[node name="RichTextLabel2" type="RichTextLabel" parent="GuildTabPanel/MarginContainer/VBoxContainer/HBoxContainer/VBoxContainer/VBoxContainer" unique_id=1585527197]
 layout_mode = 2
 theme_override_font_sizes/normal_font_size = 24
 bbcode_enabled = true
 text = "Расходы: 20[img=28x28]res://assets/img/icons/coin.png[/img]/день"
 fit_content = true
 
-[node name="MealOptionsContainer" type="HBoxContainer" parent="GuildTabPanel/VBoxContainer/MarginContainer/HBoxContainer/VBoxContainer/VBoxContainer" unique_id=1607964833]
+[node name="MealOptionsContainer" type="HBoxContainer" parent="GuildTabPanel/MarginContainer/VBoxContainer/HBoxContainer/VBoxContainer/VBoxContainer" unique_id=1607964833]
 layout_mode = 2
 size_flags_horizontal = 0
 size_flags_vertical = 2
 theme_override_constants/separation = 10
 
-[node name="PanelContainer" parent="GuildTabPanel/VBoxContainer/MarginContainer/HBoxContainer/VBoxContainer/VBoxContainer/MealOptionsContainer" unique_id=350269151 instance=ExtResource("2_k51k2")]
+[node name="PanelContainer" parent="GuildTabPanel/MarginContainer/VBoxContainer/HBoxContainer/VBoxContainer/VBoxContainer/MealOptionsContainer" unique_id=350269151 instance=ExtResource("2_k51k2")]
 layout_mode = 2
 
-[node name="PanelContainer2" parent="GuildTabPanel/VBoxContainer/MarginContainer/HBoxContainer/VBoxContainer/VBoxContainer/MealOptionsContainer" unique_id=245659667 instance=ExtResource("3_nl2q5")]
+[node name="PanelContainer2" parent="GuildTabPanel/MarginContainer/VBoxContainer/HBoxContainer/VBoxContainer/VBoxContainer/MealOptionsContainer" unique_id=245659667 instance=ExtResource("3_nl2q5")]
 layout_mode = 2
 
-[node name="PanelContainer3" parent="GuildTabPanel/VBoxContainer/MarginContainer/HBoxContainer/VBoxContainer/VBoxContainer/MealOptionsContainer" unique_id=1872233002 instance=ExtResource("4_nl2q5")]
+[node name="PanelContainer3" parent="GuildTabPanel/MarginContainer/VBoxContainer/HBoxContainer/VBoxContainer/VBoxContainer/MealOptionsContainer" unique_id=1872233002 instance=ExtResource("4_nl2q5")]
 layout_mode = 2
 
-[node name="PanelContainer4" parent="GuildTabPanel/VBoxContainer/MarginContainer/HBoxContainer/VBoxContainer/VBoxContainer/MealOptionsContainer" unique_id=450569750 instance=ExtResource("4_4myp0")]
+[node name="PanelContainer4" parent="GuildTabPanel/MarginContainer/VBoxContainer/HBoxContainer/VBoxContainer/VBoxContainer/MealOptionsContainer" unique_id=450569750 instance=ExtResource("4_4myp0")]
 layout_mode = 2
 
-[node name="MarginContainer" type="MarginContainer" parent="GuildTabPanel/VBoxContainer/MarginContainer/HBoxContainer/VBoxContainer" unique_id=1403274936]
+[node name="MarginContainer" type="MarginContainer" parent="GuildTabPanel/MarginContainer/VBoxContainer/HBoxContainer/VBoxContainer" unique_id=1403274936]
 layout_mode = 2
 theme_override_constants/margin_top = 20
 theme_override_constants/margin_bottom = 20
 
-[node name="StartDayButton" type="Button" parent="GuildTabPanel/VBoxContainer/MarginContainer/HBoxContainer/VBoxContainer/MarginContainer" unique_id=13250773]
+[node name="StartDayButton" type="Button" parent="GuildTabPanel/MarginContainer/VBoxContainer/HBoxContainer/VBoxContainer/MarginContainer" unique_id=13250773]
 unique_name_in_owner = true
 custom_minimum_size = Vector2(200, 40)
 layout_mode = 2
 size_flags_horizontal = 0
 text = "Начать день"
 
-[node name="NewQuest" type="PanelContainer" parent="GuildTabPanel/VBoxContainer/MarginContainer/HBoxContainer" unique_id=392339306]
+[node name="NewQuest" type="PanelContainer" parent="GuildTabPanel/MarginContainer/VBoxContainer/HBoxContainer" unique_id=392339306]
 custom_minimum_size = Vector2(940, 740)
 custom_maximum_size = Vector2(940, 740)
 layout_mode = 2
@@ -166,7 +187,7 @@ size_flags_horizontal = 4
 size_flags_vertical = 0
 theme_override_styles/panel = SubResource("StyleBoxTexture_umcyh")
 
-[node name="TextureRect" type="TextureRect" parent="GuildTabPanel/VBoxContainer/MarginContainer/HBoxContainer/NewQuest" unique_id=8405]
+[node name="TextureRect" type="TextureRect" parent="GuildTabPanel/MarginContainer/VBoxContainer/HBoxContainer/NewQuest" unique_id=8405]
 layout_mode = 2
 size_flags_horizontal = 4
 size_flags_vertical = 4
@@ -174,7 +195,7 @@ texture = ExtResource("3_dfd1b")
 expand_mode = 3
 stretch_mode = 3
 
-[node name="NewQuestView" parent="GuildTabPanel/VBoxContainer/MarginContainer/HBoxContainer/NewQuest" unique_id=1362477642 instance=ExtResource("8_4myp0")]
+[node name="NewQuestView" parent="GuildTabPanel/MarginContainer/VBoxContainer/HBoxContainer/NewQuest" unique_id=1362477642 instance=ExtResource("8_4myp0")]
 layout_mode = 2
 
-[connection signal="pressed" from="GuildTabPanel/VBoxContainer/MarginContainer/HBoxContainer/VBoxContainer/MarginContainer/StartDayButton" to="." method="_on_start_day_pressed"]
+[connection signal="pressed" from="GuildTabPanel/MarginContainer/VBoxContainer/HBoxContainer/VBoxContainer/MarginContainer/StartDayButton" to="." method="_on_start_day_pressed"]

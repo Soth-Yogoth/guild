@@ -107,5 +107,3 @@ text = "Картельные сговоры не допускают ситуац
 scroll_active = false
 visible_characters = 60
 visible_ratio = 0.0955414
-
-[connection signal="gui_input" from="." to="." method="_on_gui_input"]

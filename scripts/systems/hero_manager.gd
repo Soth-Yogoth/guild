@@ -1,14 +1,15 @@
 extends Node
 
 signal hero_hired(hero: Hero)
+signal dungeon_party_changed
 
 const HIRE_PRICE_STEP := 200
 
 @onready var heroes_database := load("res://resources/hero_database.tres") as HeroDatabase
 @onready var guild_heroes : Array[Hero]
 
-var hero_panel : HeroPanel
 var _hired_count := 0
+var _dungeon_party: Array[Hero]
 
 func _ready() -> void:
 	
@@ -31,12 +32,14 @@ func hire_hero() -> void:
 	GameState.gold -= price
 	hero_hired.emit(hero)
 
-func set_hero_panel(panel : HeroPanel) -> void:
-	hero_panel = panel
+func is_hero_available(hero: Hero) -> bool:
+	return hero != null and hero not in _dungeon_party and hero not in QuestManager.current_party \
+		and not QuestManager.is_hero_on_mission(hero)
 
-func return_hero_into_stuck(hero : Hero) -> void:
-	make_hero_available(hero, true)
-
-func make_hero_available(hero: Hero, available: bool) -> void:
-	if is_instance_valid(hero_panel):
-		hero_panel.set_hero_available(hero, available)
+func replace_dungeon_hero(previous: Hero, replacement: Hero) -> void:
+	if previous == replacement or (replacement != null and not is_hero_available(replacement)):
+		return
+	_dungeon_party.erase(previous)
+	if replacement != null:
+		_dungeon_party.append(replacement)
+	dungeon_party_changed.emit()
