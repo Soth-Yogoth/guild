@@ -7,6 +7,7 @@
 [ext_resource type="Texture2D" uid="uid://bco5y2e2br0g3" path="res://assets/img/progress_bar/progress_bar_dark_pink.png" id="5_i47qe"]
 [ext_resource type="Texture2D" uid="uid://beeo4h7mvcxh0" path="res://assets/img/icons/power_icon_b.png" id="6_x3f0s"]
 [ext_resource type="Texture2D" uid="uid://da5us377tv7tt" path="res://assets/img/progress_bar/progress_bar_blue.png" id="7_thujb"]
+[ext_resource type="Script" path="res://scripts/ui_elements/hero_view/hero_roster_card.gd" id="8_card"]
 
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_asl68"]
 texture = ExtResource("1_3i7vl")
@@ -20,9 +21,11 @@ region_rect = Rect2(245.16516, 201.66084, 80.30838, 82.492935)
 offset_right = 32.6369
 offset_bottom = 33.024536
 theme_override_styles/panel = SubResource("StyleBoxTexture_asl68")
+script = ExtResource("8_card")
 
 [node name="MarginContainer" type="MarginContainer" parent="." unique_id=1529390001]
 layout_mode = 2
+mouse_behavior_recursive = 1
 theme_override_constants/margin_left = 2
 theme_override_constants/margin_top = 2
 theme_override_constants/margin_right = 2
@@ -45,6 +48,7 @@ layout_mode = 2
 theme_override_constants/separation = 20
 
 [node name="HeroName" type="RichTextLabel" parent="MarginContainer/HBoxContainer/VBoxContainer" unique_id=756033352]
+unique_name_in_owner = true
 layout_mode = 2
 text = "Имя"
 fit_content = true
@@ -79,6 +83,7 @@ texture_under = ExtResource("4_h3jv8")
 texture_progress = ExtResource("5_i47qe")
 
 [node name="Energy" type="HBoxContainer" parent="MarginContainer/HBoxContainer/VBoxContainer/VBoxContainer" unique_id=1561278961]
+unique_name_in_owner = true
 layout_mode = 2
 theme_override_constants/separation = 4
 
@@ -104,12 +109,14 @@ texture_under = ExtResource("4_h3jv8")
 texture_progress = ExtResource("7_thujb")
 
 [node name="Stats" type="RichTextLabel" parent="MarginContainer/HBoxContainer/VBoxContainer/VBoxContainer" unique_id=739527744]
+unique_name_in_owner = true
 layout_mode = 2
 bbcode_enabled = true
 text = "[img=24x24]res://assets/img/icons/sword.png[/img]:1 [img=24x24]res://assets/img/icons/brain.png[/img]:1 [img=24x24]res://assets/img/icons/clover.png[/img]:1"
 fit_content = true
 
 [node name="HeroStatus" type="RichTextLabel" parent="MarginContainer/HBoxContainer/VBoxContainer/VBoxContainer" unique_id=1908543385]
+unique_name_in_owner = true
 layout_mode = 2
 theme_override_font_sizes/normal_font_size = 12
 text = "Статус: отдыхает"

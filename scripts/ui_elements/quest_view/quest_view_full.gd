@@ -2,8 +2,10 @@ extends QuestView
 
 signal on_close_button_pressed
 
-@onready var hero_slots := %HeroSlots as HBoxContainer
-@onready var party_section := hero_slots.get_parent() as HBoxContainer
+@onready var hero_slots: HFlowContainer = %HeroSlots
+@onready var party_section := hero_slots.get_parent() as VBoxContainer
+@onready var party_hint: Label = %PartyHint
+@onready var description_scroll: ScrollContainer = $DescriptionScroll
 @onready var result_description: RichTextLabel = %QuestResultDescription
 @onready var reward_label: Label = %QuestRewardLabel
 @onready var claim_reward_button: Button = %ClaimRewardButton
@@ -32,6 +34,7 @@ func _on_close_button_pressed() -> void:
 	on_close_button_pressed.emit()
 
 func _on_current_quest_changed(_quest: Quest) -> void:
+	description_scroll.scroll_vertical = 0
 	for slot in hero_slots.get_children():
 		if slot is QuestHeroSlot:
 			slot.return_hero_to_roster()
@@ -88,6 +91,7 @@ func _on_party_reorganised(party: Array[Hero]) -> void:
 		return
 
 	var is_accepted := quest.status == Quest.ACCEPTED
+	party_hint.visible = is_accepted
 	start_quest_button.visible = is_accepted and not party.is_empty()
 	chance_preview.visible = is_accepted
 	completion_time_preview.visible = quest.status != Quest.COMPLETED

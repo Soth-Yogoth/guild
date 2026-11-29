@@ -5,6 +5,9 @@ class_name NewQuestView extends Control
 var quest : Quest
 var _offer_transition: Tween
 
+func _ready() -> void:
+	GameManager.day_started.connect(try_update_quest)
+
 func _on_quest_answered() -> void:
 	try_update_quest()
 

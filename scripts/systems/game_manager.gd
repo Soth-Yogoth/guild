@@ -1,5 +1,7 @@
 extends Node
 
+signal day_started
+
 var day := 0
 var quests_per_day := 2
 
@@ -9,3 +11,4 @@ func start_new_day() -> void:
 	QuestManager.advance_quest_deadlines()
 	QuestManager.advance_missions()
 	QuestManager.update_available_quests(quests_per_day)
+	day_started.emit()

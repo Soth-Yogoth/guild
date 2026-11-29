@@ -4,6 +4,9 @@
 [ext_resource type="PackedScene" uid="uid://bjreqx4vxnkhw" path="res://scenes/panels/heroes_panel_container.tscn" id="2_8ongn"]
 [ext_resource type="PackedScene" uid="uid://bxl53vh0gccqx" path="res://scenes/panels/quests_panel_container.tscn" id="2_jpori"]
 [ext_resource type="Texture2D" uid="uid://dpaob7nhxk7lc" path="res://assets/img/UI_elements.png" id="2_ynukx"]
+[ext_resource type="PackedScene" uid="uid://dj6hc8wdf286h" path="res://scenes/view/quest_view.tscn" id="3_detail"]
+[ext_resource type="Script" path="res://scripts/ui_elements/quest_view/quests_tab.gd" id="4_tab"]
+[ext_resource type="Script" path="res://scripts/ui_elements/hero_view/available_heroes_list.gd" id="5_roster"]
 
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_an4w8"]
 texture = ExtResource("1_a1rub")
@@ -23,6 +26,7 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
+script = ExtResource("4_tab")
 
 [node name="QuestTabPanel" type="PanelContainer" parent="." unique_id=1801050050]
 texture_filter = 1
@@ -53,13 +57,22 @@ theme_override_constants/margin_bottom = 10
 [node name="HBoxContainer" type="HBoxContainer" parent="QuestTabPanel/VBoxContainer/MarginContainer" unique_id=99475924]
 layout_mode = 2
 
-[node name="HeroesPanelContainer2" parent="QuestTabPanel/VBoxContainer/MarginContainer/HBoxContainer" unique_id=1442573087 instance=ExtResource("2_jpori")]
+[node name="QuestsPanelContainer" parent="QuestTabPanel/VBoxContainer/MarginContainer/HBoxContainer" unique_id=1442573087 instance=ExtResource("2_jpori")]
 layout_mode = 2
 
-[node name="PanelContainer" type="PanelContainer" parent="QuestTabPanel/VBoxContainer/MarginContainer/HBoxContainer" unique_id=177911093]
+[node name="QuestDeatailContainer" type="PanelContainer" parent="QuestTabPanel/VBoxContainer/MarginContainer/HBoxContainer" unique_id=177911093]
+unique_name_in_owner = true
 layout_mode = 2
 size_flags_horizontal = 3
 theme_override_styles/panel = SubResource("StyleBoxTexture_asl68")
 
+[node name="QuestView" parent="QuestTabPanel/VBoxContainer/MarginContainer/HBoxContainer/QuestDeatailContainer" instance=ExtResource("3_detail")]
+unique_name_in_owner = true
+visible = false
+layout_mode = 2
+
 [node name="HeroesPanelContainer" parent="QuestTabPanel/VBoxContainer/MarginContainer/HBoxContainer" unique_id=651043928 instance=ExtResource("2_8ongn")]
 layout_mode = 2
+script = ExtResource("5_roster")
+
+[connection signal="on_close_button_pressed" from="QuestTabPanel/VBoxContainer/MarginContainer/HBoxContainer/QuestDeatailContainer/QuestView" to="." method="_close_quest"]

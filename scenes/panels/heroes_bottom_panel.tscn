@@ -46,27 +46,3 @@ layout_mode = 2
 
 [node name="Control3" parent="PanelContainer/MarginContainer/ScrollContainer/HeroViewContainer" unique_id=1689598947 instance=ExtResource("1_qumul")]
 layout_mode = 2
-
-[node name="HireHeroContainer" type="Control" parent="PanelContainer/MarginContainer/ScrollContainer/HeroViewContainer" unique_id=1773504607]
-unique_name_in_owner = true
-custom_minimum_size = Vector2(150, 200)
-custom_maximum_size = Vector2(150, 200)
-layout_mode = 2
-size_flags_horizontal = 3
-mouse_filter = 1
-
-[node name="PanelContainer" type="PanelContainer" parent="PanelContainer/MarginContainer/ScrollContainer/HeroViewContainer/HireHeroContainer" unique_id=1058146854]
-layout_mode = 1
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-grow_horizontal = 2
-grow_vertical = 2
-mouse_filter = 1
-
-[node name="HireHeroButton" type="Button" parent="PanelContainer/MarginContainer/ScrollContainer/HeroViewContainer/HireHeroContainer/PanelContainer" unique_id=381251611]
-unique_name_in_owner = true
-layout_mode = 2
-disabled = true
-text = "Нанять героя\n(200 золота)"
-flat = true

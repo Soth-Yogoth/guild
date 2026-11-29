@@ -8,11 +8,15 @@
 [ext_resource type="PackedScene" uid="uid://bmhkv56j6bux8" path="res://scenes/ui_elements/meal_slots/meal_3.tscn" id="4_4myp0"]
 [ext_resource type="PackedScene" uid="uid://bp0ldhayvvm2x" path="res://scenes/ui_elements/meal_slots/meal_2.tscn" id="4_nl2q5"]
 [ext_resource type="PackedScene" uid="uid://mih5m0vif8pt" path="res://scenes/view/new_quest_view.tscn" id="8_4myp0"]
+[ext_resource type="Script" uid="uid://fc7rmbp16qd7" path="res://scripts/ui_elements/guild_tab.gd" id="9_guild"]
 
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_fkss4"]
 texture = ExtResource("1_gmn04")
 
 [sub_resource type="FontFile" id="FontFile_yexpf"]
+subpixel_positioning = 0
+msdf_pixel_range = 14
+msdf_size = 128
 cache/0/variation_coordinates = {}
 cache/0/face_index = 0
 cache/0/embolden = 0.0
@@ -64,6 +68,7 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
+script = ExtResource("9_guild")
 
 [node name="GuildTabPanel" type="PanelContainer" parent="." unique_id=644374987]
 texture_filter = 1
@@ -100,7 +105,13 @@ layout_mode = 2
 size_flags_horizontal = 3
 theme_override_constants/separation = 20
 
-[node name="RichTextLabel" type="RichTextLabel" parent="GuildTabPanel/VBoxContainer/MarginContainer/HBoxContainer/VBoxContainer" unique_id=1680455620]
+[node name="VBoxContainer" type="VBoxContainer" parent="GuildTabPanel/VBoxContainer/MarginContainer/HBoxContainer/VBoxContainer" unique_id=78853373]
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_constants/separation = 20
+
+[node name="GoldLabel" type="RichTextLabel" parent="GuildTabPanel/VBoxContainer/MarginContainer/HBoxContainer/VBoxContainer/VBoxContainer" unique_id=1680455620]
+unique_name_in_owner = true
 layout_mode = 2
 theme_override_fonts/normal_font = SubResource("FontFile_yexpf")
 theme_override_font_sizes/normal_font_size = 32
@@ -110,32 +121,44 @@ text = "[img=56x56]res://assets/img/icons/coin.png[/img]: 1000
 "
 fit_content = true
 
-[node name="RichTextLabel2" type="RichTextLabel" parent="GuildTabPanel/VBoxContainer/MarginContainer/HBoxContainer/VBoxContainer" unique_id=1585527197]
+[node name="RichTextLabel2" type="RichTextLabel" parent="GuildTabPanel/VBoxContainer/MarginContainer/HBoxContainer/VBoxContainer/VBoxContainer" unique_id=1585527197]
 layout_mode = 2
 theme_override_font_sizes/normal_font_size = 24
 bbcode_enabled = true
 text = "Расходы: 20[img=28x28]res://assets/img/icons/coin.png[/img]/день"
 fit_content = true
 
-[node name="MealOptionsContainer" type="HBoxContainer" parent="GuildTabPanel/VBoxContainer/MarginContainer/HBoxContainer/VBoxContainer" unique_id=1607964833]
+[node name="MealOptionsContainer" type="HBoxContainer" parent="GuildTabPanel/VBoxContainer/MarginContainer/HBoxContainer/VBoxContainer/VBoxContainer" unique_id=1607964833]
 layout_mode = 2
 size_flags_horizontal = 0
 size_flags_vertical = 2
 theme_override_constants/separation = 10
 
-[node name="PanelContainer" parent="GuildTabPanel/VBoxContainer/MarginContainer/HBoxContainer/VBoxContainer/MealOptionsContainer" unique_id=350269151 instance=ExtResource("2_k51k2")]
+[node name="PanelContainer" parent="GuildTabPanel/VBoxContainer/MarginContainer/HBoxContainer/VBoxContainer/VBoxContainer/MealOptionsContainer" unique_id=350269151 instance=ExtResource("2_k51k2")]
 layout_mode = 2
 
-[node name="PanelContainer2" parent="GuildTabPanel/VBoxContainer/MarginContainer/HBoxContainer/VBoxContainer/MealOptionsContainer" unique_id=245659667 instance=ExtResource("3_nl2q5")]
+[node name="PanelContainer2" parent="GuildTabPanel/VBoxContainer/MarginContainer/HBoxContainer/VBoxContainer/VBoxContainer/MealOptionsContainer" unique_id=245659667 instance=ExtResource("3_nl2q5")]
 layout_mode = 2
 
-[node name="PanelContainer3" parent="GuildTabPanel/VBoxContainer/MarginContainer/HBoxContainer/VBoxContainer/MealOptionsContainer" unique_id=1872233002 instance=ExtResource("4_nl2q5")]
+[node name="PanelContainer3" parent="GuildTabPanel/VBoxContainer/MarginContainer/HBoxContainer/VBoxContainer/VBoxContainer/MealOptionsContainer" unique_id=1872233002 instance=ExtResource("4_nl2q5")]
 layout_mode = 2
 
-[node name="PanelContainer4" parent="GuildTabPanel/VBoxContainer/MarginContainer/HBoxContainer/VBoxContainer/MealOptionsContainer" unique_id=450569750 instance=ExtResource("4_4myp0")]
+[node name="PanelContainer4" parent="GuildTabPanel/VBoxContainer/MarginContainer/HBoxContainer/VBoxContainer/VBoxContainer/MealOptionsContainer" unique_id=450569750 instance=ExtResource("4_4myp0")]
 layout_mode = 2
 
-[node name="PanelContainer" type="PanelContainer" parent="GuildTabPanel/VBoxContainer/MarginContainer/HBoxContainer" unique_id=392339306]
+[node name="MarginContainer" type="MarginContainer" parent="GuildTabPanel/VBoxContainer/MarginContainer/HBoxContainer/VBoxContainer" unique_id=1403274936]
+layout_mode = 2
+theme_override_constants/margin_top = 20
+theme_override_constants/margin_bottom = 20
+
+[node name="StartDayButton" type="Button" parent="GuildTabPanel/VBoxContainer/MarginContainer/HBoxContainer/VBoxContainer/MarginContainer" unique_id=13250773]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(200, 40)
+layout_mode = 2
+size_flags_horizontal = 0
+text = "Начать день"
+
+[node name="NewQuest" type="PanelContainer" parent="GuildTabPanel/VBoxContainer/MarginContainer/HBoxContainer" unique_id=392339306]
 custom_minimum_size = Vector2(940, 740)
 custom_maximum_size = Vector2(940, 740)
 layout_mode = 2
@@ -143,7 +166,7 @@ size_flags_horizontal = 4
 size_flags_vertical = 0
 theme_override_styles/panel = SubResource("StyleBoxTexture_umcyh")
 
-[node name="TextureRect" type="TextureRect" parent="GuildTabPanel/VBoxContainer/MarginContainer/HBoxContainer/PanelContainer" unique_id=8405]
+[node name="TextureRect" type="TextureRect" parent="GuildTabPanel/VBoxContainer/MarginContainer/HBoxContainer/NewQuest" unique_id=8405]
 layout_mode = 2
 size_flags_horizontal = 4
 size_flags_vertical = 4
@@ -151,5 +174,7 @@ texture = ExtResource("3_dfd1b")
 expand_mode = 3
 stretch_mode = 3
 
-[node name="NewQuestView" parent="GuildTabPanel/VBoxContainer/MarginContainer/HBoxContainer/PanelContainer" unique_id=1362477642 instance=ExtResource("8_4myp0")]
+[node name="NewQuestView" parent="GuildTabPanel/VBoxContainer/MarginContainer/HBoxContainer/NewQuest" unique_id=1362477642 instance=ExtResource("8_4myp0")]
 layout_mode = 2
+
+[connection signal="pressed" from="GuildTabPanel/VBoxContainer/MarginContainer/HBoxContainer/VBoxContainer/MarginContainer/StartDayButton" to="." method="_on_start_day_pressed"]

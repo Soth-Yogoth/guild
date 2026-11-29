@@ -6,23 +6,29 @@ var hero: Hero
 var _read_only := false
 
 func _can_drop_data(pos, data) -> bool:
-	return not _read_only and data is HeroPreview and data.drag_enabled and data.hero != null \
+	var quest := QuestManager.current_quest
+	if _read_only or quest == null or quest.status != Quest.ACCEPTED:
+		return false
+	if data is Hero:
+		return data not in QuestManager.current_party and not QuestManager.is_hero_on_mission(data)
+	return data is HeroPreview and data.drag_enabled and data.hero != null \
 		and data != hero_preview and not QuestManager.is_hero_on_mission(data.hero)
 
 func _drop_data(pos, data) -> void:
 	if not _can_drop_data(pos, data):
 		return
 
-	var dragged_preview := data as HeroPreview
-	var source_slot := dragged_preview.get_parent() as QuestHeroSlot
 	var previous_hero := hero
-	_set_hero(dragged_preview.hero)
+	if data is HeroPreview:
+		var source_slot := data.get_parent() as QuestHeroSlot
+		if source_slot != null:
+			_set_hero(data.hero)
+			source_slot._set_hero(previous_hero)
+			return
 
-	if source_slot != null:
-		source_slot._set_hero(previous_hero)
-	else:
-		_return_to_roster(previous_hero)
-		QuestManager.add_hero_to_party(hero)
+	_set_hero(data.hero if data is HeroPreview else data)
+	_return_to_roster(previous_hero)
+	QuestManager.add_hero_to_party(hero)
 
 func _set_hero(new_hero: Hero) -> void:
 	

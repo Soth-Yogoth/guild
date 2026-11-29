@@ -20,7 +20,8 @@ func fill(quest: Quest) -> void:
 		quest.progress_changed.connect(_refresh_quest_state)
 	
 	title_label.text = quest.title
-	description_label.text = quest.description
+	if description_label != null:
+		description_label.text = quest.description
 	_refresh_quest_state()
 
 func _refresh_quest_state() -> void:

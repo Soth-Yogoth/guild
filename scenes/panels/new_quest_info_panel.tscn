@@ -1,16 +1,23 @@
 [gd_scene format=3 uid="uid://cko4e51p2i601"]
 
 [ext_resource type="Script" uid="uid://lmjurdqjp1lw" path="res://scripts/ui_elements/quest_view/new_quest_info_panel.gd" id="1_n67l7"]
+[ext_resource type="Texture2D" uid="uid://dpaob7nhxk7lc" path="res://assets/img/UI_elements.png" id="1_xefta"]
 [ext_resource type="Script" uid="uid://cmu7r51c4em87" path="res://scripts/ui_elements/animated_RTL.gd" id="2_b4ff3"]
 [ext_resource type="Texture2D" uid="uid://dw4l6xj473cve" path="res://assets/img/buttons/green_button_free.png" id="3_71ycc"]
 [ext_resource type="Texture2D" uid="uid://bs2lwxox2ssa5" path="res://assets/img/buttons/green_button_presed.png" id="4_0nekr"]
 [ext_resource type="Texture2D" uid="uid://dar5mgg8nwyvy" path="res://assets/img/buttons/red_button_free.png" id="5_yg53y"]
 [ext_resource type="Texture2D" uid="uid://dtkt2vs0cn5ah" path="res://assets/img/buttons/red_button_presed.png" id="6_uljhd"]
 
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_jgdru"]
+texture = ExtResource("1_xefta")
+texture_margin_left = 16.46079
+texture_margin_top = 16.460789
+texture_margin_right = 16.302513
+texture_margin_bottom = 16.853317
+region_rect = Rect2(862.84973, 374.02103, 80, 82)
+
 [node name="QuestInfo" type="PanelContainer" unique_id=1260343331]
-self_modulate = Color(3.9777355, 2.6733465, 1.8432809, 1)
-custom_minimum_size = Vector2(400, 400)
-custom_maximum_size = Vector2(400, 400)
+custom_maximum_size = Vector2(400, 500)
 anchors_preset = 8
 anchor_left = 0.5
 anchor_top = 0.5
@@ -23,10 +30,13 @@ offset_bottom = 20.0
 grow_horizontal = 2
 grow_vertical = 2
 mouse_filter = 1
+theme_override_styles/panel = SubResource("StyleBoxTexture_jgdru")
 script = ExtResource("1_n67l7")
 
 [node name="MarginContainer" type="MarginContainer" parent="." unique_id=1196426592]
 layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
 theme_override_constants/margin_left = 20
 theme_override_constants/margin_top = 20
 theme_override_constants/margin_right = 20
