@@ -13,6 +13,12 @@ const MEAL_COSTS := {
 	Meal.HEARTY: 80,
 	Meal.LUXURIOUS: 250,
 }
+const MEAL_HEALING := {
+	Meal.NONE: 0,
+	Meal.MODEST: 1,
+	Meal.HEARTY: 2,
+	Meal.LUXURIOUS: 8,
+}
 
 var famous := 10:
 	set(value):
@@ -40,3 +46,6 @@ var hero_limit := 10:
 
 func get_daily_meal_cost() -> int:
 	return MEAL_COSTS[guild_meal]
+
+func get_daily_meal_healing() -> int:
+	return MEAL_HEALING[guild_meal]

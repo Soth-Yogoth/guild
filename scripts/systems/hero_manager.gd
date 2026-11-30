@@ -47,6 +47,16 @@ func complete_daily_activities() -> void:
 	_activities.clear()
 	activities_changed.emit()
 
+func restore_daily_health(amount: int) -> void:
+	if amount <= 0:
+		return
+	for hero in guild_heroes:
+		if not is_hero_available(hero):
+			continue
+		var max_health := mini(hero.hp_max, HeroData.max_value)
+		if hero.hp_current < max_health:
+			hero.hp_current = mini(hero.hp_current + amount, max_health)
+
 func remove_dead_hero(hero: Hero) -> void:
 	
 	if hero not in guild_heroes:
