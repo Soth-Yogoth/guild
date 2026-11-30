@@ -46,11 +46,15 @@ func generate_hero_candidate() -> Hero:
 
 	return hero_candidate
 	
-func hire_candidate() -> void:
+func has_hiring_capacity() -> bool:
+	return guild_heroes.size() < GameState.hero_limit
+
+func hire_candidate() -> bool:
 	
-	if hero_candidate == null: return
-	
+	if hero_candidate == null or not has_hiring_capacity():
+		return false
+
 	guild_heroes.append(hero_candidate)
-	hero_hired.emit()
-	
 	hero_candidate = null
+	hero_hired.emit()
+	return true

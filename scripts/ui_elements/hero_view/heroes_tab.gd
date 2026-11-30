@@ -18,6 +18,7 @@ func _ready() -> void:
 		
 	HeroManager.hero_hired.connect(refill_grid)
 	HeroManager.hero_died.connect(refill_grid)
+	GameState.hero_limit_changed.connect(refill_grid.unbind(1))
 	DungeonManager.party_changed.connect(_refresh_statuses)
 	QuestManager.current_party_reorganised.connect(_refresh_statuses.unbind(1))
 	QuestManager.on_quest_finished.connect(_refresh_statuses.unbind(1))
@@ -41,12 +42,16 @@ func refill_grid() -> void:
 	
 	for hero in HeroManager.guild_heroes:
 		_add_hero(hero)
-		
-	if (HeroManager.guild_heroes.size() < GameState.hero_limit):
-		
-		var hire_button := HERO_HIRE_SLOT.instantiate() as Button
-		hire_button.pressed.connect(_show_hiring_panel)
-		grid.add_child(hire_button)
+
+	if not HeroManager.has_hiring_capacity():
+		if hiring_hero_info.visible:
+			hiring_hero_info.hide()
+			tip_label.show()
+		return
+
+	var hire_button := HERO_HIRE_SLOT.instantiate() as Button
+	hire_button.pressed.connect(_show_hiring_panel)
+	grid.add_child(hire_button)
 
 func _show_hero(hero: Hero) -> void:
 	tip_label.hide()
@@ -60,10 +65,12 @@ func _close_hero() -> void:
 	guild_hero_info.hide()
 	tip_label.show()
 	
-func _show_hiring_panel() -> void: 
-		
-	var hero : Hero = HeroManager.hero_candidate if !HeroManager.hero_candidate == null \
-		else HeroManager.generate_hero_candidate()
+func _show_hiring_panel() -> void:
+	if not HeroManager.has_hiring_capacity():
+		return
+	var hero := HeroManager.hero_candidate
+	if hero == null:
+		hero = HeroManager.generate_hero_candidate()
 	
 	tip_label.hide()
 	guild_hero_info.hide()
@@ -74,7 +81,8 @@ func _refresh_statuses() -> void:
 	
 	for child in grid.get_children():
 		var card := child as HeroRosterCard
-		if card == null: return
+		if card == null:
+			continue
 		card.show_status(_hero_status(card.hero))
 		
 	if guild_hero_info.hero != null:

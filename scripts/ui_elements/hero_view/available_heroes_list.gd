@@ -11,14 +11,20 @@ func _ready() -> void:
 		hero_list.remove_child(hero_card)
 		hero_card.queue_free()
 
-	HeroManager.hero_hired.connect(_add_hero)
-	HeroManager.hero_died.connect(_remove_hero)
+	HeroManager.hero_hired.connect(_sync_roster)
+	HeroManager.hero_died.connect(_sync_roster)
 	DungeonManager.party_changed.connect(_refresh_availability)
 	QuestManager.current_party_reorganised.connect(_on_quest_party_changed)
 	QuestManager.on_quest_finished.connect(_on_quest_finished)
-	
+	_sync_roster()
+
+func _sync_roster() -> void:
+	for hero in _cards.keys():
+		if hero not in HeroManager.guild_heroes:
+			_remove_hero(hero)
 	for hero in HeroManager.guild_heroes:
-		_add_hero(hero)
+		if hero not in _cards:
+			_add_hero(hero)
 
 func _add_hero(hero: Hero) -> void:
 	var card := HERO_CARD.instantiate() as HeroRosterCard
