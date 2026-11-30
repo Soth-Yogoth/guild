@@ -138,7 +138,7 @@ func _resolve_expedition(dungeon: Dungeon, party: Array[Hero]) -> ExpeditionResu
 	var result := ExpeditionResult.new()
 	var search_score := luck + 2 * intelligence
 	for artifact in _draw_artifacts(dungeon):
-		if search_score * randf_range(0.0, 2.0) > 10 * artifact.get_level():
+		if search_score * randf_range(0.0, 3.0) > 15 * artifact.get_level():
 			result.artifacts.append(artifact)
 
 	var combat_score := luck + 2 * strength
