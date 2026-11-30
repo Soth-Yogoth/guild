@@ -94,18 +94,24 @@ func start_expedition(dungeon: Dungeon) -> void:
 	party_changed.emit()
 
 func advance_expeditions() -> void:
+	
 	for dungeon in _expeditions.keys():
 		var expedition := _expeditions[dungeon]
 		expedition.days_remaining -= 1
+		
 		if expedition.days_remaining > 0:
 			expedition_changed.emit(dungeon)
 			continue
+			
 		var result := _resolve_expedition(dungeon, expedition.party)
 		_results[dungeon] = result
 		_expeditions.erase(dungeon)
 		party_changed.emit()
 		expedition_changed.emit(dungeon)
 		expedition_finished.emit(dungeon, result)
+		
+		for artifact in result.artifacts:
+			GameState.gold += artifact.worth
 
 func _draw_artifacts(dungeon: Dungeon) -> Array[Artifact]:
 	var candidates: Array[Artifact]

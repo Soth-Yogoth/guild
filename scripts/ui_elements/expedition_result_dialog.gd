@@ -14,10 +14,16 @@ func _on_expedition_finished(dungeon: Dungeon, result: DungeonManager.Expedition
 	lines.append("%s побеждён." % [dungeon.guard] if result.guardian_defeated \
 	else "%s разгромил отряд. Выжившие герои бежали."  % [dungeon.guard])
 	
-	lines.append("Сохранено артефактов: %d." % result.artifacts.size())
+	var artifacts_value := 0
+	
+	for artifact in result.artifacts:
+		artifacts_value += artifact.worth
+	
+	lines.append("Удалось забрать %d артефактов. Суммарная стоимость артефактов: %d" \
+		% [result.artifacts.size(), artifacts_value])
 	
 	if result.lost_artifact_count > 0:
-		lines.append("Потеряно: %d." % result.lost_artifact_count)
+		lines.append("При побеге потеряно артефактов: %d." % result.lost_artifact_count)
 		
 	if not result.fallen_heroes.is_empty():
 		lines.append("Погибшие: %s." % ", ".join(result.fallen_heroes))
