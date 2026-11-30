@@ -1,35 +1,17 @@
 extends Node
 
-signal hero_hired(hero: Hero)
-signal hero_died(hero: Hero)
-
-const HIRE_PRICE_STEP := 200
+signal hero_hired()
+signal hero_died()
 
 @onready var heroes_database := load("res://resources/hero_database.tres") as HeroDatabase
 @onready var guild_heroes : Array[Hero]
 
-var _hired_count := 0
+var hero_candidate : Hero
 
 func _ready() -> void:
 	
 	for hero_data in heroes_database.heroes:
 		guild_heroes.append(Hero.create_from_data(hero_data))
-
-func get_hire_price() -> int:
-	return HIRE_PRICE_STEP * (_hired_count + 1)
-
-func hire_hero() -> void:
-	var price := get_hire_price()
-	if GameState.gold < price:
-		return
-
-	_hired_count += 1
-	var hero := Hero.new()
-	hero.name = "Новобранец %d" % _hired_count
-	hero.intelligence = randi_range(1, 6)
-	guild_heroes.append(hero)
-	GameState.gold -= price
-	hero_hired.emit(hero)
 
 func is_hero_available(hero: Hero) -> bool:
 	return hero != null and hero in guild_heroes and not DungeonManager.is_hero_assigned(hero) \
@@ -37,7 +19,38 @@ func is_hero_available(hero: Hero) -> bool:
 		and not QuestManager.is_hero_on_mission(hero)
 
 func remove_dead_hero(hero: Hero) -> void:
+	
 	if hero not in guild_heroes:
 		return
+		
 	guild_heroes.erase(hero)
-	hero_died.emit(hero)
+	hero_died.emit()
+	
+func generate_hero_candidate() -> Hero:
+	
+	hero_candidate = Hero.new()
+	
+	hero_candidate.name = "Герой"
+	hero_candidate.hp_max = 8
+	hero_candidate.hp_current = hero_candidate.hp_max
+	hero_candidate.energy = 8
+
+	var stats: Array[int] = [1, 1, 1]
+	var bonus_points := randi_range(3, 5)
+	for _point in range(bonus_points):
+		stats[randi_range(0, stats.size() - 1)] += 1
+		
+	hero_candidate.atk = stats[0]
+	hero_candidate.luck = stats[1]
+	hero_candidate.intelligence = stats[2]
+
+	return hero_candidate
+	
+func hire_candidate() -> void:
+	
+	if hero_candidate == null: return
+	
+	guild_heroes.append(hero_candidate)
+	hero_hired.emit()
+	
+	hero_candidate = null

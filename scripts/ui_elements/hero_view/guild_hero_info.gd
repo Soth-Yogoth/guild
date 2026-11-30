@@ -1,6 +1,4 @@
-extends MarginContainer
-
-signal closed
+extends Control
 
 @onready var hero_name: RichTextLabel = %HeroName
 @onready var energy_bar: TextureProgressBar = %EnergyBar
@@ -29,6 +27,3 @@ func clear() -> void:
 func _refresh_stats() -> void:
 	stats.fill(hero)
 	energy_bar.value = hero.energy
-
-func _on_close_button_pressed() -> void:
-	closed.emit()
