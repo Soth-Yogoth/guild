@@ -1,0 +1,7 @@
+[gd_resource type="Resource" script_class="Artifact" format=3 uid="uid://bec6q68jx3dug"]
+
+[ext_resource type="Script" uid="uid://8tofc0qsptf4" path="res://scripts/resources/dungeon/artifact.gd" id="1_26116"]
+
+[resource]
+script = ExtResource("1_26116")
+metadata/_custom_type_script = "uid://8tofc0qsptf4"

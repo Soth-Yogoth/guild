@@ -54,7 +54,6 @@ func _set_hero(new_hero: Hero) -> void:
 		return
 
 	hero_preview.fill(hero)
-	hero_preview.mouse_filter = MOUSE_FILTER_PASS
 
 func return_hero_to_roster() -> void:
 	if _read_only:

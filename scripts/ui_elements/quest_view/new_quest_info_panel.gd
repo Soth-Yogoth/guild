@@ -3,8 +3,7 @@ extends PanelContainer
 var quest: Quest
 var _interactive := false
 
-signal quest_accepted
-signal quest_declined
+signal quest_answered
 
 func _ready() -> void:
 	set_interactive(false)
@@ -33,13 +32,13 @@ func _on_accept() -> void:
 		return
 
 	QuestManager.accept_quest(answered_quest)
-	quest_accepted.emit()
+	quest_answered.emit()
 
 func _on_decline() -> void:
 	if _take_quest() == null:
 		return
 
-	quest_declined.emit()
+	quest_answered.emit()
 
 func _take_quest() -> Quest:
 	if not _interactive or quest == null:

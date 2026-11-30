@@ -1,8 +1,8 @@
 class_name QuestView extends Control
 
-var title_label : RichTextLabel
-var description_label : RichTextLabel
-var deadline_label : RichTextLabel
+@onready var title_label: RichTextLabel = %TitleLabel
+@onready var description_label := get_node_or_null("%ContentLabel") as RichTextLabel
+@onready var deadline_label: RichTextLabel = %DeadlineLabel
 @onready var status_label := get_node_or_null("%StatusLabel") as Label
 
 var quest : Quest

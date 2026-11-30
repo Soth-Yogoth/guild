@@ -11,6 +11,14 @@ texture_margin_right = 16.221317
 texture_margin_bottom = 16.853317
 region_rect = Rect2(241.24957, 533.70526, 80, 82.074905)
 
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_tkqgm"]
+texture = ExtResource("1_hvw24")
+texture_margin_left = 16.172386
+texture_margin_top = 16.172386
+texture_margin_right = 17.16761
+texture_margin_bottom = 17.16761
+region_rect = Rect2(547.61066, 373.99124, 80, 82)
+
 [node name="Control" type="PanelContainer" unique_id=1611745471]
 custom_minimum_size = Vector2(420, 480)
 theme_override_styles/panel = SubResource("StyleBoxTexture_asl68")
@@ -26,14 +34,14 @@ theme_override_constants/margin_bottom = 10
 layout_mode = 2
 theme_override_constants/separation = 20
 
-[node name="RichTextLabel" type="RichTextLabel" parent="MarginContainer/VBoxContainer" unique_id=1417654055]
+[node name="DungeonTitleLabel" type="RichTextLabel" parent="MarginContainer/VBoxContainer" unique_id=1417654055]
 layout_mode = 2
 theme_override_font_sizes/normal_font_size = 24
 text = "Название"
 fit_content = true
 horizontal_alignment = 1
 
-[node name="RichTextLabel2" type="RichTextLabel" parent="MarginContainer/VBoxContainer" unique_id=1966856606]
+[node name="DungeonDescription" type="RichTextLabel" parent="MarginContainer/VBoxContainer" unique_id=1966856606]
 layout_mode = 2
 text = "Какое-то описание
 Какое-то описание
@@ -43,25 +51,27 @@ text = "Какое-то описание
 "
 fit_content = true
 
-[node name="RichTextLabel3" type="RichTextLabel" parent="MarginContainer/VBoxContainer" unique_id=344573039]
+[node name="DifficultLabel" type="RichTextLabel" parent="MarginContainer/VBoxContainer" unique_id=344573039]
 layout_mode = 2
 text = "Сложность: низкая"
 fit_content = true
 
-[node name="RichTextLabel4" type="RichTextLabel" parent="MarginContainer/VBoxContainer" unique_id=1960642986]
+[node name="TimeLabel" type="RichTextLabel" parent="MarginContainer/VBoxContainer" unique_id=1960642986]
 layout_mode = 2
 text = "Время в пути: 3 дня"
 fit_content = true
 
-[node name="RichTextLabel5" type="RichTextLabel" parent="MarginContainer/VBoxContainer" unique_id=1044714952]
+[node name="ResearchPercent" type="RichTextLabel" parent="MarginContainer/VBoxContainer" unique_id=1044714952]
 layout_mode = 2
 text = "Исследовано: 0%"
 fit_content = true
 
 [node name="ScrollContainer" type="ScrollContainer" parent="MarginContainer/VBoxContainer" unique_id=8277546]
+texture_filter = 1
 layout_mode = 2
 size_flags_horizontal = 4
 size_flags_vertical = 3
+theme_override_styles/panel = SubResource("StyleBoxTexture_tkqgm")
 horizontal_scroll_mode = 0
 
 [node name="GridContainer" type="GridContainer" parent="MarginContainer/VBoxContainer/ScrollContainer" unique_id=748405431]

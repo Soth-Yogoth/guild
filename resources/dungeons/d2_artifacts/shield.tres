@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="Artifact" format=3]
+
+[ext_resource type="Script" path="res://scripts/resources/dungeon/artifact.gd" id="1_o3p1w"]
+[ext_resource type="Texture2D" path="res://assets/img/icons/question.png" id="2_h5oq7"]
+
+[resource]
+script = ExtResource("1_o3p1w")
+title = "Щит с гербом"
+self_rare = 1
+sprite = ExtResource("2_h5oq7")
+metadata/_custom_type_script = "uid://8tofc0qsptf4"

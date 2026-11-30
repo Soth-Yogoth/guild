@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://b5fp7pjch34rm"]
 
-[ext_resource type="Script" uid="uid://c6ut6tppee3o2" path="res://scripts/ui_elements/hero_view/hero_preview_dragged.gd" id="1_8dw3p"]
+[ext_resource type="Script" uid="uid://bv1k7vv2en62o" path="res://scripts/ui_elements/hero_view/hero_view_base.gd" id="1_8dw3p"]
 
 [ext_resource type="PackedScene" path="res://scenes/panels/hero_stats.tscn" id="9_stats"]
 

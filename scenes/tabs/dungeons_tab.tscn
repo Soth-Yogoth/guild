@@ -16,6 +16,7 @@
 [ext_resource type="Texture2D" uid="uid://datq47sym5kq" path="res://assets/img/icons/famous_good.png" id="7_15bg7"]
 [ext_resource type="Texture2D" uid="uid://bh8uid1pneyqx" path="res://assets/img/cross_selected_silver.png" id="7_e3mev"]
 [ext_resource type="PackedScene" uid="uid://dd41p0v4hswli" path="res://scenes/panels/dungeon_detail_panel.tscn" id="8_2g42i"]
+[ext_resource type="Texture2D" uid="uid://dtdi361x3wdja" path="res://assets/img/icons/lock.png" id="14_tkqgm"]
 
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_l1x2f"]
 texture = ExtResource("1_rgxe1")
@@ -27,6 +28,14 @@ texture_margin_top = 16.302502
 texture_margin_right = 15.985949
 texture_margin_bottom = 16.144226
 region_rect = Rect2(860.14374, 536.78674, 79.81, 81.894806)
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_asl68"]
+texture = ExtResource("2_citqx")
+texture_margin_left = 16.543137
+texture_margin_top = 16.485363
+texture_margin_right = 16.102652
+texture_margin_bottom = 16.589993
+region_rect = Rect2(545.34314, 703.9587, 80.48718, 82.690735)
 
 [node name="Control" type="Control" unique_id=933372790]
 layout_mode = 3
@@ -191,12 +200,53 @@ grow_horizontal = 2
 grow_vertical = 2
 size_flags_horizontal = 4
 size_flags_vertical = 4
+disabled = true
 toggle_mode = true
 button_group = ExtResource("4_5e0di")
 texture_normal = ExtResource("5_2g42i")
 texture_pressed = ExtResource("6_j1e34")
 texture_hover = ExtResource("7_e3mev")
 ignore_texture_size = true
+stretch_mode = 4
+
+[node name="Button" type="Button" parent="DungeonsTabPanel/MarginContainer/VBoxContainer/HBoxContainer/PanelContainer/MarginContainer/TextureRect/DungeonB" unique_id=416601473]
+layout_mode = 1
+offset_left = 48.0
+offset_top = 38.0
+offset_right = 145.0
+offset_bottom = 76.07538
+theme_override_styles/normal = SubResource("StyleBoxTexture_asl68")
+
+[node name="RichTextLabel" type="RichTextLabel" parent="DungeonsTabPanel/MarginContainer/VBoxContainer/HBoxContainer/PanelContainer/MarginContainer/TextureRect/DungeonB/Button" unique_id=1756080162]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_font_sizes/normal_font_size = 12
+bbcode_enabled = true
+text = " 20.000[img=16x16]res://assets/img/icons/coin.png[/img]"
+fit_content = true
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="TextureRect" type="TextureRect" parent="DungeonsTabPanel/MarginContainer/VBoxContainer/HBoxContainer/PanelContainer/MarginContainer/TextureRect/DungeonB/Button" unique_id=1174994778]
+texture_filter = 1
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -64.32291
+offset_top = -16.03772
+offset_right = -30.322906
+offset_bottom = 17.96228
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("14_tkqgm")
+expand_mode = 3
 stretch_mode = 4
 
 [node name="DungeonC" type="TextureButton" parent="DungeonsTabPanel/MarginContainer/VBoxContainer/HBoxContainer/PanelContainer/MarginContainer/TextureRect" unique_id=761528003]
@@ -217,12 +267,53 @@ grow_horizontal = 2
 grow_vertical = 2
 size_flags_horizontal = 4
 size_flags_vertical = 4
+disabled = true
 toggle_mode = true
 button_group = ExtResource("4_5e0di")
 texture_normal = ExtResource("5_2g42i")
 texture_pressed = ExtResource("6_j1e34")
 texture_hover = ExtResource("7_e3mev")
 ignore_texture_size = true
+stretch_mode = 4
+
+[node name="Button2" type="Button" parent="DungeonsTabPanel/MarginContainer/VBoxContainer/HBoxContainer/PanelContainer/MarginContainer/TextureRect/DungeonC" unique_id=2143539387]
+layout_mode = 1
+offset_left = 41.0
+offset_top = 32.0
+offset_right = 138.0
+offset_bottom = 70.07538
+theme_override_styles/normal = SubResource("StyleBoxTexture_asl68")
+
+[node name="RichTextLabel" type="RichTextLabel" parent="DungeonsTabPanel/MarginContainer/VBoxContainer/HBoxContainer/PanelContainer/MarginContainer/TextureRect/DungeonC/Button2" unique_id=821813887]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_font_sizes/normal_font_size = 12
+bbcode_enabled = true
+text = " 40.000[img=16x16]res://assets/img/icons/coin.png[/img]"
+fit_content = true
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="TextureRect" type="TextureRect" parent="DungeonsTabPanel/MarginContainer/VBoxContainer/HBoxContainer/PanelContainer/MarginContainer/TextureRect/DungeonC/Button2" unique_id=155004516]
+texture_filter = 1
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -64.32291
+offset_top = -16.03772
+offset_right = -30.322906
+offset_bottom = 17.96228
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("14_tkqgm")
+expand_mode = 3
 stretch_mode = 4
 
 [node name="DungeonD" type="TextureButton" parent="DungeonsTabPanel/MarginContainer/VBoxContainer/HBoxContainer/PanelContainer/MarginContainer/TextureRect" unique_id=1400383259]
@@ -243,12 +334,53 @@ grow_horizontal = 2
 grow_vertical = 2
 size_flags_horizontal = 4
 size_flags_vertical = 4
+disabled = true
 toggle_mode = true
 button_group = ExtResource("4_5e0di")
 texture_normal = ExtResource("5_2g42i")
 texture_pressed = ExtResource("6_j1e34")
 texture_hover = ExtResource("7_e3mev")
 ignore_texture_size = true
+stretch_mode = 4
+
+[node name="Button3" type="Button" parent="DungeonsTabPanel/MarginContainer/VBoxContainer/HBoxContainer/PanelContainer/MarginContainer/TextureRect/DungeonD" unique_id=1595008307]
+layout_mode = 1
+offset_left = 42.0
+offset_top = 25.999985
+offset_right = 139.0
+offset_bottom = 64.07536
+theme_override_styles/normal = SubResource("StyleBoxTexture_asl68")
+
+[node name="RichTextLabel" type="RichTextLabel" parent="DungeonsTabPanel/MarginContainer/VBoxContainer/HBoxContainer/PanelContainer/MarginContainer/TextureRect/DungeonD/Button3" unique_id=1194144917]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_font_sizes/normal_font_size = 12
+bbcode_enabled = true
+text = " 500.000[img=16x16]res://assets/img/icons/coin.png[/img]"
+fit_content = true
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="TextureRect" type="TextureRect" parent="DungeonsTabPanel/MarginContainer/VBoxContainer/HBoxContainer/PanelContainer/MarginContainer/TextureRect/DungeonD/Button3" unique_id=504595074]
+texture_filter = 1
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -64.32291
+offset_top = -16.03772
+offset_right = -30.322906
+offset_bottom = 17.96228
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("14_tkqgm")
+expand_mode = 3
 stretch_mode = 4
 
 [node name="Control" parent="DungeonsTabPanel/MarginContainer/VBoxContainer/HBoxContainer/PanelContainer" unique_id=1611745471 instance=ExtResource("8_2g42i")]

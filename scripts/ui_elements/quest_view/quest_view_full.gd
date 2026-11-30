@@ -15,11 +15,6 @@ var chance_preview: RichTextLabel
 var completion_time_preview: RichTextLabel
 
 func _ready() -> void:
-	
-	title_label = %QuestTitle
-	description_label = %QuestDescription
-	deadline_label = %DeadlineLabel
-	
 	start_quest_button = %StartQuestButton
 	QuestManager.current_party_reorganised.connect(_on_party_reorganised)
 	QuestManager.current_quest_changed.connect(_on_current_quest_changed)

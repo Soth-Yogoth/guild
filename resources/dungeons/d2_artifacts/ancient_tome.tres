@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="Artifact" format=3]
+
+[ext_resource type="Script" path="res://scripts/resources/dungeon/artifact.gd" id="1_0atd2"]
+[ext_resource type="Texture2D" path="res://assets/img/icons/question.png" id="2_5dpqh"]
+
+[resource]
+script = ExtResource("1_0atd2")
+title = "Древний фолиант"
+self_rare = 2
+sprite = ExtResource("2_5dpqh")
+metadata/_custom_type_script = "uid://8tofc0qsptf4"

@@ -6,7 +6,6 @@ const GuildHeroInfo := preload("res://scripts/ui_elements/hero_view/guild_hero_i
 @onready var grid: GridContainer = %GridContainer
 @onready var detail_container: PanelContainer = %HeroDetails
 @onready var guild_hero_info: GuildHeroInfo = %GuildHeroInfo
-@onready var hiring_hero_info: Control = %HiringHeroInfo
 @onready var tip_label: RichTextLabel = %TipLabel
 
 func _ready() -> void:
@@ -28,7 +27,6 @@ func _add_hero(hero: Hero) -> void:
 	card.show_status(_hero_status(hero))
 
 func _show_hero(hero: Hero) -> void:
-	hiring_hero_info.hide()
 	tip_label.hide()
 	guild_hero_info.fill(hero)
 	guild_hero_info.show_status(_hero_status(hero))

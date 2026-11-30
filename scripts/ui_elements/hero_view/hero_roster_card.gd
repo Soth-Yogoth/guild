@@ -18,9 +18,9 @@ var _click_pending := false
 func fill(hero_data: Hero) -> void:
 	if hero != hero_data:
 		if hero != null:
-			_set_stat_connections(false)
+			hero.stats_changed.disconnect(_refresh_stats)
 		hero = hero_data
-		_set_stat_connections(true)
+		hero.stats_changed.connect(_refresh_stats)
 
 	hero_name.text = hero.name
 	hero_status.hide()
@@ -38,14 +38,7 @@ func show_status(status: String) -> void:
 	hero_status.text = status
 	hero_status.show()
 
-func _set_stat_connections(connected: bool) -> void:
-	for stat_changed in hero.get_stat_signals():
-		if connected:
-			stat_changed.connect(_refresh_stats)
-		else:
-			stat_changed.disconnect(_refresh_stats)
-
-func _refresh_stats(_value: int = 0) -> void:
+func _refresh_stats() -> void:
 	health_bar.max_value = maxi(1, hero.hp_max)
 	health_bar.value = hero.hp_current
 	energy_bar.value = hero.energy
@@ -75,7 +68,7 @@ func _get_drag_data(_position: Vector2) -> Variant:
 	_click_pending = false
 	if hero == null:
 		return null
-	var preview := DRAG_PREVIEW.instantiate() as HeroPreviewDragged
+	var preview := DRAG_PREVIEW.instantiate() as HeroView
 	set_drag_preview(preview)
 	preview.fill(hero)
 	return hero

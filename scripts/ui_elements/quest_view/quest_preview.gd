@@ -2,22 +2,18 @@ class_name QuestPreview extends QuestView
 
 signal quest_selected(quest: Quest)
 
-var preview_dragable_scene = preload("res://scenes/preview/quest_preview_dragged.tscn")
+const DRAG_PREVIEW := preload("res://scenes/preview/quest_preview_dragged.tscn")
 var _click_pending := false
 
 @onready var reward_label: RichTextLabel = %RewardLabel
 
-func _ready() -> void:
-	title_label = %TitleLabel
-	deadline_label = %DeadlineLabel
-
-func _get_drag_data(pos) -> Variant:
+func _get_drag_data(_position: Vector2) -> Variant:
 	_click_pending = false
 	if quest == null:
 		return null
-	var preview_dragable_instance := preview_dragable_scene.instantiate() as QuestPreviewDragged
-	set_drag_preview(preview_dragable_instance)
-	preview_dragable_instance.fill(quest)
+	var preview := DRAG_PREVIEW.instantiate() as QuestView
+	set_drag_preview(preview)
+	preview.fill(quest)
 	
 	return quest
 	

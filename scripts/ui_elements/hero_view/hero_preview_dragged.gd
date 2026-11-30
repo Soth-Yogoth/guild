@@ -1,1 +1,0 @@
-class_name HeroPreviewDragged extends HeroView

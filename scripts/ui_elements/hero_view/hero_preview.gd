@@ -17,7 +17,7 @@ func _get_drag_data(_position: Vector2) -> Variant:
 	if not drag_enabled or hero == null:
 		return null
 
-	var preview_dragged_instance := preview_dragged_scene.instantiate() as HeroPreviewDragged
+	var preview_dragged_instance := preview_dragged_scene.instantiate() as HeroView
 	set_drag_preview(preview_dragged_instance)
 	preview_dragged_instance.fill(hero)
 	

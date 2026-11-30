@@ -64,5 +64,4 @@ layout_mode = 2
 size_flags_horizontal = 0
 size_flags_vertical = 0
 
-[connection signal="quest_accepted" from="MarginContainer/NewQuestInfoPanel" to="." method="_on_quest_answered"]
-[connection signal="quest_declined" from="MarginContainer/NewQuestInfoPanel" to="." method="_on_quest_answered"]
+[connection signal="quest_answered" from="MarginContainer/NewQuestInfoPanel" to="." method="_try_update_quest"]
