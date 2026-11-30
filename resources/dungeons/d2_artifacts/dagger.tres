@@ -1,10 +1,11 @@
-[gd_resource type="Resource" script_class="Artifact" format=3]
+[gd_resource type="Resource" script_class="Artifact" format=3 uid="uid://yk8iafgqvjgu"]
 
-[ext_resource type="Script" path="res://scripts/resources/dungeon/artifact.gd" id="1_pb0uh"]
-[ext_resource type="Texture2D" path="res://assets/img/icons/question.png" id="2_7c14l"]
+[ext_resource type="Script" uid="uid://8tofc0qsptf4" path="res://scripts/resources/dungeon/artifact.gd" id="1_pb0uh"]
+[ext_resource type="Texture2D" uid="uid://ljtklp51htvp" path="res://assets/img/icons/question.png" id="2_7c14l"]
 
 [resource]
 script = ExtResource("1_pb0uh")
 title = "Затупившийся кинжал"
 sprite = ExtResource("2_7c14l")
+worth = 20
 metadata/_custom_type_script = "uid://8tofc0qsptf4"

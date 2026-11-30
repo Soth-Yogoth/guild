@@ -1,10 +1,11 @@
-[gd_resource type="Resource" script_class="Artifact" format=3]
+[gd_resource type="Resource" script_class="Artifact" format=3 uid="uid://cbt3td6ciqwmp"]
 
-[ext_resource type="Script" path="res://scripts/resources/dungeon/artifact.gd" id="1_g1lqy"]
-[ext_resource type="Texture2D" path="res://assets/img/icons/question.png" id="2_mtpa2"]
+[ext_resource type="Script" uid="uid://8tofc0qsptf4" path="res://scripts/resources/dungeon/artifact.gd" id="1_g1lqy"]
+[ext_resource type="Texture2D" uid="uid://ljtklp51htvp" path="res://assets/img/icons/question.png" id="2_mtpa2"]
 
 [resource]
 script = ExtResource("1_g1lqy")
 title = "Жуткий череп"
 sprite = ExtResource("2_mtpa2")
+worth = 5
 metadata/_custom_type_script = "uid://8tofc0qsptf4"

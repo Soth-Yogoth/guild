@@ -6,6 +6,7 @@
 [resource]
 script = ExtResource("1_1v8da")
 title = "Рубин"
-self_rare = 2
 sprite = ExtResource("2_on5uk")
+self_rare = 2
+worth = 120
 metadata/_custom_type_script = "uid://8tofc0qsptf4"

@@ -7,4 +7,5 @@
 script = ExtResource("1_5igvu")
 title = "Розовый гриб"
 sprite = ExtResource("2_xy5ff")
+worth = 30
 metadata/_custom_type_script = "uid://8tofc0qsptf4"

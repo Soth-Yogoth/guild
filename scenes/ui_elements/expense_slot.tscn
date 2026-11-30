@@ -2,6 +2,7 @@
 
 [ext_resource type="Texture2D" uid="uid://dpaob7nhxk7lc" path="res://assets/img/UI_elements.png" id="1_83aay"]
 [ext_resource type="Texture2D" uid="uid://kev83ir7n3we" path="res://assets/img/buttons/yellow_button_free.png" id="2_rdmol"]
+[ext_resource type="Texture2D" path="res://assets/img/buttons/yellow_button_pressed.png" id="3_pressed"]
 
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_asl68"]
 texture = ExtResource("1_83aay")
@@ -23,13 +24,16 @@ theme_override_styles/panel = SubResource("StyleBoxTexture_asl68")
 layout_mode = 2
 size_flags_vertical = 0
 
-[node name="TextureRect" type="TextureRect" parent="VBoxContainer" unique_id=781959431]
+[node name="MealButton" type="TextureButton" parent="VBoxContainer" unique_id=781959431]
 custom_minimum_size = Vector2(100, 100)
 layout_mode = 2
 size_flags_horizontal = 4
 size_flags_vertical = 4
-texture = ExtResource("2_rdmol")
-expand_mode = 1
+mouse_default_cursor_shape = 2
+toggle_mode = true
+texture_normal = ExtResource("2_rdmol")
+texture_pressed = ExtResource("3_pressed")
+ignore_texture_size = true
 stretch_mode = 4
 
 [node name="RichTextLabel" type="RichTextLabel" parent="VBoxContainer" unique_id=177447741]

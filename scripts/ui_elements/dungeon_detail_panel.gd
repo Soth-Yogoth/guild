@@ -5,6 +5,13 @@ const DIFFICULTY_LABELS := {
 	Dungeon.Difficulty.MEDIUM: "средняя",
 	Dungeon.Difficulty.HIGH: "высокая",
 }
+const RARE_LABELS := {
+	Artifact.rare.ORDINARY: "обычный",
+	Artifact.rare.UNUSUAL: "[color=green]необычный[/color]",
+	Artifact.rare.RARE: "[color=blue]редкий[/color]",
+	Artifact.rare.EPIC: "[color=violet]эпический[/color]",
+	Artifact.rare.LEGENDARY: "[color=orange]легендарный[/color]",
+}
 const ICON_SIZE := Vector2(60, 60)
 const UNKNOWN_ARTIFACT := preload("res://assets/img/hidden_object.png")
 
@@ -94,7 +101,7 @@ func _show_artifacts(dungeon: Dungeon) -> void:
 	
 	var artifact_count := dungeon.artifacts.size()
 	while artifact_grid.get_child_count() < artifact_count:
-		artifact_grid.add_child(TextureRect.new())
+		artifact_grid.add_child(ArtifactIcon.new())
 
 	var discovered_count := 0
 	for index in range(artifact_grid.get_child_count()):
@@ -112,8 +119,8 @@ func _show_artifacts(dungeon: Dungeon) -> void:
 		icon.mouse_filter = Control.MOUSE_FILTER_PASS
 		
 		icon.texture = artifact.sprite if copies > 0 else UNKNOWN_ARTIFACT
-		icon.tooltip_text = "%s, %s" % [artifact.title, artifact.rare] if copies > 0 \
-			else "Неизвестный артефакт, %s" % [artifact.rare]
+		var artifact_name := artifact.title.replace("[", "[lb]") if copies > 0 else "Неизвестный артефакт"
+		icon.tooltip_text = "%s, %s" % [artifact_name, RARE_LABELS[artifact.self_rare]]
 			
 		if copies > 0:
 			discovered_count += 1
@@ -130,3 +137,15 @@ func _get_expedition_status(dungeon: Dungeon) -> String:
 	if expedition != null:
 		return "Экспедиция в пути. Осталось дней: %d." % expedition.days_remaining
 	return ""
+
+class ArtifactIcon extends TextureRect:
+	func _make_custom_tooltip(for_text: String) -> Control:
+		if for_text.is_empty():
+			return null
+		var label := RichTextLabel.new()
+		label.bbcode_enabled = true
+		label.fit_content = true
+		label.autowrap_mode = TextServer.AUTOWRAP_OFF
+		label.scroll_active = false
+		label.text = for_text
+		return label

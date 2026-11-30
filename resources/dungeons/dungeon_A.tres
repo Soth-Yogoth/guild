@@ -19,7 +19,7 @@ is_lock = false
 description = "Про Жуткую пещеру к востоку от города ходят разные слухи: одни говорят, что пещеру охраняет Трёхголовый медведь, готовый откусить голову каждому, кто его потревожит; другие рассказывают про необыкновенные растения и драгоценные камни, котоыми богата эта пещера. Соберите отряд героев и отправьте их в экспедицию, чтобы проверить, насколько слухи соответсвуют действительности."
 guard = "Трёхглавый медведь"
 travel_time = 1
-artifacts = Array[ExtResource("1_gxhe5")]([ExtResource("artifact_1"), ExtResource("artifact_2"), ExtResource("artifact_3"), ExtResource("artifact_4"), ExtResource("artifact_5"), ExtResource("artifact_6"), ExtResource("artifact_7"), ExtResource("artifact_8"), ExtResource("artifact_9")])
+artifacts = Array[ExtResource("1_gxhe5")]([ExtResource("artifact_1"), ExtResource("artifact_2"), ExtResource("artifact_3"), ExtResource("artifact_4"), ExtResource("artifact_5"), ExtResource("artifact_9"), ExtResource("artifact_7"), ExtResource("artifact_6"), ExtResource("artifact_8")])
 loot_counts_by_rarity = Dictionary[int, int]({
 0: 6,
 1: 3,

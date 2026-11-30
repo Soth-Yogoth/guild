@@ -4,20 +4,22 @@
 [ext_resource type="PackedScene" uid="uid://b8dua7myx1afl" path="res://scenes/ui_elements/meal_slots/meal_1.tscn" id="2_dw28s"]
 [ext_resource type="PackedScene" uid="uid://bp0ldhayvvm2x" path="res://scenes/ui_elements/meal_slots/meal_2.tscn" id="3_tcfyn"]
 [ext_resource type="PackedScene" uid="uid://bmhkv56j6bux8" path="res://scenes/ui_elements/meal_slots/meal_3.tscn" id="4_dhan7"]
+[ext_resource type="Script" path="res://scripts/ui_elements/meal_options.gd" id="5_meal_options"]
 
 [node name="MealOptionsContainer" type="HBoxContainer" unique_id=1547619872]
 size_flags_horizontal = 0
 size_flags_vertical = 2
 theme_override_constants/separation = 10
+script = ExtResource("5_meal_options")
 
-[node name="PanelContainer" parent="." unique_id=350269151 instance=ExtResource("1_tvvi0")]
+[node name="NoMeal" parent="." unique_id=350269151 instance=ExtResource("1_tvvi0")]
 layout_mode = 2
 
-[node name="PanelContainer2" parent="." unique_id=1125096385 instance=ExtResource("2_dw28s")]
+[node name="ModestMeal" parent="." unique_id=1125096385 instance=ExtResource("2_dw28s")]
 layout_mode = 2
 
-[node name="PanelContainer3" parent="." unique_id=283667530 instance=ExtResource("3_tcfyn")]
+[node name="HeartyMeal" parent="." unique_id=283667530 instance=ExtResource("3_tcfyn")]
 layout_mode = 2
 
-[node name="PanelContainer4" parent="." unique_id=2046540423 instance=ExtResource("4_dhan7")]
+[node name="LuxuriousMeal" parent="." unique_id=2046540423 instance=ExtResource("4_dhan7")]
 layout_mode = 2
