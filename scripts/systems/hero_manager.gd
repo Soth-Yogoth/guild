@@ -2,11 +2,15 @@ extends Node
 
 signal hero_hired()
 signal hero_died()
+signal activities_changed
+
+enum Activity { NONE, TRAINING, STUDY }
 
 @onready var heroes_database := load("res://resources/hero_database.tres") as HeroDatabase
 @onready var guild_heroes : Array[Hero]
 
 var hero_candidate : Hero
+var _activities: Dictionary[Hero, Activity]
 
 func _ready() -> void:
 	
@@ -15,8 +19,33 @@ func _ready() -> void:
 
 func is_hero_available(hero: Hero) -> bool:
 	return hero != null and hero in guild_heroes and not DungeonManager.is_hero_assigned(hero) \
+		and hero not in _activities \
 		and hero not in QuestManager.current_party \
 		and not QuestManager.is_hero_on_mission(hero)
+
+func get_activity(hero: Hero) -> Activity:
+	return _activities.get(hero, Activity.NONE)
+
+func start_activity(hero: Hero, activity: Activity) -> void:
+	if activity == Activity.NONE or not is_hero_available(hero):
+		return
+	_activities[hero] = activity
+	activities_changed.emit()
+
+func complete_daily_activities() -> void:
+	if _activities.is_empty():
+		return
+
+	for hero in _activities:
+		match _activities[hero]:
+			Activity.TRAINING:
+				if hero.atk < HeroData.max_value:
+					hero.atk += 1
+			Activity.STUDY:
+				if hero.intelligence < HeroData.max_value:
+					hero.intelligence += 1
+	_activities.clear()
+	activities_changed.emit()
 
 func remove_dead_hero(hero: Hero) -> void:
 	
@@ -24,6 +53,7 @@ func remove_dead_hero(hero: Hero) -> void:
 		return
 		
 	guild_heroes.erase(hero)
+	_activities.erase(hero)
 	hero_died.emit()
 	
 func generate_hero_candidate() -> Hero:

@@ -18,6 +18,7 @@ func _ready() -> void:
 		
 	HeroManager.hero_hired.connect(refill_grid)
 	HeroManager.hero_died.connect(refill_grid)
+	HeroManager.activities_changed.connect(_refresh_statuses)
 	GameState.hero_limit_changed.connect(refill_grid.unbind(1))
 	DungeonManager.party_changed.connect(_refresh_statuses)
 	QuestManager.current_party_reorganised.connect(_refresh_statuses.unbind(1))
@@ -93,6 +94,11 @@ func _hero_status(hero: Hero) -> String:
 		return "Статус: на задании"
 	if DungeonManager.is_hero_on_expedition(hero):
 		return "Статус: в экспедиции"
+	match HeroManager.get_activity(hero):
+		HeroManager.Activity.TRAINING:
+			return "Статус: тренируется"
+		HeroManager.Activity.STUDY:
+			return "Статус: обучается"
 	if not HeroManager.is_hero_available(hero):
 		return "Статус: в отряде"
 	return "Статус: свободен"

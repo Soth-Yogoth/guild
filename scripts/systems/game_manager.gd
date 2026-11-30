@@ -10,6 +10,7 @@ func start_new_day() -> void:
 	day += 1
 	
 	GameState.gold -= GameState.get_daily_meal_cost()
+	HeroManager.complete_daily_activities()
 	
 	QuestManager.advance_quest_deadlines()
 	QuestManager.advance_missions()

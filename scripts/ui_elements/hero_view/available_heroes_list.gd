@@ -13,6 +13,7 @@ func _ready() -> void:
 
 	HeroManager.hero_hired.connect(_sync_roster)
 	HeroManager.hero_died.connect(_sync_roster)
+	HeroManager.activities_changed.connect(_refresh_availability)
 	DungeonManager.party_changed.connect(_refresh_availability)
 	QuestManager.current_party_reorganised.connect(_on_quest_party_changed)
 	QuestManager.on_quest_finished.connect(_on_quest_finished)
