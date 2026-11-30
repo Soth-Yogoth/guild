@@ -3,6 +3,7 @@ extends Node
 signal party_changed
 signal expedition_changed(dungeon: Dungeon)
 signal expedition_finished(dungeon: Dungeon, result: ExpeditionResult)
+signal dungeon_unlocked(dungeon: Dungeon)
 
 const MAX_PARTY_SIZE := 4
 
@@ -61,8 +62,21 @@ func replace_draft_hero(previous: Hero, replacement: Hero) -> void:
 	party_changed.emit()
 
 func is_open(dungeon: Dungeon) -> bool:
-	return dungeon != null and not dungeon.is_lock and dungeon.travel_time > 0 \
-		and not dungeon.loot_counts_by_rarity.is_empty()
+	return _has_expedition_data(dungeon) and not dungeon.is_lock
+
+func can_buy_access(dungeon: Dungeon) -> bool:
+	return _has_expedition_data(dungeon) and dungeon.is_lock and dungeon.unlock_price >= 0
+
+func buy_access(dungeon: Dungeon) -> bool:
+	if not can_buy_access(dungeon) or GameState.gold < dungeon.unlock_price:
+		return false
+	dungeon.is_lock = false
+	GameState.gold -= dungeon.unlock_price
+	dungeon_unlocked.emit(dungeon)
+	return true
+
+func _has_expedition_data(dungeon: Dungeon) -> bool:
+	return dungeon != null and dungeon.travel_time > 0 and not dungeon.loot_counts_by_rarity.is_empty()
 
 func can_start_expedition(dungeon: Dungeon) -> bool:
 	return is_open(dungeon) and dungeon not in _expeditions and not _draft_party.is_empty()

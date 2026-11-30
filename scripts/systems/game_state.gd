@@ -2,7 +2,7 @@ extends Node
 
 signal gold_changed(amount: int)
 
-var gold := 0:
+var gold := 100:
 	set(value):
 		if value == gold:
 			return

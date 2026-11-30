@@ -8,6 +8,7 @@ const DUNGEON_D := preload("res://resources/dungeons/dungeon_D.tres")
 
 @onready var details: DungeonDetailPanel = %DungeonDetailPanel
 @onready var hero_slots: HBoxContainer = %HeroSlotsContainer
+@onready var dungeon_b_access_badge: Control = %DungeonB.get_node("Button")
 
 var _selected_dungeon: Dungeon
 
@@ -17,6 +18,8 @@ func _ready() -> void:
 	%DungeonC.pressed.connect(_select_dungeon.bind(DUNGEON_C))
 	%DungeonD.pressed.connect(_select_dungeon.bind(DUNGEON_D))
 	DungeonManager.expedition_changed.connect(_on_expedition_changed)
+	DungeonManager.dungeon_unlocked.connect(_on_dungeon_unlocked)
+	dungeon_b_access_badge.visible = DUNGEON_B.is_lock
 	_select_dungeon(DUNGEON_A)
 
 func _select_dungeon(dungeon: Dungeon) -> void:
@@ -26,6 +29,12 @@ func _select_dungeon(dungeon: Dungeon) -> void:
 	_refresh_expedition()
 
 func _on_expedition_changed(dungeon: Dungeon) -> void:
+	if _selected_dungeon == dungeon:
+		_refresh_expedition()
+
+func _on_dungeon_unlocked(dungeon: Dungeon) -> void:
+	if dungeon == DUNGEON_B:
+		dungeon_b_access_badge.hide()
 	if _selected_dungeon == dungeon:
 		_refresh_expedition()
 

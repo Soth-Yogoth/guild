@@ -1,7 +1,6 @@
 [gd_scene format=3 uid="uid://dd41p0v4hswli"]
 
 [ext_resource type="Texture2D" uid="uid://dpaob7nhxk7lc" path="res://assets/img/UI_elements.png" id="1_hvw24"]
-[ext_resource type="Texture2D" uid="uid://v07x7kvvsqn" path="res://assets/img/hidden_object.png" id="2_4i082"]
 [ext_resource type="Script" uid="uid://cnkk8nw4684gb" path="res://scripts/ui_elements/dungeon_detail_panel.gd" id="3_detail"]
 
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_asl68"]
@@ -18,7 +17,7 @@ texture_margin_left = 16.172386
 texture_margin_top = 16.172386
 texture_margin_right = 17.16761
 texture_margin_bottom = 17.16761
-region_rect = Rect2(547.61066, 373.99124, 80, 82)
+region_rect = Rect2(1164.2234, 705.9831, 80, 82)
 
 [node name="Control" type="PanelContainer" unique_id=1611745471]
 custom_minimum_size = Vector2(420, 480)
@@ -79,6 +78,7 @@ texture_filter = 1
 custom_minimum_size = Vector2(0, 160)
 layout_mode = 2
 size_flags_vertical = 3
+offset_transform_scale = Vector2(0.9, 0.9)
 theme_override_styles/panel = SubResource("StyleBoxTexture_tkqgm")
 horizontal_scroll_mode = 0
 
@@ -90,54 +90,42 @@ theme_override_constants/h_separation = 5
 theme_override_constants/v_separation = 5
 columns = 5
 
-[node name="TextureRect" type="TextureRect" parent="MarginContainer/VBoxContainer/ScrollContainer/GridContainer" unique_id=1290411117]
-layout_mode = 2
-texture = ExtResource("2_4i082")
-
-[node name="TextureRect2" type="TextureRect" parent="MarginContainer/VBoxContainer/ScrollContainer/GridContainer" unique_id=227895789]
-layout_mode = 2
-texture = ExtResource("2_4i082")
-
-[node name="TextureRect3" type="TextureRect" parent="MarginContainer/VBoxContainer/ScrollContainer/GridContainer" unique_id=1080866036]
-layout_mode = 2
-texture = ExtResource("2_4i082")
-
-[node name="TextureRect4" type="TextureRect" parent="MarginContainer/VBoxContainer/ScrollContainer/GridContainer" unique_id=1620744885]
-layout_mode = 2
-texture = ExtResource("2_4i082")
-
-[node name="TextureRect5" type="TextureRect" parent="MarginContainer/VBoxContainer/ScrollContainer/GridContainer" unique_id=1144659852]
-layout_mode = 2
-texture = ExtResource("2_4i082")
-
-[node name="TextureRect6" type="TextureRect" parent="MarginContainer/VBoxContainer/ScrollContainer/GridContainer" unique_id=825623676]
-layout_mode = 2
-texture = ExtResource("2_4i082")
-
-[node name="TextureRect7" type="TextureRect" parent="MarginContainer/VBoxContainer/ScrollContainer/GridContainer" unique_id=1374307445]
-layout_mode = 2
-texture = ExtResource("2_4i082")
-
-[node name="TextureRect8" type="TextureRect" parent="MarginContainer/VBoxContainer/ScrollContainer/GridContainer" unique_id=1849422447]
-layout_mode = 2
-texture = ExtResource("2_4i082")
-
-[node name="TextureRect9" type="TextureRect" parent="MarginContainer/VBoxContainer/ScrollContainer/GridContainer" unique_id=1512247544]
-layout_mode = 2
-texture = ExtResource("2_4i082")
-
-[node name="TextureRect10" type="TextureRect" parent="MarginContainer/VBoxContainer/ScrollContainer/GridContainer" unique_id=1575207927]
-layout_mode = 2
-texture = ExtResource("2_4i082")
-
 [node name="ExpeditionStatus" type="Label" parent="MarginContainer/VBoxContainer" unique_id=1622241214]
 unique_name_in_owner = true
+custom_minimum_size = Vector2(100, 0)
 layout_mode = 2
+autowrap_mode = 3
 
-[node name="StartExpeditionButton" type="Button" parent="MarginContainer/VBoxContainer" unique_id=194682403]
+[node name="HBoxContainer" type="HBoxContainer" parent="MarginContainer/VBoxContainer" unique_id=991204200]
+layout_mode = 2
+theme_override_constants/separation = 20
+
+[node name="GetAccessButton" type="Button" parent="MarginContainer/VBoxContainer/HBoxContainer" unique_id=1469940072]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(200, 40)
+layout_mode = 2
+size_flags_horizontal = 8
+text = "Купить пропуск"
+
+[node name="StartExpeditionButton" type="Button" parent="MarginContainer/VBoxContainer/HBoxContainer" unique_id=194682403]
 unique_name_in_owner = true
 custom_minimum_size = Vector2(200, 40)
 layout_mode = 2
 size_flags_horizontal = 8
 disabled = true
 text = "Начать экспедицию"
+
+[node name="PurchaseAccessDialog" type="ConfirmationDialog" parent="." unique_id=213892510]
+title = "Купить пропуск"
+size = Vector2i(440, 140)
+min_size = Vector2i(440, 0)
+ok_button_text = "Купить"
+dialog_autowrap = true
+cancel_button_text = "Отмена"
+
+[node name="InsufficientFundsDialog" type="AcceptDialog" parent="." unique_id=354912734]
+title = "Купить пропуск"
+size = Vector2i(440, 140)
+min_size = Vector2i(440, 0)
+ok_button_text = "Закрыть"
+dialog_autowrap = true
