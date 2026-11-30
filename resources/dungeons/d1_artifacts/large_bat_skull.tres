@@ -1,7 +1,10 @@
 [gd_resource type="Resource" script_class="Artifact" format=3 uid="uid://gjjvw71b6qsc"]
 
 [ext_resource type="Script" uid="uid://8tofc0qsptf4" path="res://scripts/resources/dungeon/artifact.gd" id="1_fsyfi"]
+[ext_resource type="Texture2D" uid="uid://bpyc4y2ak3wo" path="res://assets/img/icons/skull_a.png" id="2_v4u5y"]
 
 [resource]
 script = ExtResource("1_fsyfi")
+title = "Череп большой летучей мыши"
+sprite = ExtResource("2_v4u5y")
 metadata/_custom_type_script = "uid://8tofc0qsptf4"

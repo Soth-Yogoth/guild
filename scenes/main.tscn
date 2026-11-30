@@ -7,6 +7,7 @@
 [ext_resource type="PackedScene" uid="uid://b1e6ir2oi5erd" path="res://scenes/tabs/dungeons_tab.tscn" id="5_dungeons"]
 [ext_resource type="Texture2D" uid="uid://dw2uxvffmdbu1" path="res://assets/img/buttons/menu_button.png" id="6_eb6dy"]
 [ext_resource type="Texture2D" uid="uid://bs0w7jexpb27o" path="res://assets/img/buttons/close_button.png" id="7_trceg"]
+[ext_resource type="Script" path="res://scripts/ui_elements/expedition_result_dialog.gd" id="8_expedition_result"]
 
 [node name="Main" type="Control" unique_id=709173346]
 layout_mode = 3
@@ -147,6 +148,17 @@ texture_normal = ExtResource("6_eb6dy")
 [node name="TextureButton2" type="TextureButton" parent="HUDContainer" unique_id=464680264]
 layout_mode = 2
 texture_normal = ExtResource("7_trceg")
+
+[node name="ExpeditionResultDialog" type="AcceptDialog" parent="."]
+title = "Результат экспедиции"
+size = Vector2i(440, 140)
+min_size = Vector2i(440, 0)
+visible = false
+transient = true
+exclusive = true
+ok_button_text = "Закрыть"
+dialog_autowrap = true
+script = ExtResource("8_expedition_result")
 
 [connection signal="pressed" from="TabButtons/GuildButton" to="." method="_show_tab" binds= [NodePath("GuildTab")]]
 [connection signal="pressed" from="TabButtons/HeroesButton" to="." method="_show_tab" binds= [NodePath("HeroesTab")]]

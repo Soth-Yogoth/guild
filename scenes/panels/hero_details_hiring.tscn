@@ -8,6 +8,7 @@
 [ext_resource type="Texture2D" uid="uid://da5us377tv7tt" path="res://assets/img/progress_bar/segments/progress_bar_blue.png" id="7_ibu4t"]
 [ext_resource type="Texture2D" uid="uid://0ekb8p20hnul" path="res://assets/img/progress_bar/simple/long_progress_bar_backgorund.png" id="8_nd4vr"]
 [ext_resource type="Texture2D" uid="uid://de5bq4s2xpxtj" path="res://assets/img/progress_bar/simple/long_progress_bar_soft_yellow.png" id="9_lfwl6"]
+[ext_resource type="Script" uid="uid://5k3dl1abh6lq" path="res://scripts/ui_elements/hero_view/hero_stats_bars.gd" id="9_uf3no"]
 [ext_resource type="Script" uid="uid://vtieny3qn2kr" path="res://scripts/ui_elements/hero_view/hero_stats.gd" id="10_q6r1f"]
 [ext_resource type="Texture2D" uid="uid://bp6hqnso3g87m" path="res://assets/img/icons/sword.png" id="11_b4q03"]
 [ext_resource type="Texture2D" uid="uid://cj1ihgwurutwh" path="res://assets/img/progress_bar/segments/progress_bar_gold.png" id="12_h1uf5"]
@@ -160,7 +161,7 @@ layout_mode = 2
 size_flags_horizontal = 0
 size_flags_vertical = 4
 theme_override_constants/separation = 10
-script = ExtResource("10_q6r1f")
+script = ExtResource("9_uf3no")
 
 [node name="StatsLabel" type="RichTextLabel" parent="VBoxContainer/Content/HeroStats" unique_id=1068053604]
 layout_mode = 2

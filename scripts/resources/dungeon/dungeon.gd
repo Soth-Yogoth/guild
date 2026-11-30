@@ -1,5 +1,7 @@
 class_name Dungeon extends Resource
 
+enum Difficulty { LOW = 1, MEDIUM, HIGH }
+
 @export var title: String
 
 @export var is_lock: bool = true
@@ -7,7 +9,9 @@ class_name Dungeon extends Resource
 
 @export_multiline var description: String
 
-@export var difficulty: String
+@export var guard : String
+@export var difficulty := Difficulty.LOW
 @export var travel_time: int
 
 @export var artifacts: Array[Artifact]
+@export var loot_counts_by_rarity: Dictionary[Artifact.rare, int]

@@ -1,7 +1,11 @@
 [gd_resource type="Resource" script_class="Artifact" format=3 uid="uid://5t3pwmnb0sbr"]
 
 [ext_resource type="Script" uid="uid://8tofc0qsptf4" path="res://scripts/resources/dungeon/artifact.gd" id="1_hmcak"]
+[ext_resource type="Texture2D" uid="uid://bpyc4y2ak3wo" path="res://assets/img/icons/skull_a.png" id="2_fk413"]
 
 [resource]
 script = ExtResource("1_hmcak")
+title = "Медвежий череп"
+self_rare = 1
+sprite = ExtResource("2_fk413")
 metadata/_custom_type_script = "uid://8tofc0qsptf4"

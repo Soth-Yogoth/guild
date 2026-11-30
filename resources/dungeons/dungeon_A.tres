@@ -2,7 +2,27 @@
 
 [ext_resource type="Script" uid="uid://8tofc0qsptf4" path="res://scripts/resources/dungeon/artifact.gd" id="1_gxhe5"]
 [ext_resource type="Script" uid="uid://dvqwy84y21jst" path="res://scripts/resources/dungeon/dungeon.gd" id="2_ui2wl"]
+[ext_resource type="Resource" uid="uid://2vbv1fhh1c2n" path="res://resources/dungeons/d1_artifacts/cave_spider_legs.tres" id="artifact_1"]
+[ext_resource type="Resource" uid="uid://bec6q68jx3dug" path="res://resources/dungeons/d1_artifacts/mashroom_black.tres" id="artifact_2"]
+[ext_resource type="Resource" uid="uid://cptedxium364l" path="res://resources/dungeons/d1_artifacts/mashroom_pink.tres" id="artifact_3"]
+[ext_resource type="Resource" uid="uid://gjjvw71b6qsc" path="res://resources/dungeons/d1_artifacts/large_bat_skull.tres" id="artifact_4"]
+[ext_resource type="Resource" uid="uid://bms6a20lnt4jx" path="res://resources/dungeons/d1_artifacts/mandrake_root.tres" id="artifact_5"]
+[ext_resource type="Resource" uid="uid://cxkhicnb68jt2" path="res://resources/dungeons/d1_artifacts/topaz.tres" id="artifact_6"]
+[ext_resource type="Resource" uid="uid://i6agkjkythao" path="res://resources/dungeons/d1_artifacts/ruby.tres" id="artifact_7"]
+[ext_resource type="Resource" uid="uid://dmk6goqdgi2vu" path="res://resources/dungeons/d1_artifacts/emerald.tres" id="artifact_8"]
+[ext_resource type="Resource" uid="uid://5t3pwmnb0sbr" path="res://resources/dungeons/d1_artifacts/bear_skull.tres" id="artifact_9"]
 
 [resource]
 script = ExtResource("2_ui2wl")
+title = "Жуткая пещера"
+is_lock = false
+description = "Про Жуткую пещеру к востоку от города ходят разные слухи: одни говорят, что пещеру охраняет Трёхголовый медведь, готовый откусить голову каждому, кто его потревожит; другие рассказывают про необыкновенные растения и драгоценные камни, котоыми богата эта пещера. Соберите отряд героев и отправьте их в экспедицию, чтобы проверить, насколько слухи соответсвуют действительности."
+guard = "Трёхглавый медведь"
+travel_time = 1
+artifacts = Array[ExtResource("1_gxhe5")]([ExtResource("artifact_1"), ExtResource("artifact_2"), ExtResource("artifact_3"), ExtResource("artifact_4"), ExtResource("artifact_5"), ExtResource("artifact_6"), ExtResource("artifact_7"), ExtResource("artifact_8"), ExtResource("artifact_9")])
+loot_counts_by_rarity = Dictionary[int, int]({
+0: 6,
+1: 3,
+2: 1
+})
 metadata/_custom_type_script = "uid://dvqwy84y21jst"

@@ -1,7 +1,11 @@
 [gd_resource type="Resource" script_class="Artifact" format=3 uid="uid://cxkhicnb68jt2"]
 
 [ext_resource type="Script" uid="uid://8tofc0qsptf4" path="res://scripts/resources/dungeon/artifact.gd" id="1_1tjj8"]
+[ext_resource type="Texture2D" uid="uid://ljtklp51htvp" path="res://assets/img/icons/question.png" id="2_s5egv"]
 
 [resource]
 script = ExtResource("1_1tjj8")
+title = "Топаз"
+self_rare = 1
+sprite = ExtResource("2_s5egv")
 metadata/_custom_type_script = "uid://8tofc0qsptf4"

@@ -6,7 +6,6 @@
 [ext_resource type="Texture2D" uid="uid://yk2xvebliv2e" path="res://assets/img/portrets/female_portret.png" id="3_hvn2w"]
 [ext_resource type="Texture2D" uid="uid://bco5y2e2br0g3" path="res://assets/img/progress_bar/segments/progress_bar_dark_pink.png" id="4_ujgnp"]
 [ext_resource type="Texture2D" uid="uid://beeo4h7mvcxh0" path="res://assets/img/icons/power_icon_b.png" id="5_0wdh0"]
-[ext_resource type="Script" uid="uid://vtieny3qn2kr" path="res://scripts/ui_elements/hero_view/hero_stats.gd" id="5_plr3k"]
 [ext_resource type="Texture2D" uid="uid://bp6hqnso3g87m" path="res://assets/img/icons/sword.png" id="6_tdcjb"]
 [ext_resource type="Texture2D" uid="uid://0ekb8p20hnul" path="res://assets/img/progress_bar/simple/long_progress_bar_backgorund.png" id="6_ujgnp"]
 [ext_resource type="Texture2D" uid="uid://cj1ihgwurutwh" path="res://assets/img/progress_bar/segments/progress_bar_gold.png" id="7_6o0bg"]
@@ -14,6 +13,7 @@
 [ext_resource type="Texture2D" uid="uid://da5us377tv7tt" path="res://assets/img/progress_bar/segments/progress_bar_blue.png" id="8_r54fc"]
 [ext_resource type="Texture2D" uid="uid://h6sipl1xh5ip" path="res://assets/img/progress_bar/segments/progress_bar_indigo.png" id="9_r54fc"]
 [ext_resource type="Texture2D" uid="uid://de5bq4s2xpxtj" path="res://assets/img/progress_bar/simple/long_progress_bar_soft_yellow.png" id="9_x2dxq"]
+[ext_resource type="Script" uid="uid://5k3dl1abh6lq" path="res://scripts/ui_elements/hero_view/hero_stats_bars.gd" id="10_u8wom"]
 [ext_resource type="Texture2D" uid="uid://cbpdw7mimnb4d" path="res://assets/img/icons/clover.png" id="10_x2dxq"]
 [ext_resource type="Texture2D" uid="uid://bou07nd1ocv4x" path="res://assets/img/progress_bar/segments/progress_bar_green.png" id="11_u8wom"]
 [ext_resource type="PackedScene" uid="uid://dc2d46w1xouy0" path="res://scenes/ui_elements/trait.tscn" id="18_r54fc"]
@@ -175,7 +175,7 @@ layout_mode = 2
 size_flags_horizontal = 0
 size_flags_vertical = 4
 theme_override_constants/separation = 10
-script = ExtResource("5_plr3k")
+script = ExtResource("10_u8wom")
 
 [node name="StatsLabel" type="RichTextLabel" parent="HeroContainer/Info/HeroStats" unique_id=1068053604]
 layout_mode = 2
@@ -362,5 +362,3 @@ layout_mode = 2
 size_flags_horizontal = 4
 size_flags_vertical = 8
 texture_normal = ExtResource("20_u8wom")
-
-[connection signal="pressed" from="HeroContainer/ActionContainer/CloseButton" to="." method="_on_close_button_pressed"]

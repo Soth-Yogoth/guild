@@ -5,4 +5,7 @@
 
 [resource]
 script = ExtResource("2_wvk4u")
+unlock_price = 40000
+difficulty = 3
+travel_time = 5
 metadata/_custom_type_script = "uid://dvqwy84y21jst"

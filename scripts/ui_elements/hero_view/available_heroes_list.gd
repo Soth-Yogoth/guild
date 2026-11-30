@@ -12,7 +12,8 @@ func _ready() -> void:
 		hero_card.queue_free()
 
 	HeroManager.hero_hired.connect(_add_hero)
-	HeroManager.dungeon_party_changed.connect(_refresh_availability)
+	HeroManager.hero_died.connect(_remove_hero)
+	DungeonManager.party_changed.connect(_refresh_availability)
 	QuestManager.current_party_reorganised.connect(_on_quest_party_changed)
 	QuestManager.on_quest_finished.connect(_on_quest_finished)
 	
@@ -25,6 +26,12 @@ func _add_hero(hero: Hero) -> void:
 	card.fill(hero)
 	_cards[hero] = card
 	card.visible = HeroManager.is_hero_available(hero)
+
+func _remove_hero(hero: Hero) -> void:
+	var card: HeroRosterCard = _cards[hero]
+	_cards.erase(hero)
+	hero_list.remove_child(card)
+	card.queue_free()
 
 func _refresh_availability() -> void:
 	for hero in _cards:

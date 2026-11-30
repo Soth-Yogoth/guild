@@ -3,6 +3,7 @@ class_name QuestHeroSlot extends Control
 @export var is_dungeon_slot := false
 
 @onready var hero_preview := %HeroPreview as HeroPreview
+@onready var _empty_minimum_size := custom_minimum_size
 
 var hero: Hero
 var _read_only := false
@@ -39,7 +40,7 @@ func _drop_data(position: Vector2, data: Variant) -> void:
 
 func _update_party(previous: Hero, replacement: Hero) -> void:
 	if is_dungeon_slot:
-		HeroManager.replace_dungeon_hero(previous, replacement)
+		DungeonManager.replace_draft_hero(previous, replacement)
 	else:
 		QuestManager.remove_hero_from_party(previous)
 		if replacement != null:
@@ -49,6 +50,8 @@ func _set_hero(new_hero: Hero) -> void:
 	
 	hero = new_hero
 	hero_preview.visible = hero != null
+	if is_dungeon_slot:
+		custom_minimum_size = hero_preview.get_combined_minimum_size() if hero != null else _empty_minimum_size
 	if hero == null:
 		hero_preview.hero = null
 		return
@@ -64,8 +67,8 @@ func return_hero_to_roster() -> void:
 	_update_party(previous_hero, null)
 
 func _exit_tree() -> void:
-	if is_dungeon_slot and hero != null:
-		HeroManager.replace_dungeon_hero(hero, null)
+	if is_dungeon_slot and not _read_only and hero != null:
+		DungeonManager.replace_draft_hero(hero, null)
 
 func show_assignment(assigned_hero: Hero, read_only: bool) -> void:
 	_read_only = read_only

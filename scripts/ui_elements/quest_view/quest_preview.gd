@@ -2,7 +2,7 @@ class_name QuestPreview extends QuestView
 
 signal quest_selected(quest: Quest)
 
-const DRAG_PREVIEW := preload("res://scenes/preview/quest_preview_dragged.tscn")
+const DRAG_PREVIEW := "res://assets/img/hidden_object.png"
 var _click_pending := false
 
 @onready var reward_label: RichTextLabel = %RewardLabel
@@ -11,9 +11,11 @@ func _get_drag_data(_position: Vector2) -> Variant:
 	_click_pending = false
 	if quest == null:
 		return null
-	var preview := DRAG_PREVIEW.instantiate() as QuestView
+		
+	var preview := TextureRect.new()
+	preview.texture = load(DRAG_PREVIEW)
+	
 	set_drag_preview(preview)
-	preview.fill(quest)
 	
 	return quest
 	

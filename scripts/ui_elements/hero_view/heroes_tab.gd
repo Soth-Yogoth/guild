@@ -12,7 +12,8 @@ func _ready() -> void:
 	for hero in HeroManager.guild_heroes:
 		_add_hero(hero)
 	HeroManager.hero_hired.connect(_add_hero)
-	HeroManager.dungeon_party_changed.connect(_refresh_statuses)
+	HeroManager.hero_died.connect(_remove_hero)
+	DungeonManager.party_changed.connect(_refresh_statuses)
 	QuestManager.current_party_reorganised.connect(_refresh_statuses.unbind(1))
 	QuestManager.on_quest_finished.connect(_refresh_statuses.unbind(1))
 	guild_hero_info.closed.connect(_close_hero)
@@ -26,6 +27,15 @@ func _add_hero(hero: Hero) -> void:
 	card.fill(hero)
 	card.show_status(_hero_status(hero))
 
+func _remove_hero(hero: Hero) -> void:
+	for card: HeroRosterCard in grid.get_children():
+		if card.hero == hero:
+			grid.remove_child(card)
+			card.queue_free()
+			break
+	if guild_hero_info.hero == hero:
+		_close_hero()
+
 func _show_hero(hero: Hero) -> void:
 	tip_label.hide()
 	guild_hero_info.fill(hero)
@@ -33,6 +43,7 @@ func _show_hero(hero: Hero) -> void:
 	guild_hero_info.show()
 
 func _close_hero() -> void:
+	guild_hero_info.clear()
 	guild_hero_info.hide()
 	tip_label.show()
 
@@ -45,6 +56,8 @@ func _refresh_statuses() -> void:
 func _hero_status(hero: Hero) -> String:
 	if QuestManager.is_hero_on_mission(hero):
 		return "Статус: на задании"
+	if DungeonManager.is_hero_on_expedition(hero):
+		return "Статус: в экспедиции"
 	if not HeroManager.is_hero_available(hero):
 		return "Статус: в отряде"
 	return "Статус: свободен"

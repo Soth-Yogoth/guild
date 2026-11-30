@@ -21,6 +21,11 @@ func fill(hero_data: Hero) -> void:
 func show_status(status: String) -> void:
 	status_label.text = status
 
+func clear() -> void:
+	if hero != null:
+		hero.stats_changed.disconnect(_refresh_stats)
+		hero = null
+
 func _refresh_stats() -> void:
 	stats.fill(hero)
 	energy_bar.value = hero.energy

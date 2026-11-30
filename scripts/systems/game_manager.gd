@@ -10,5 +10,6 @@ func start_new_day() -> void:
 	day += 1
 	QuestManager.advance_quest_deadlines()
 	QuestManager.advance_missions()
+	DungeonManager.advance_expeditions()
 	QuestManager.update_available_quests(quests_per_day)
 	day_started.emit()

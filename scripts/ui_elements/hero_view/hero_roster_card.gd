@@ -2,7 +2,7 @@ class_name HeroRosterCard extends PanelContainer
 
 signal hero_selected(hero: Hero)
 
-const DRAG_PREVIEW := preload("res://scenes/preview/hero_preview_dragged.tscn")
+const DRAG_PREVIEW_PATH := "res://assets/img/hidden_object.png"
 
 @onready var hero_name: RichTextLabel = %HeroName
 @onready var health_bar: TextureProgressBar = %HealthBar
@@ -44,7 +44,8 @@ func _refresh_stats() -> void:
 	energy_bar.value = hero.energy
 	stats.text = ("[img=24x24]res://assets/img/icons/sword.png[/img]: %d  "
 		+ "[img=24x24]res://assets/img/icons/brain.png[/img]: %d  "
-		+ "[img=24x24]res://assets/img/icons/clover.png[/img]: %d") % [hero.atk, hero.intelligence, hero.luck]
+		+ "[img=24x24]res://assets/img/icons/clover.png[/img]: %d") \
+		% [hero.atk, hero.intelligence, hero.luck]
 
 func _gui_input(event: InputEvent) -> void:
 	if not _selectable or hero == null:
@@ -68,7 +69,9 @@ func _get_drag_data(_position: Vector2) -> Variant:
 	_click_pending = false
 	if hero == null:
 		return null
-	var preview := DRAG_PREVIEW.instantiate() as HeroView
+		
+	var preview := TextureRect.new()
+	preview.texture = load(DRAG_PREVIEW_PATH)
+	
 	set_drag_preview(preview)
-	preview.fill(hero)
 	return hero

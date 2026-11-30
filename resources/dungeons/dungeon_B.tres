@@ -2,7 +2,24 @@
 
 [ext_resource type="Script" uid="uid://8tofc0qsptf4" path="res://scripts/resources/dungeon/artifact.gd" id="1_4d7h4"]
 [ext_resource type="Script" uid="uid://dvqwy84y21jst" path="res://scripts/resources/dungeon/dungeon.gd" id="2_gmwka"]
+[ext_resource type="Resource" path="res://resources/dungeons/d2_artifacts/dagger.tres" id="artifact_1"]
+[ext_resource type="Resource" path="res://resources/dungeons/d2_artifacts/comb.tres" id="artifact_2"]
+[ext_resource type="Resource" path="res://resources/dungeons/d2_artifacts/gold_coin.tres" id="artifact_3"]
+[ext_resource type="Resource" path="res://resources/dungeons/d2_artifacts/gold_cup.tres" id="artifact_4"]
+[ext_resource type="Resource" path="res://resources/dungeons/d2_artifacts/medallion.tres" id="artifact_5"]
+[ext_resource type="Resource" path="res://resources/dungeons/d2_artifacts/skull.tres" id="artifact_6"]
+[ext_resource type="Resource" path="res://resources/dungeons/d2_artifacts/ring.tres" id="artifact_7"]
+[ext_resource type="Resource" path="res://resources/dungeons/d2_artifacts/shield.tres" id="artifact_8"]
+[ext_resource type="Resource" path="res://resources/dungeons/d2_artifacts/silver_sword.tres" id="artifact_9"]
+[ext_resource type="Resource" path="res://resources/dungeons/d2_artifacts/ancient_tome.tres" id="artifact_10"]
+[ext_resource type="Resource" path="res://resources/dungeons/d2_artifacts/family_seal.tres" id="artifact_11"]
 
 [resource]
 script = ExtResource("2_gmwka")
+title = "Проклятый склеп"
+unlock_price = 20000
+guard = "Вампир-зомби"
+difficulty = 2
+travel_time = 3
+artifacts = Array[ExtResource("1_4d7h4")]([ExtResource("artifact_1"), ExtResource("artifact_2"), ExtResource("artifact_3"), ExtResource("artifact_4"), ExtResource("artifact_5"), ExtResource("artifact_6"), ExtResource("artifact_7"), ExtResource("artifact_8"), ExtResource("artifact_9"), ExtResource("artifact_10"), ExtResource("artifact_11")])
 metadata/_custom_type_script = "uid://dvqwy84y21jst"
