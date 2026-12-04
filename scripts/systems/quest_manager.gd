@@ -98,12 +98,11 @@ func finalize_current_quest() -> void:
 	on_quest_removed.emit(quest)
 
 func update_available_quests(count: int) -> void:
-	
 	available_quests.clear()
-	
-	for i in range(count):
-		available_quests.append(Quest.new(quest_database.quests[i]))
-	available_quests.shuffle()
+	var quest_pool := quest_database.quests.duplicate()
+	quest_pool.shuffle()
+	for i in range(mini(count, quest_pool.size())):
+		available_quests.append(Quest.new(quest_pool[i]))
 		
 func take_available() -> Quest:
 	return available_quests.pop_back()
