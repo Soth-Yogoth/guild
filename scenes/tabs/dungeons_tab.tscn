@@ -2,18 +2,13 @@
 
 [ext_resource type="Texture2D" uid="uid://c5l0ebqrnpmyp" path="res://assets/img/Tab4warm.png" id="1_rgxe1"]
 [ext_resource type="Texture2D" uid="uid://dpaob7nhxk7lc" path="res://assets/img/UI_elements.png" id="2_citqx"]
-[ext_resource type="Script" uid="uid://b4v2mihu4ss0t" path="res://scripts/ui_elements/gold_label.gd" id="2_h4fn7"]
+[ext_resource type="PackedScene" uid="uid://bs3ksssu88jv8" path="res://scenes/ui_elements/upper_info_panel.tscn" id="3_lsq5b"]
 [ext_resource type="Texture2D" uid="uid://fx6jlh8ywkl5" path="res://assets/img/dungeon_map_full(cut).png" id="3_lt3q0"]
-[ext_resource type="Texture2D" uid="uid://cr4mxm0lkwwl" path="res://assets/img/icons/famous_bad.png" id="3_tkqgm"]
 [ext_resource type="ButtonGroup" uid="uid://bqctnq2wntiqk" path="res://resources/dungeons_button_group.tres" id="4_5e0di"]
-[ext_resource type="Texture2D" uid="uid://vc25mpifh5an" path="res://assets/img/progress_bar/bidirectional/2d_progress_bar_back.png" id="4_7ugfl"]
 [ext_resource type="PackedScene" uid="uid://kw05h2cjepgv" path="res://scenes/preview/hero_preview_empty.tscn" id="4_lt3q0"]
 [ext_resource type="Texture2D" uid="uid://pbrgv3cy1wms" path="res://assets/img/cross.png" id="5_2g42i"]
 [ext_resource type="PackedScene" uid="uid://bjreqx4vxnkhw" path="res://scenes/panels/heroes_panel_container.tscn" id="5_e10ce"]
-[ext_resource type="Texture2D" uid="uid://bns6gbu7caarw" path="res://assets/img/progress_bar/bidirectional/2d_progress_bar_over.png" id="5_iubpo"]
 [ext_resource type="Texture2D" uid="uid://l5dhd4owxyku" path="res://assets/img/cross_selected_gold.png" id="6_j1e34"]
-[ext_resource type="Texture2D" uid="uid://nl6fauhfcex3" path="res://assets/img/progress_bar/bidirectional/2d_progress_bar_fill.png" id="6_xkjkl"]
-[ext_resource type="Texture2D" uid="uid://datq47sym5kq" path="res://assets/img/icons/famous_good.png" id="7_15bg7"]
 [ext_resource type="Texture2D" uid="uid://bh8uid1pneyqx" path="res://assets/img/cross_selected_silver.png" id="7_e3mev"]
 [ext_resource type="PackedScene" uid="uid://dd41p0v4hswli" path="res://scenes/panels/dungeon_detail_panel.tscn" id="8_2g42i"]
 [ext_resource type="Texture2D" uid="uid://dtdi361x3wdja" path="res://assets/img/icons/lock.png" id="14_tkqgm"]
@@ -69,71 +64,8 @@ theme_override_constants/margin_bottom = 10
 layout_mode = 2
 theme_override_constants/separation = 10
 
-[node name="PanelContainer" type="PanelContainer" parent="DungeonsTabPanel/MarginContainer/VBoxContainer" unique_id=1785164756]
-custom_minimum_size = Vector2(0, 40)
+[node name="PanelContainer" parent="DungeonsTabPanel/MarginContainer/VBoxContainer" unique_id=1366376781 instance=ExtResource("3_lsq5b")]
 layout_mode = 2
-
-[node name="HBoxContainer" type="HBoxContainer" parent="DungeonsTabPanel/MarginContainer/VBoxContainer/PanelContainer" unique_id=74028801]
-layout_mode = 2
-size_flags_vertical = 4
-theme_override_constants/separation = 0
-alignment = 1
-
-[node name="CenterContainer" type="CenterContainer" parent="DungeonsTabPanel/MarginContainer/VBoxContainer/PanelContainer/HBoxContainer" unique_id=1861052500]
-layout_mode = 2
-size_flags_horizontal = 3
-
-[node name="GoldLabel" type="RichTextLabel" parent="DungeonsTabPanel/MarginContainer/VBoxContainer/PanelContainer/HBoxContainer/CenterContainer" unique_id=1362632808]
-unique_name_in_owner = true
-layout_mode = 2
-size_flags_horizontal = 4
-size_flags_vertical = 4
-theme_override_font_sizes/normal_font_size = 32
-bbcode_enabled = true
-text = "[img=36x36]res://assets/img/icons/coin.png[/img]: 1000 
-"
-fit_content = true
-autowrap_mode = 0
-script = ExtResource("2_h4fn7")
-
-[node name="CenterContainer2" type="CenterContainer" parent="DungeonsTabPanel/MarginContainer/VBoxContainer/PanelContainer/HBoxContainer" unique_id=47016975]
-layout_mode = 2
-size_flags_horizontal = 3
-
-[node name="ReputationProgressBar" type="HBoxContainer" parent="DungeonsTabPanel/MarginContainer/VBoxContainer/PanelContainer/HBoxContainer/CenterContainer2" unique_id=1224251497]
-layout_mode = 2
-size_flags_horizontal = 8
-size_flags_vertical = 4
-alignment = 2
-
-[node name="TextureRect" type="TextureRect" parent="DungeonsTabPanel/MarginContainer/VBoxContainer/PanelContainer/HBoxContainer/CenterContainer2/ReputationProgressBar" unique_id=325284942]
-texture_filter = 1
-layout_mode = 2
-size_flags_horizontal = 8
-texture = ExtResource("3_tkqgm")
-expand_mode = 3
-
-[node name="FamousProgressBar" type="TextureProgressBar" parent="DungeonsTabPanel/MarginContainer/VBoxContainer/PanelContainer/HBoxContainer/CenterContainer2/ReputationProgressBar" unique_id=1553630084]
-texture_filter = 1
-layout_mode = 2
-size_flags_horizontal = 8
-size_flags_vertical = 0
-min_value = -100.0
-value = 10.0
-stretch_margin_left = 43
-stretch_margin_top = 6
-stretch_margin_right = 43
-stretch_margin_bottom = 7
-texture_under = ExtResource("4_7ugfl")
-texture_over = ExtResource("5_iubpo")
-texture_progress = ExtResource("6_xkjkl")
-
-[node name="TextureRect3" type="TextureRect" parent="DungeonsTabPanel/MarginContainer/VBoxContainer/PanelContainer/HBoxContainer/CenterContainer2/ReputationProgressBar" unique_id=1967627194]
-texture_filter = 1
-layout_mode = 2
-size_flags_horizontal = 8
-texture = ExtResource("7_15bg7")
-expand_mode = 3
 
 [node name="HBoxContainer" type="HBoxContainer" parent="DungeonsTabPanel/MarginContainer/VBoxContainer" unique_id=1547703792]
 layout_mode = 2

@@ -3,14 +3,9 @@
 [ext_resource type="Texture2D" uid="uid://cgjwcllplfvvd" path="res://assets/img/Tab2warm.png" id="1_4n3y8"]
 [ext_resource type="PackedScene" uid="uid://da784c0sglvn8" path="res://scenes/panels/hero_details.tscn" id="2_cjt88"]
 [ext_resource type="Script" uid="uid://uc5vk2c3hwvg" path="res://scripts/ui_elements/hero_view/heroes_tab.gd" id="2_tab"]
-[ext_resource type="Script" uid="uid://b4v2mihu4ss0t" path="res://scripts/ui_elements/gold_label.gd" id="3_usetk"]
+[ext_resource type="PackedScene" uid="uid://bs3ksssu88jv8" path="res://scenes/ui_elements/upper_info_panel.tscn" id="3_w2ndu"]
 [ext_resource type="Texture2D" uid="uid://dpaob7nhxk7lc" path="res://assets/img/UI_elements.png" id="4_bm2a5"]
-[ext_resource type="Texture2D" uid="uid://cr4mxm0lkwwl" path="res://assets/img/icons/famous_bad.png" id="4_tg3pt"]
-[ext_resource type="Texture2D" uid="uid://vc25mpifh5an" path="res://assets/img/progress_bar/bidirectional/2d_progress_bar_back.png" id="5_dbnnd"]
 [ext_resource type="PackedScene" uid="uid://dqu4ll7c6wnki" path="res://scenes/panels/hero_details_hiring.tscn" id="5_ee6qt"]
-[ext_resource type="Texture2D" uid="uid://bns6gbu7caarw" path="res://assets/img/progress_bar/bidirectional/2d_progress_bar_over.png" id="6_l1q5w"]
-[ext_resource type="Texture2D" uid="uid://nl6fauhfcex3" path="res://assets/img/progress_bar/bidirectional/2d_progress_bar_fill.png" id="7_45v3r"]
-[ext_resource type="Texture2D" uid="uid://datq47sym5kq" path="res://assets/img/icons/famous_good.png" id="8_ia045"]
 [ext_resource type="Script" uid="uid://cniphiq0mogj2" path="res://scripts/ui_elements/heroes_count_label.gd" id="9_tg3pt"]
 
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_3sre1"]
@@ -55,71 +50,8 @@ theme_override_constants/margin_bottom = 10
 layout_mode = 2
 theme_override_constants/separation = 20
 
-[node name="PanelContainer" type="PanelContainer" parent="HeroesTabPanel/MarginContainer/VBoxContainer" unique_id=236698714]
-custom_minimum_size = Vector2(0, 40)
+[node name="HBoxContainer" parent="HeroesTabPanel/MarginContainer/VBoxContainer" unique_id=1417005079 instance=ExtResource("3_w2ndu")]
 layout_mode = 2
-
-[node name="HBoxContainer" type="HBoxContainer" parent="HeroesTabPanel/MarginContainer/VBoxContainer/PanelContainer" unique_id=1294890966]
-layout_mode = 2
-size_flags_vertical = 4
-theme_override_constants/separation = 0
-alignment = 1
-
-[node name="CenterContainer" type="CenterContainer" parent="HeroesTabPanel/MarginContainer/VBoxContainer/PanelContainer/HBoxContainer" unique_id=27449424]
-layout_mode = 2
-size_flags_horizontal = 3
-
-[node name="GoldLabel" type="RichTextLabel" parent="HeroesTabPanel/MarginContainer/VBoxContainer/PanelContainer/HBoxContainer/CenterContainer" unique_id=99808402]
-unique_name_in_owner = true
-layout_mode = 2
-size_flags_horizontal = 4
-size_flags_vertical = 4
-theme_override_font_sizes/normal_font_size = 32
-bbcode_enabled = true
-text = "[img=36x36]res://assets/img/icons/coin.png[/img]: 1000 
-"
-fit_content = true
-autowrap_mode = 0
-script = ExtResource("3_usetk")
-
-[node name="CenterContainer2" type="CenterContainer" parent="HeroesTabPanel/MarginContainer/VBoxContainer/PanelContainer/HBoxContainer" unique_id=1521455137]
-layout_mode = 2
-size_flags_horizontal = 3
-
-[node name="ReputationProgressBar" type="HBoxContainer" parent="HeroesTabPanel/MarginContainer/VBoxContainer/PanelContainer/HBoxContainer/CenterContainer2" unique_id=1970666492]
-layout_mode = 2
-size_flags_horizontal = 8
-size_flags_vertical = 4
-alignment = 2
-
-[node name="TextureRect" type="TextureRect" parent="HeroesTabPanel/MarginContainer/VBoxContainer/PanelContainer/HBoxContainer/CenterContainer2/ReputationProgressBar" unique_id=1869257002]
-texture_filter = 1
-layout_mode = 2
-size_flags_horizontal = 8
-texture = ExtResource("4_tg3pt")
-expand_mode = 3
-
-[node name="FamousProgressBar" type="TextureProgressBar" parent="HeroesTabPanel/MarginContainer/VBoxContainer/PanelContainer/HBoxContainer/CenterContainer2/ReputationProgressBar" unique_id=1433579895]
-texture_filter = 1
-layout_mode = 2
-size_flags_horizontal = 8
-size_flags_vertical = 0
-min_value = -100.0
-value = 10.0
-stretch_margin_left = 43
-stretch_margin_top = 6
-stretch_margin_right = 43
-stretch_margin_bottom = 7
-texture_under = ExtResource("5_dbnnd")
-texture_over = ExtResource("6_l1q5w")
-texture_progress = ExtResource("7_45v3r")
-
-[node name="TextureRect3" type="TextureRect" parent="HeroesTabPanel/MarginContainer/VBoxContainer/PanelContainer/HBoxContainer/CenterContainer2/ReputationProgressBar" unique_id=344811331]
-texture_filter = 1
-layout_mode = 2
-size_flags_horizontal = 8
-texture = ExtResource("8_ia045")
-expand_mode = 3
 
 [node name="TabContentContainer" type="HBoxContainer" parent="HeroesTabPanel/MarginContainer/VBoxContainer" unique_id=115836219]
 layout_mode = 2
