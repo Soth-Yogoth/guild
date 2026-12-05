@@ -15,25 +15,35 @@ var hp_current: int :
 
 var energy: int = 8:
 	set(value):
-		if energy == value:
-			return
 		energy = value
 		stats_changed.emit()
+
+var level: int = 1
+
+var exp_to_level_up: Array[int] = [0, 800, 2000, 4000, 8000, 20000]
+
+var exp: int = 0:
+	set(value):
+		exp = value
+		if level < exp_to_level_up.size() and exp > exp_to_level_up[level]:
+			level_up()
 
 var atk: int :
 	set(value):
 		atk = value
 		stats_changed.emit()
 		
-var intelligence: int :
+var intellect: int :
 	set(value):
-		intelligence = value
+		intellect = value
 		stats_changed.emit()
 		
 var luck: int :
 	set(value):
 		luck = value
 		stats_changed.emit()
+		
+var traits : Array[Trait]
 
 func _init() -> void:
 	
@@ -44,6 +54,27 @@ func _init() -> void:
 	hp_current = hp_max
 	atk = randi_range(1, 6)
 	luck = randi_range(1, 6)
+
+func level_up() -> void:
+	
+	level += 1
+	
+	for i in level:
+		
+		match randi_range(0, 2):
+			0:
+				atk += 1
+			1:
+				intellect += 1
+			2:
+				luck += 1
+	
+	stats_changed.emit()
+
+func activate_traits(party_size: int, party_stats: Array[int], quest_duration: int) -> void:
+	
+	for hero_trait in traits:
+		hero_trait.activate(party_size, party_stats, self, quest_duration)
 	
 static func create_from_data(data: HeroData) -> Hero:
 	
@@ -53,18 +84,7 @@ static func create_from_data(data: HeroData) -> Hero:
 	instance.hp_max = data.hp_max
 	instance.hp_current = instance.hp_max
 	instance.atk = data.atk
-	instance.intelligence = data.intelligence
+	instance.intellect = data.intellect
 	instance.luck = data.luck
 	
 	return instance
-	
-func get_skill_value(skill_name: SkillRequirement.Skill) -> int:
-	
-	match skill_name:
-		
-		SkillRequirement.Skill.MIGHT: return atk
-		SkillRequirement.Skill.INTELLIGENCE: return intelligence
-		SkillRequirement.Skill.LUCK: return luck
-		
-	return 0
-	

@@ -76,7 +76,7 @@ func _get_result_description() -> String:
 
 	var smartest_hero := quest.assigned_party[0]
 	for hero in quest.assigned_party:
-		if hero.intelligence > smartest_hero.intelligence:
+		if hero.intellect > smartest_hero.intellect:
 			smartest_hero = hero
 
 	return description.replace("{hero_name}", smartest_hero.name)

@@ -12,5 +12,5 @@ func fill(hero: Hero) -> void:
 	hp_bar.value = hero.hp_current
 	
 	var stats_text = "[img=12x12]%s[/img]:%d [img=12x12]%s[/img]:%d [img=12x12]%s[/img]:%d" \
-	% [atk_icon_path, hero.atk, int_icon_path, hero.intelligence, lck_icon_path, hero.luck]
+	% [atk_icon_path, hero.atk, int_icon_path, hero.intellect, lck_icon_path, hero.luck]
 	stats.parse_bbcode(stats_text)

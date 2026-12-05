@@ -128,15 +128,15 @@ func _draw_artifacts(dungeon: Dungeon) -> Array[Artifact]:
 
 func _resolve_expedition(dungeon: Dungeon, party: Array[Hero]) -> ExpeditionResult:
 	var luck := 0
-	var intelligence := 0
+	var intellect := 0
 	var strength := 0
 	for hero in party:
 		luck += hero.luck
-		intelligence += hero.intelligence
+		intellect += hero.intellect
 		strength += hero.atk
 
 	var result := ExpeditionResult.new()
-	var search_score := luck + 2 * intelligence
+	var search_score := luck + 2 * intellect
 	for artifact in _draw_artifacts(dungeon):
 		if search_score * randf_range(0.0, 3.0) > 15 * artifact.get_level():
 			result.artifacts.append(artifact)

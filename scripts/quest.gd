@@ -17,8 +17,7 @@ var status := ACCEPTED
 var assigned_party: Array[Hero]
 var remaining_days: int
 
-var positive_scenario: Array[QuestResult]
-var negative_scenario: Array[QuestResult]
+var results: Array[QuestResult]
 
 var result: QuestResult
 var reward_claimed := false
@@ -37,5 +36,4 @@ func _init(data: QuestData) -> void:
 	self.upfront = data.upfront
 	self.reward = data.reward
 	
-	self.positive_scenario = data.positive_scenario
-	self.negative_scenario = data.negative_scenario
+	self.results = data.results

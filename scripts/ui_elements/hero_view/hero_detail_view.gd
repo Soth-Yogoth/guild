@@ -17,7 +17,7 @@ func fill(hero_data: Hero) -> void:
 	energy_bar.value = hero.energy
 	stats.fill(hero)
 	
-	hiring_cost = (hero.luck + hero.atk + hero.intelligence) * 200
+	hiring_cost = (hero.luck + hero.atk + hero.intellect) * 200
 	%HiringButtonLabel.text = "Нанять (%d)" % hiring_cost
 
 func _on_hire_button_pressed() -> void:

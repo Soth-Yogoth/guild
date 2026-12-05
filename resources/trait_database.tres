@@ -1,0 +1,8 @@
+[gd_resource type="Resource" script_class="TraitDatabase" format=3 uid="uid://b1mcpy2qorw1w"]
+
+[ext_resource type="Script" uid="uid://cjxuyfxytte4f" path="res://scripts/resources/trait_database.gd" id="1_1ejd0"]
+[ext_resource type="Script" uid="uid://dj6u556tu1hxw" path="res://scripts/resources/trait.gd" id="2_ph1f6"]
+
+[resource]
+script = ExtResource("1_1ejd0")
+metadata/_custom_type_script = "uid://cjxuyfxytte4f"

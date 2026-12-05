@@ -42,8 +42,8 @@ func complete_daily_activities() -> void:
 				if hero.atk < HeroData.max_value:
 					hero.atk += 1
 			Activity.STUDY:
-				if hero.intelligence < HeroData.max_value:
-					hero.intelligence += 1
+				if hero.intellect < HeroData.max_value:
+					hero.intellect += 1
 	_activities.clear()
 	activities_changed.emit()
 
@@ -82,7 +82,7 @@ func generate_hero_candidate() -> Hero:
 		
 	hero_candidate.atk = stats[0]
 	hero_candidate.luck = stats[1]
-	hero_candidate.intelligence = stats[2]
+	hero_candidate.intellect = stats[2]
 
 	return hero_candidate
 	

@@ -45,7 +45,7 @@ func _refresh_stats() -> void:
 	stats.text = ("[img=24x24]res://assets/img/icons/sword.png[/img]: %d  "
 		+ "[img=24x24]res://assets/img/icons/brain.png[/img]: %d  "
 		+ "[img=24x24]res://assets/img/icons/clover.png[/img]: %d") \
-		% [hero.atk, hero.intelligence, hero.luck]
+		% [hero.atk, hero.intellect, hero.luck]
 
 func _gui_input(event: InputEvent) -> void:
 	if not _selectable or hero == null:
