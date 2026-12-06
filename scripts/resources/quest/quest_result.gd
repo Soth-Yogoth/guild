@@ -37,7 +37,7 @@ func check(party: Array[Hero]) -> bool:
 		
 		for index in party_traits.size():
 			
-			is_exist = party_traits[index].type == requirement_trait.type
+			is_exist = party_traits[index].NAME == requirement_trait.NAME
 			
 			if is_exist:
 				party_traits.remove_at(index)

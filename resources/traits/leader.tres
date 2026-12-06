@@ -4,4 +4,10 @@
 
 [resource]
 script = ExtResource("1_wi2kx")
+name = 1
+group = 0
+opposite = 0
+title = "Лидер"
+description = "+1 к характеристикам каждого героя в отряде, кроме лидера, за уровень
+Применяется один раз за миссию"
 metadata/_custom_type_script = "uid://dj6u556tu1hxw"

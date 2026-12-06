@@ -1,43 +1,52 @@
 class_name Trait extends Resource
 
-@export var type : TYPE
+@export var name : NAME
+@export var group: GROUP = GROUP.NONE
+@export var opposite: NAME = NAME.NONE
 
 @export var sprite : Texture2D
 @export var title : String
 @export_multiline var description : String
 
-enum TYPE
+enum NAME
 {
 	LONER,
 	LEAD,
+	FAST, 
+	SLOW,
 	THIEF,
 	SCHOLAR,
 	SOLDIER,
 	BARD,
-	FAST, 
-	SLOW,
 	JINX,
 	NONE
 }
 
-var effect : Dictionary[TYPE, Callable] = \
+enum GROUP
 {
-	TYPE.LONER: _loner_effect.unbind(1),
-	TYPE.LEAD: _lead_effect.unbind(1),
-	TYPE.THIEF: _none_effect,
-	TYPE.SCHOLAR: _none_effect,
-	TYPE.SOLDIER: _none_effect,
-	TYPE.BARD: _none_effect,
-	TYPE.FAST: _none_effect, 
-	TYPE.SLOW: _none_effect,
-	TYPE.JINX: _none_effect,
-	TYPE.NONE: _none_effect
+	SOCIO,
+	PACE,
+	NONE
+}
+
+var effect : Dictionary[NAME, Callable] = \
+{
+	NAME.LONER: _loner_effect.unbind(1),
+	NAME.LEAD: _lead_effect.unbind(1),
+	NAME.THIEF: _none_effect,
+	NAME.SCHOLAR: _none_effect,
+	NAME.SOLDIER: _none_effect,
+	NAME.BARD: _none_effect,
+	NAME.FAST: _none_effect, 
+	NAME.SLOW: _none_effect,
+	NAME.JINX: _none_effect,
+	NAME.NONE: _none_effect
 }
 
 func activate(party_size: int, party_stats: Array[int], hero: Hero, duration : int) \
 	-> void:
 	
-	effect[type].call(party_size, party_stats, hero, duration)
+	effect[name].call(party_size, party_stats, hero, duration)
 	
 func _loner_effect(party_size: int, party_stats: Array[int], hero: Hero) -> void:
 	

@@ -9,8 +9,10 @@ func start_new_day() -> void:
 	
 	day += 1
 	
-	var meal_healing := GameState.get_daily_meal_healing()
 	GameState.gold -= GameState.get_daily_meal_cost()
+	GameState.fame = move_toward(GameState.fame, 0, 1)
+	
+	var meal_healing := GameState.get_daily_meal_healing()
 	HeroManager.restore_daily_health(meal_healing)
 	HeroManager.complete_daily_activities()
 	

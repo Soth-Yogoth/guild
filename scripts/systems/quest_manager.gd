@@ -103,7 +103,7 @@ func update_available_quests(count: int) -> void:
 	quest_pool.shuffle()
 	for i in range(mini(count, quest_pool.size())):
 		available_quests.append(Quest.new(quest_pool[i]))
-		
+
 func take_available() -> Quest:
 	return available_quests.pop_back()
 

@@ -4,4 +4,8 @@
 
 [resource]
 script = ExtResource("1_6yl1l")
+name = 7
+title = "Бард"
+description = "Умеет играть на музыкальном инструменте, 
++10% к удаче отряда за уровень"
 metadata/_custom_type_script = "uid://dj6u556tu1hxw"

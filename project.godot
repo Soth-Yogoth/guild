@@ -23,6 +23,7 @@ GameState="*uid://1waaqjuv8hr5"
 HeroManager="*uid://c6omndkt1pffl"
 QuestResolver="*uid://bh5ha1trxnep5"
 DungeonManager="*res://scripts/systems/dungeon_manager.gd"
+TraitManager="*uid://o62cink6jhrd"
 
 [display]
 

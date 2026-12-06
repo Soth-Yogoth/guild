@@ -4,4 +4,8 @@
 
 [resource]
 script = ExtResource("1_je2c6")
+name = 6
+title = "Боевая подготовка"
+description = "Профессионально владеет боевой подготовкой
+Эффективность тренировок выше в 2 раза за каждый уровень героя"
 metadata/_custom_type_script = "uid://dj6u556tu1hxw"

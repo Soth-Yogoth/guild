@@ -4,4 +4,7 @@
 
 [resource]
 script = ExtResource("1_2jfve")
+name = 8
+title = "Непредсказуемость"
+description = "Пока этот персонаж в отряде, может произойти что-то очень плохое. Или очень хорошее."
 metadata/_custom_type_script = "uid://dj6u556tu1hxw"

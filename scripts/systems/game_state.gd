@@ -2,7 +2,7 @@ extends Node
 
 signal gold_changed(amount: int)
 signal meal_changed
-signal famous_changed(amount: int)
+signal fame_changed(amount: int)
 signal hero_limit_changed(amount: int)
 
 enum Meal { NONE, MODEST, HEARTY, LUXURIOUS }
@@ -20,10 +20,10 @@ const MEAL_HEALING := {
 	Meal.LUXURIOUS: 8,
 }
 
-var famous := 10:
+var fame := 10:
 	set(value):
-		famous = value
-		famous_changed.emit(famous)
+		fame = value
+		fame_changed.emit(fame)
 
 var gold := 100:
 	set(value):

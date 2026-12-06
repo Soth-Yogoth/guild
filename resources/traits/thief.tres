@@ -4,4 +4,8 @@
 
 [resource]
 script = ExtResource("1_k5gbr")
+name = 4
+opposite = 2
+title = "Вор"
+description = "+100% к удаче героя при поиске артефактов и на заданиях;"
 metadata/_custom_type_script = "uid://dj6u556tu1hxw"

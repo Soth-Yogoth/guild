@@ -4,4 +4,8 @@
 
 [resource]
 script = ExtResource("1_kl3p0")
+name = 5
+title = "Учёный"
+description = "Хорошо образован и знает древние языки
+Эффективность обучения выше в 2 раза за каждый уровень героя"
 metadata/_custom_type_script = "uid://dj6u556tu1hxw"

@@ -7,6 +7,12 @@ signal stats_changed
 var id: int
 var name: String = "nobody"
 
+#PERSONALITY
+
+var communication: int = 0
+var pace: int = 0
+
+#STATS
 var hp_max: int 
 var hp_current: int :
 	set(value):
@@ -42,8 +48,10 @@ var luck: int :
 	set(value):
 		luck = value
 		stats_changed.emit()
-		
+
+#TRAITS
 var traits : Array[Trait]
+var has_bonus_trait : bool = false
 
 func _init() -> void:
 	
@@ -68,6 +76,28 @@ func level_up() -> void:
 				intellect += 1
 			2:
 				luck += 1
+	
+	if (level % 3 == 0):
+		
+		var new_trait = TraitManager.gain_trait(traits)
+		
+		match new_trait.group:
+			
+			Trait.GROUP.SOCIO:
+				
+				if communication > 3: 
+					traits.append(TraitManager.find_by_name(Trait.NAME.LEAD))
+				else: if communication < -3: 
+					traits.append(TraitManager.find_by_name(Trait.NAME.LONER))
+				else: traits.append(new_trait)
+			
+			Trait.GROUP.PACE:
+				
+				if pace > 3:
+					traits.append(TraitManager.find_by_name(Trait.NAME.FAST))
+				else:
+					traits.append(TraitManager.find_by_name(Trait.NAME.SLOW))
+	
 	
 	stats_changed.emit()
 

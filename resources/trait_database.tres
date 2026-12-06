@@ -2,7 +2,17 @@
 
 [ext_resource type="Script" uid="uid://cjxuyfxytte4f" path="res://scripts/resources/trait_database.gd" id="1_1ejd0"]
 [ext_resource type="Script" uid="uid://dj6u556tu1hxw" path="res://scripts/resources/trait.gd" id="2_ph1f6"]
+[ext_resource type="Resource" uid="uid://boimk043m3pcu" path="res://resources/traits/fast.tres" id="3_270u2"]
+[ext_resource type="Resource" uid="uid://xxg7x86q35h5" path="res://resources/traits/slow.tres" id="4_tux8x"]
+[ext_resource type="Resource" uid="uid://6uo82jytf1c4" path="res://resources/traits/scholar.tres" id="5_rrirv"]
+[ext_resource type="Resource" uid="uid://cskpkew4nfjvn" path="res://resources/traits/soldier.tres" id="6_h1imi"]
+[ext_resource type="Resource" uid="uid://ba73kahamedod" path="res://resources/traits/bard.tres" id="7_rabjo"]
+[ext_resource type="Resource" uid="uid://b8ofjwp0yw58b" path="res://resources/traits/thief.tres" id="8_28f50"]
+[ext_resource type="Resource" uid="uid://cmn3hbb6vcnaw" path="res://resources/traits/leader.tres" id="9_qotwh"]
+[ext_resource type="Resource" uid="uid://dhc7vilimmwu8" path="res://resources/traits/loner.tres" id="10_w2xf0"]
+[ext_resource type="Resource" uid="uid://cv74khxvorf8x" path="res://resources/traits/jinx.tres" id="11_fgdll"]
 
 [resource]
 script = ExtResource("1_1ejd0")
+traits = Array[ExtResource("2_ph1f6")]([ExtResource("3_270u2"), ExtResource("4_tux8x"), ExtResource("5_rrirv"), ExtResource("6_h1imi"), ExtResource("7_rabjo"), ExtResource("8_28f50"), ExtResource("9_qotwh"), ExtResource("10_w2xf0"), ExtResource("11_fgdll")])
 metadata/_custom_type_script = "uid://cjxuyfxytte4f"

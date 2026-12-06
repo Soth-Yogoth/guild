@@ -4,4 +4,8 @@
 
 [resource]
 script = ExtResource("1_x7hfj")
+name = 3
+group = 1
+title = "Терпеливость"
+description = "+1 к характеристикам за уровень героя на миссиях продолжительностью от 5-7 дней"
 metadata/_custom_type_script = "uid://dj6u556tu1hxw"
