@@ -135,11 +135,11 @@ texture_progress = ExtResource("8_r54fc")
 
 [node name="HeroLvLInfo" type="HBoxContainer" parent="HeroContainer/Info" unique_id=280830747]
 unique_name_in_owner = true
-visible = false
 layout_mode = 2
 size_flags_horizontal = 0
 
-[node name="RichTextLabel" type="RichTextLabel" parent="HeroContainer/Info/HeroLvLInfo" unique_id=850446377]
+[node name="LevelLabel" type="RichTextLabel" parent="HeroContainer/Info/HeroLvLInfo" unique_id=850446377]
+unique_name_in_owner = true
 layout_mode = 2
 size_flags_horizontal = 2
 size_flags_vertical = 4
@@ -147,13 +147,14 @@ text = "LvL.: 1"
 fit_content = true
 autowrap_mode = 0
 
-[node name="TextureProgressBar" type="TextureProgressBar" parent="HeroContainer/Info/HeroLvLInfo" unique_id=370270822]
+[node name="ExperienceBar" type="TextureProgressBar" parent="HeroContainer/Info/HeroLvLInfo" unique_id=370270822]
+unique_name_in_owner = true
 texture_filter = 1
 custom_minimum_size = Vector2(240, 0)
 layout_mode = 2
 size_flags_horizontal = 3
 size_flags_vertical = 4
-value = 10.0
+tooltip_text = "Опыт"
 nine_patch_stretch = true
 stretch_margin_left = 20
 stretch_margin_top = 10
@@ -209,11 +210,11 @@ nine_patch_stretch = true
 texture_under = ExtResource("3_0wdh0")
 texture_progress = ExtResource("7_6o0bg")
 
-[node name="Intelligence" type="HBoxContainer" parent="HeroContainer/Info/HeroStats" unique_id=1935902193]
+[node name="Intellect" type="HBoxContainer" parent="HeroContainer/Info/HeroStats" unique_id=1935902193]
 layout_mode = 2
 theme_override_constants/separation = 4
 
-[node name="Icon" type="TextureRect" parent="HeroContainer/Info/HeroStats/Intelligence" unique_id=1553802985]
+[node name="Icon" type="TextureRect" parent="HeroContainer/Info/HeroStats/Intellect" unique_id=1553802985]
 custom_minimum_size = Vector2(20, 20)
 layout_mode = 2
 mouse_filter = 2
@@ -221,7 +222,7 @@ texture = ExtResource("8_hvn2w")
 expand_mode = 1
 stretch_mode = 5
 
-[node name="IntelligenceBar" type="TextureProgressBar" parent="HeroContainer/Info/HeroStats/Intelligence" unique_id=948426437]
+[node name="IntellectBar" type="TextureProgressBar" parent="HeroContainer/Info/HeroStats/Intellect" unique_id=948426437]
 unique_name_in_owner = true
 texture_filter = 1
 custom_minimum_size = Vector2(140, 20)
@@ -306,13 +307,13 @@ theme_override_styles/normal = SubResource("StyleBoxTexture_asl68")
 
 [node name="VBoxContainer" type="VBoxContainer" parent="HeroContainer/ActionContainer/TrainButton" unique_id=126600147]
 layout_mode = 0
-mouse_behavior_recursive = 1
 offset_left = 10.0
 offset_top = 9.0
 offset_right = 130.0
 offset_bottom = 40.0
 size_flags_horizontal = 4
 size_flags_vertical = 4
+mouse_behavior_recursive = 1
 
 [node name="RichTextLabel" type="RichTextLabel" parent="HeroContainer/ActionContainer/TrainButton/VBoxContainer" unique_id=909869461]
 layout_mode = 2
@@ -338,13 +339,13 @@ theme_override_styles/normal = SubResource("StyleBoxTexture_asl68")
 
 [node name="VBoxContainer" type="VBoxContainer" parent="HeroContainer/ActionContainer/LearnButton" unique_id=310446536]
 layout_mode = 0
-mouse_behavior_recursive = 1
 offset_left = 10.0
 offset_top = 9.0
 offset_right = 130.0
 offset_bottom = 40.0
 size_flags_horizontal = 4
 size_flags_vertical = 4
+mouse_behavior_recursive = 1
 
 [node name="RichTextLabel" type="RichTextLabel" parent="HeroContainer/ActionContainer/LearnButton/VBoxContainer" unique_id=1668630929]
 layout_mode = 2

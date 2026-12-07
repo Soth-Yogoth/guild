@@ -33,6 +33,7 @@ var exp: int = 0:
 		exp = value
 		if level < exp_to_level_up.size() and exp > exp_to_level_up[level]:
 			level_up()
+		stats_changed.emit()
 
 var atk: int :
 	set(value):
@@ -97,9 +98,10 @@ func level_up() -> void:
 					traits.append(TraitManager.find_by_name(Trait.NAME.FAST))
 				else:
 					traits.append(TraitManager.find_by_name(Trait.NAME.SLOW))
-	
-	
-	stats_changed.emit()
+			
+			Trait.GROUP.NONE:
+				
+				traits.append(new_trait)
 
 func activate_traits(party_size: int, party_stats: Array[int], quest_duration: int) -> void:
 	

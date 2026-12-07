@@ -2,6 +2,8 @@ extends Control
 
 @onready var hero_name: RichTextLabel = %HeroName
 @onready var energy_bar: TextureProgressBar = %EnergyBar
+@onready var level_label: RichTextLabel = %LevelLabel
+@onready var experience_bar: TextureProgressBar = %ExperienceBar
 @onready var status_label: RichTextLabel = %StatusLabel
 @onready var stats := %HeroStats
 @onready var train_button: Button = %TrainButton
@@ -39,3 +41,24 @@ func clear() -> void:
 func _refresh_stats() -> void:
 	stats.fill(hero)
 	energy_bar.value = hero.energy
+	_refresh_experience()
+
+func _refresh_experience() -> void:
+	
+	level_label.text = "LvL.: %d" % hero.level
+	
+	if hero.level >= hero.exp_to_level_up.size():
+		
+		experience_bar.value = experience_bar.max_value
+		experience_bar.tooltip_text = ""
+		
+		return
+
+	var level_start := hero.exp_to_level_up[hero.level - 1]
+	var level_end := hero.exp_to_level_up[hero.level]
+	
+	experience_bar.max_value = level_end
+	experience_bar.min_value = level_start
+	experience_bar.value = hero.exp
+	experience_bar.tooltip_text = "Опыт: %d / %d" % \
+		[experience_bar.value, experience_bar.max_value]

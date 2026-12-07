@@ -2,7 +2,7 @@ extends VBoxContainer
 
 @onready var hp_bar: TextureProgressBar = %HealthBar
 @onready var atk_bar: TextureProgressBar = %MightBar
-@onready var intellect_bar: TextureProgressBar = %intellectBar
+@onready var intellect_bar: TextureProgressBar = %IntellectBar
 @onready var luck_bar: TextureProgressBar = %LuckBar
 
 @export var atk_icon_path: String = "res://assets/img/icons/sword.png"
