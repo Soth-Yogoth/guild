@@ -11,6 +11,7 @@ offset_right = 40.0
 offset_bottom = 40.0
 size_flags_horizontal = 3
 size_flags_vertical = 3
+mouse_filter = 2
 script = ExtResource("1_w48w5")
 
 [node name="HalfFatiqueIcon" type="TextureRect" parent="." unique_id=723980519]
@@ -22,6 +23,7 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
+mouse_filter = 1
 tooltip_text = "Усталость ( x {degree}): характеристики героя снижены на 50%. Чтобы снять 1 ед. усталости, восстановите энергию героя. Чтобы снять усталость полностью, восстановите энергию полностью."
 texture = ExtResource("2_esuyd")
 stretch_mode = 2
@@ -35,6 +37,7 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
+mouse_filter = 1
 tooltip_text = "Хроническая усталость: характеристики героя снижены на 100%. Чтобы снять эффект, восстановите энергию героя полностью."
 texture = ExtResource("1_pchlk")
 stretch_mode = 2

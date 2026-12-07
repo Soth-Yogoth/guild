@@ -99,8 +99,11 @@ func buy_access(dungeon: Dungeon) -> bool:
 	dungeon_unlocked.emit(dungeon)
 	return true
 
+func can_prepare_expedition(dungeon: Dungeon) -> bool:
+	return is_open(dungeon) and dungeon not in _expeditions
+
 func can_start_expedition(dungeon: Dungeon) -> bool:
-	return is_open(dungeon) and dungeon not in _expeditions and not _draft_party.is_empty()
+	return can_prepare_expedition(dungeon) and not _draft_party.is_empty()
 
 func start_expedition(dungeon: Dungeon) -> void:
 	if not can_start_expedition(dungeon):

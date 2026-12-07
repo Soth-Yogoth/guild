@@ -20,10 +20,10 @@ title = "Проклятый склеп"
 unlock_price = 20000
 required_fame = 200
 guard = "Вампир-зомби"
-difficulty = 2
-travel_time = 3
 guardian_reward_exp = 800
 guardian_reward_fame = 40
+difficulty = 2
+travel_time = 3
 artifacts = Array[ExtResource("1_4d7h4")]([ExtResource("artifact_1"), ExtResource("artifact_2"), ExtResource("artifact_3"), ExtResource("artifact_4"), ExtResource("artifact_5"), ExtResource("artifact_6"), ExtResource("artifact_7"), ExtResource("artifact_8"), ExtResource("artifact_9"), ExtResource("artifact_11"), ExtResource("artifact_10")])
 loot_counts_by_rarity = Dictionary[int, int]({
 0: 6,

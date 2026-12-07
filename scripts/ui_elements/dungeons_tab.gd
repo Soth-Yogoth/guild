@@ -43,12 +43,11 @@ func _on_dungeon_unlocked(dungeon: Dungeon) -> void:
 
 func _refresh_expedition() -> void:
 	details.fill(_selected_dungeon)
-	hero_slots.visible = DungeonManager.is_open(_selected_dungeon)
+	hero_slots.visible = DungeonManager.can_prepare_expedition(_selected_dungeon)
 	if not hero_slots.visible:
 		return
-	var expedition := DungeonManager.get_expedition(_selected_dungeon)
-	var party := expedition.party if expedition != null else DungeonManager.get_draft_party()
+	var party := DungeonManager.get_draft_party()
 	for index in range(hero_slots.get_child_count()):
 		var slot := hero_slots.get_child(index) as QuestHeroSlot
 		var hero := party[index] if index < party.size() else null
-		slot.show_assignment(hero, expedition != null)
+		slot.show_assignment(hero, false)

@@ -309,6 +309,12 @@ nine_patch_stretch = true
 texture_under = ExtResource("3_0wdh0")
 texture_progress = ExtResource("11_u8wom")
 
+[node name="LuckBarSpacer" type="Control" parent="HeroContainer/Info/HeroStats/Luck"]
+custom_minimum_size = Vector2(30, 20)
+layout_mode = 2
+size_flags_vertical = 4
+mouse_filter = 2
+
 [node name="HeroTraits" type="VBoxContainer" parent="HeroContainer/Info" unique_id=1351146135]
 unique_name_in_owner = true
 visible = false

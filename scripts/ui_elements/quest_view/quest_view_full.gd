@@ -33,7 +33,6 @@ func _on_current_quest_changed(_quest: Quest) -> void:
 	for slot in hero_slots.get_children():
 		if slot is QuestHeroSlot:
 			slot.return_hero_to_roster()
-			slot.show_assignment(null, false)
 
 func _refresh_quest_state() -> void:
 	super._refresh_quest_state()
@@ -46,13 +45,6 @@ func _refresh_quest_state() -> void:
 	result_description.text = _get_result_description() if is_completed else ""
 	_refresh_reward(is_completed)
 
-	if quest.status == Quest.IN_PROGRESS:
-		var index := 0
-		for slot in hero_slots.get_children():
-			if slot is QuestHeroSlot:
-				var assigned_hero: Hero = quest.assigned_party[index] if index < quest.assigned_party.size() else null
-				slot.show_assignment(assigned_hero, true)
-				index += 1
 	_on_party_reorganised(QuestManager.current_party)
 
 func _refresh_reward(is_completed: bool) -> void:
@@ -89,6 +81,7 @@ func _on_party_reorganised(party: Array[Hero]) -> void:
 		return
 
 	var is_accepted := quest.status == Quest.ACCEPTED
+	hero_slots.visible = is_accepted
 	party_hint.visible = is_accepted
 	start_quest_button.visible = is_accepted and not party.is_empty()
 	chance_preview.visible = is_accepted

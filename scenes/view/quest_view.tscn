@@ -16,7 +16,7 @@ grow_vertical = 2
 theme_override_constants/separation = 12
 script = ExtResource("1_3dyku")
 
-[node name="Header" type="HBoxContainer" parent="."]
+[node name="Header" type="HBoxContainer" parent="." unique_id=1397804372]
 layout_mode = 2
 
 [node name="TitleLabel" type="RichTextLabel" parent="Header" unique_id=239639617]
@@ -39,17 +39,18 @@ texture_pressed = ExtResource("2_gonro")
 ignore_texture_size = true
 stretch_mode = 0
 
-[node name="Label" type="Label" parent="Header/CloseButton"]
+[node name="Label" type="Label" parent="Header/CloseButton" unique_id=922065213]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
-mouse_filter = 2
+grow_horizontal = 2
+grow_vertical = 2
 text = "×"
 horizontal_alignment = 1
 vertical_alignment = 1
 
-[node name="Status" type="HBoxContainer" parent="."]
+[node name="Status" type="HBoxContainer" parent="." unique_id=1269000984]
 layout_mode = 2
 theme_override_constants/separation = 12
 
@@ -65,13 +66,13 @@ mouse_filter = 2
 fit_content = true
 autowrap_mode = 0
 
-[node name="DescriptionScroll" type="ScrollContainer" parent="."]
+[node name="DescriptionScroll" type="ScrollContainer" parent="." unique_id=628632454]
 custom_minimum_size = Vector2(0, 70)
 layout_mode = 2
 size_flags_vertical = 3
 horizontal_scroll_mode = 0
 
-[node name="Description" type="VBoxContainer" parent="DescriptionScroll"]
+[node name="Description" type="VBoxContainer" parent="DescriptionScroll" unique_id=576537998]
 layout_mode = 2
 size_flags_horizontal = 3
 theme_override_constants/separation = 16
@@ -99,7 +100,9 @@ theme_override_constants/separation = 12
 
 [node name="QuestRewardLabel" type="Label" parent="QuestReward" unique_id=1821701713]
 unique_name_in_owner = true
+custom_minimum_size = Vector2(100, 0)
 layout_mode = 2
+autowrap_mode = 3
 
 [node name="ClaimRewardButton" type="Button" parent="QuestReward" unique_id=54616184]
 unique_name_in_owner = true
@@ -111,7 +114,7 @@ text = "Забрать награду"
 layout_mode = 2
 theme_override_constants/separation = 8
 
-[node name="PartyHint" type="Label" parent="Party"]
+[node name="PartyHint" type="Label" parent="Party" unique_id=716210641]
 unique_name_in_owner = true
 layout_mode = 2
 text = "Перетащите свободных героев в отряд"
@@ -170,7 +173,8 @@ layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
-mouse_filter = 2
+grow_horizontal = 2
+grow_vertical = 2
 text = "Отправить отряд"
 horizontal_alignment = 1
 vertical_alignment = 1
