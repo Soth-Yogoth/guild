@@ -65,10 +65,13 @@ var atk: int :
 	set(value):
 		_atk = value
 		stats_changed.emit()
-		
-	get: 
+	get:
+		return atk_without_bonus + bonus_atk
+
+var atk_without_bonus: int:
+	get:
 		match fatique:
-			FATIQUE.NO: return _atk + bonus_intellect
+			FATIQUE.NO: return _atk
 			FATIQUE.FULL: return 0
 			_: return _atk / 2
 
@@ -77,10 +80,13 @@ var intellect: int :
 	set(value):
 		_intellect = value
 		stats_changed.emit()
-		
-	get: 
+	get:
+		return intellect_without_bonus + bonus_intellect
+
+var intellect_without_bonus: int:
+	get:
 		match fatique:
-			FATIQUE.NO: return _intellect + bonus_intellect
+			FATIQUE.NO: return _intellect
 			FATIQUE.FULL: return 0
 			_: return _intellect / 2
 
@@ -99,6 +105,13 @@ var luck: int :
 #TRAITS
 var traits : Array[Trait]
 var has_bonus_trait : bool = false
+
+func set_activity_bonuses(atk_bonus: int, intellect_bonus: int) -> void:
+	if bonus_atk == atk_bonus and bonus_intellect == intellect_bonus:
+		return
+	bonus_atk = atk_bonus
+	bonus_intellect = intellect_bonus
+	stats_changed.emit()
 
 func _init() -> void:
 	

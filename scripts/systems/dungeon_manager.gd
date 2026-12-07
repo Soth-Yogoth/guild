@@ -118,6 +118,8 @@ func advance_expeditions() -> void:
 		var result := _resolve_expedition(dungeon, expedition.party)
 		_results[dungeon] = result
 		_expeditions.erase(dungeon)
+		for hero in expedition.party:
+			hero.set_activity_bonuses(0, 0)
 		party_changed.emit()
 		expedition_changed.emit(dungeon)
 		expedition_finished.emit(dungeon, result)

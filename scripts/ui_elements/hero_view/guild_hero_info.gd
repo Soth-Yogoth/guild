@@ -5,6 +5,8 @@ const HeroTraitsView := preload("res://scripts/ui_elements/hero_view/hero_traits
 @onready var hero_name: RichTextLabel = %HeroName
 @onready var energy_bar: TextureProgressBar = %EnergyBar
 @onready var fatique_indicator: FatiqueIndicator = %FatiqueIndicator
+@onready var atk_bonus_icon: TextureRect = %AtkBonusIcon
+@onready var intellect_bonus_icon: TextureRect = %IntellectBonusIcon
 @onready var level_label: RichTextLabel = %LevelLabel
 @onready var experience_bar: TextureProgressBar = %ExperienceBar
 @onready var status_label: RichTextLabel = %StatusLabel
@@ -31,7 +33,10 @@ func fill(hero_data: Hero) -> void:
 
 func show_status(status: String) -> void:
 	status_label.text = status
-	var available := HeroManager.is_hero_available(hero)
+	_refresh_activity_buttons()
+
+func _refresh_activity_buttons() -> void:
+	var available := HeroManager.can_start_activity(hero)
 	train_button.disabled = not available
 	learn_button.disabled = not available
 
@@ -43,11 +48,16 @@ func clear() -> void:
 		hero.stats_changed.disconnect(_refresh_stats)
 		hero = null
 	fatique_indicator.hide_fatique()
+	atk_bonus_icon.hide()
+	intellect_bonus_icon.hide()
 	hero_traits.fill([])
 
 func _refresh_stats() -> void:
 	stats.fill(hero)
 	energy_bar.value = hero.energy
+	atk_bonus_icon.visible = hero.bonus_atk > 0
+	intellect_bonus_icon.visible = hero.bonus_intellect > 0
+	_refresh_activity_buttons()
 	match hero.fatique:
 		Hero.FATIQUE.NO: fatique_indicator.hide_fatique()
 		Hero.FATIQUE.FULL: fatique_indicator.show_fatique_full()

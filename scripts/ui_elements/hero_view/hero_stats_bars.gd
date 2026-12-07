@@ -12,6 +12,6 @@ extends VBoxContainer
 func fill(hero: Hero) -> void:
 	hp_bar.max_value = maxi(1, hero.hp_max)
 	hp_bar.value = hero.hp_current
-	atk_bar.value = hero.atk
-	intellect_bar.value = hero.intellect
+	atk_bar.value = hero.atk_without_bonus
+	intellect_bar.value = hero.intellect_without_bonus
 	luck_bar.value = hero.luck

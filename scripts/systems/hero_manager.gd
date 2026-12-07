@@ -6,6 +6,8 @@ signal activities_changed
 
 enum Activity { NONE, TRAINING, STUDY }
 
+const ACTIVITY_BONUS := 2
+
 @onready var heroes_database := load("res://resources/hero_database.tres") as HeroDatabase
 @onready var guild_heroes : Array[Hero]
 
@@ -26,32 +28,33 @@ func is_hero_available(hero: Hero) -> bool:
 func get_activity(hero: Hero) -> Activity:
 	return _activities.get(hero, Activity.NONE)
 
+func can_start_activity(hero: Hero) -> bool:
+	return is_hero_available(hero) and hero.fatique == Hero.FATIQUE.NO
+
 func start_activity(hero: Hero, activity: Activity) -> void:
-	if activity == Activity.NONE or not is_hero_available(hero):
+	if activity == Activity.NONE or not can_start_activity(hero):
 		return
 	_activities[hero] = activity
 	activities_changed.emit()
 
 func complete_daily_activities() -> void:
-	
+	var had_activities := not _activities.is_empty()
 	for hero in guild_heroes:
-		
-		hero.bonus_atk = 0
-		hero.bonus_intellect = 0
-	
-	if _activities.is_empty():
-		return
+		# Active outings clear their bonuses after calculating the result.
+		if QuestManager.is_hero_on_mission(hero) or DungeonManager.is_hero_on_expedition(hero):
+			continue
 
-	for hero in _activities:
-		
-		match _activities[hero]:
+		match get_activity(hero):
 			Activity.TRAINING:
-				hero.bonus_atk = 2
+				hero.set_activity_bonuses(ACTIVITY_BONUS, 0)
 			Activity.STUDY:
-				hero.bonus_intellect = 2
-					
+				hero.set_activity_bonuses(0, ACTIVITY_BONUS)
+			Activity.NONE:
+				hero.set_activity_bonuses(0, 0)
+
 	_activities.clear()
-	activities_changed.emit()
+	if had_activities:
+		activities_changed.emit()
 
 func update_daily_energy(amount: int) -> void:
 	

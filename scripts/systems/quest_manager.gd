@@ -81,6 +81,8 @@ func advance_missions() -> void:
 			quest.status = Quest.COMPLETED
 			process_quests.erase(quest)
 			completed_quests.append(quest)
+			for hero in quest.assigned_party:
+				hero.set_activity_bonuses(0, 0)
 			on_quest_finished.emit(quest)
 		quest.progress_changed.emit()
 
