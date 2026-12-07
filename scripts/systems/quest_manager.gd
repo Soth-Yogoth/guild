@@ -71,6 +71,8 @@ func advance_quest_deadlines() -> void:
 	for quest in accepted_quests:
 		if quest.status == Quest.ACCEPTED and quest.deadline > 0:
 			quest.deadline -= 1
+			if quest.deadline == 0 and quest.deadline_fame_penalty > 0:
+				GameState.fame -= quest.deadline_fame_penalty
 			quest.progress_changed.emit()
 
 func advance_missions() -> void:

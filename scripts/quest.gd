@@ -21,6 +21,7 @@ var description: String
 var danger_level: int = 0
 
 var deadline: int
+var deadline_fame_penalty: int
 var completion_time: int
 
 var upfront: int
@@ -49,6 +50,7 @@ func _init(data: QuestData) -> void:
 	self.title = data.title
 	self.description = data.description
 	self.deadline = data.deadline
+	self.deadline_fame_penalty = data.deadline_fame_penalty
 	self.completion_time = data.completion_time
 	self.upfront = data.upfront
 	self.reward_money = data.reward_money

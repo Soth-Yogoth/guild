@@ -7,6 +7,7 @@ class_name QuestData extends Resource
 @export var danger_level: int = 0
 
 @export var deadline: int
+@export var deadline_fame_penalty: int = 10
 @export var completion_time: int = 1
 
 @export var upfront: int
