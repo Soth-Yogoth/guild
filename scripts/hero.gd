@@ -68,7 +68,7 @@ var atk: int :
 		
 	get: 
 		match fatique:
-			FATIQUE.NO: return _atk
+			FATIQUE.NO: return _atk + bonus_intellect
 			FATIQUE.FULL: return 0
 			_: return _atk / 2
 
@@ -161,5 +161,6 @@ static func create_from_data(data: HeroData) -> Hero:
 	instance.atk = data.atk
 	instance.intellect = data.intellect
 	instance.luck = data.luck
+	instance.traits = data.traits.duplicate()
 	
 	return instance

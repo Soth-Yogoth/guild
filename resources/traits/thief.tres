@@ -2,10 +2,13 @@
 
 [ext_resource type="Script" uid="uid://dj6u556tu1hxw" path="res://scripts/resources/trait.gd" id="1_k5gbr"]
 
+[ext_resource type="Texture2D" uid="uid://cgqocx0f6mq7u" path="res://assets/img/icons/thief.png" id="2_icon"]
+
 [resource]
 script = ExtResource("1_k5gbr")
 name = 4
 opposite = 2
+sprite = ExtResource("2_icon")
 title = "Вор"
 description = "+100% к удаче героя при поиске артефактов и на заданиях;"
 metadata/_custom_type_script = "uid://dj6u556tu1hxw"

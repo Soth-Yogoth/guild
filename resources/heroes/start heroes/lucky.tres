@@ -2,6 +2,7 @@
 
 [ext_resource type="Script" uid="uid://dq5rnd3xwvu0m" path="res://scripts/resources/hero_data.gd" id="1_j0nva"]
 [ext_resource type="Script" uid="uid://dj6u556tu1hxw" path="res://scripts/resources/trait.gd" id="2_7ejfv"]
+[ext_resource type="Resource" uid="uid://ba73kahamedod" path="res://resources/traits/bard.tres" id="3_cqsrw"]
 
 [resource]
 script = ExtResource("1_j0nva")
@@ -9,4 +10,5 @@ name = "Лаки"
 hp_max = 6
 intellect = 1
 luck = 2
+traits = Array[ExtResource("2_7ejfv")]([ExtResource("3_cqsrw")])
 metadata/_custom_type_script = "uid://dq5rnd3xwvu0m"

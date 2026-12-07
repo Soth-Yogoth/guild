@@ -11,14 +11,15 @@
 [ext_resource type="Texture2D" uid="uid://cj1ihgwurutwh" path="res://assets/img/progress_bar/segments/progress_bar_gold.png" id="7_6o0bg"]
 [ext_resource type="Texture2D" uid="uid://8787y3jp5280" path="res://assets/img/icons/brain.png" id="8_hvn2w"]
 [ext_resource type="Texture2D" uid="uid://da5us377tv7tt" path="res://assets/img/progress_bar/segments/progress_bar_blue.png" id="8_r54fc"]
+[ext_resource type="PackedScene" uid="uid://6omo01k8ajif" path="res://scenes/ui_elements/hero_fatique.tscn" id="8_u8wom"]
 [ext_resource type="Texture2D" uid="uid://h6sipl1xh5ip" path="res://assets/img/progress_bar/segments/progress_bar_indigo.png" id="9_r54fc"]
 [ext_resource type="Texture2D" uid="uid://de5bq4s2xpxtj" path="res://assets/img/progress_bar/simple/long_progress_bar_soft_yellow.png" id="9_x2dxq"]
 [ext_resource type="Script" uid="uid://5k3dl1abh6lq" path="res://scripts/ui_elements/hero_view/hero_stats_bars.gd" id="10_u8wom"]
 [ext_resource type="Texture2D" uid="uid://cbpdw7mimnb4d" path="res://assets/img/icons/clover.png" id="10_x2dxq"]
 [ext_resource type="Texture2D" uid="uid://bou07nd1ocv4x" path="res://assets/img/progress_bar/segments/progress_bar_green.png" id="11_u8wom"]
-[ext_resource type="PackedScene" uid="uid://dc2d46w1xouy0" path="res://scenes/ui_elements/trait.tscn" id="18_r54fc"]
 [ext_resource type="Texture2D" uid="uid://bs0w7jexpb27o" path="res://assets/img/buttons/close_button.png" id="20_u8wom"]
 [ext_resource type="Script" uid="uid://b86lkhqqxrypq" path="res://scripts/ui_elements/hero_view/guild_hero_info.gd" id="21_info"]
+[ext_resource type="Script" path="res://scripts/ui_elements/hero_view/hero_traits_view.gd" id="22_traits"]
 
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_asl68"]
 texture = ExtResource("1_6o0bg")
@@ -132,6 +133,12 @@ value = 6.0
 nine_patch_stretch = true
 texture_under = ExtResource("3_0wdh0")
 texture_progress = ExtResource("8_r54fc")
+
+[node name="FatiqueIndicator" parent="HeroContainer/Info/InfoContainer/VBoxContainer/Energy" unique_id=920354661 instance=ExtResource("8_u8wom")]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(30, 20)
+layout_mode = 2
+size_flags_vertical = 4
 
 [node name="HeroLvLInfo" type="HBoxContainer" parent="HeroContainer/Info" unique_id=280830747]
 unique_name_in_owner = true
@@ -264,10 +271,12 @@ texture_progress = ExtResource("11_u8wom")
 
 [node name="HeroTraits" type="VBoxContainer" parent="HeroContainer/Info" unique_id=1351146135]
 unique_name_in_owner = true
+visible = false
 custom_minimum_size = Vector2(120, 0)
 layout_mode = 2
 size_flags_vertical = 4
 theme_override_constants/separation = 10
+script = ExtResource("22_traits")
 
 [node name="TraitsLabel" type="RichTextLabel" parent="HeroContainer/Info/HeroTraits" unique_id=163639067]
 layout_mode = 2
@@ -275,21 +284,9 @@ text = "Черты и навыки:"
 fit_content = true
 autowrap_mode = 0
 
-[node name="GridContainer" type="GridContainer" parent="HeroContainer/Info/HeroTraits" unique_id=1230425222]
+[node name="TraitGrid" type="GridContainer" parent="HeroContainer/Info/HeroTraits" unique_id=1230425222]
 layout_mode = 2
 columns = 2
-
-[node name="Control" parent="HeroContainer/Info/HeroTraits/GridContainer" unique_id=1153238161 instance=ExtResource("18_r54fc")]
-layout_mode = 2
-
-[node name="Control2" parent="HeroContainer/Info/HeroTraits/GridContainer" unique_id=1948091604 instance=ExtResource("18_r54fc")]
-layout_mode = 2
-
-[node name="Control3" parent="HeroContainer/Info/HeroTraits/GridContainer" unique_id=2139768480 instance=ExtResource("18_r54fc")]
-layout_mode = 2
-
-[node name="Control4" parent="HeroContainer/Info/HeroTraits/GridContainer" unique_id=1167172112 instance=ExtResource("18_r54fc")]
-layout_mode = 2
 
 [node name="ActionContainer" type="HBoxContainer" parent="HeroContainer" unique_id=922580055]
 layout_mode = 2

@@ -2,11 +2,14 @@
 
 [ext_resource type="Script" uid="uid://dj6u556tu1hxw" path="res://scripts/resources/trait.gd" id="1_oc3t3"]
 
+[ext_resource type="Texture2D" uid="uid://bwjkkr5ja1rex" path="res://assets/img/icons/fast.png" id="2_icon"]
+
 [resource]
 script = ExtResource("1_oc3t3")
 name = 2
 group = 1
 opposite = 3
+sprite = ExtResource("2_icon")
 title = "Торопливость"
 description = "+1 к характеристикам за уровень героя на миссиях продолжительностью 1-3 дня."
 metadata/_custom_type_script = "uid://dj6u556tu1hxw"

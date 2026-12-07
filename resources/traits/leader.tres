@@ -2,11 +2,14 @@
 
 [ext_resource type="Script" uid="uid://dj6u556tu1hxw" path="res://scripts/resources/trait.gd" id="1_wi2kx"]
 
+[ext_resource type="Texture2D" uid="uid://5q8d46olsprv" path="res://assets/img/icons/leader.png" id="2_icon"]
+
 [resource]
 script = ExtResource("1_wi2kx")
 name = 1
 group = 0
 opposite = 0
+sprite = ExtResource("2_icon")
 title = "Лидер"
 description = "+1 к характеристикам каждого героя в отряде, кроме лидера, за уровень
 Применяется один раз за миссию"

@@ -16,7 +16,7 @@
 [ext_resource type="Texture2D" uid="uid://h6sipl1xh5ip" path="res://assets/img/progress_bar/segments/progress_bar_indigo.png" id="14_0aprx"]
 [ext_resource type="Texture2D" uid="uid://cbpdw7mimnb4d" path="res://assets/img/icons/clover.png" id="15_goedc"]
 [ext_resource type="Texture2D" uid="uid://bou07nd1ocv4x" path="res://assets/img/progress_bar/segments/progress_bar_green.png" id="16_bqii5"]
-[ext_resource type="PackedScene" uid="uid://dc2d46w1xouy0" path="res://scenes/ui_elements/trait.tscn" id="17_qwc0k"]
+[ext_resource type="Script" path="res://scripts/ui_elements/hero_view/hero_traits_view.gd" id="17_traits"]
 [ext_resource type="Texture2D" uid="uid://dw4l6xj473cve" path="res://assets/img/buttons/green_button_free.png" id="18_e0oy5"]
 [ext_resource type="Texture2D" uid="uid://bs2lwxox2ssa5" path="res://assets/img/buttons/green_button_presed.png" id="19_irxta"]
 [ext_resource type="Texture2D" uid="uid://dar5mgg8nwyvy" path="res://assets/img/buttons/red_button_free.png" id="19_mls4x"]
@@ -254,10 +254,12 @@ texture_progress = ExtResource("16_bqii5")
 
 [node name="HeroTraits" type="VBoxContainer" parent="VBoxContainer/Content" unique_id=1351146135]
 unique_name_in_owner = true
+visible = false
 custom_minimum_size = Vector2(120, 0)
 layout_mode = 2
 size_flags_vertical = 4
 theme_override_constants/separation = 10
+script = ExtResource("17_traits")
 
 [node name="TraitsLabel" type="RichTextLabel" parent="VBoxContainer/Content/HeroTraits" unique_id=163639067]
 layout_mode = 2
@@ -265,21 +267,9 @@ text = "Черты и навыки:"
 fit_content = true
 autowrap_mode = 0
 
-[node name="GridContainer" type="GridContainer" parent="VBoxContainer/Content/HeroTraits" unique_id=1230425222]
+[node name="TraitGrid" type="GridContainer" parent="VBoxContainer/Content/HeroTraits" unique_id=1230425222]
 layout_mode = 2
 columns = 2
-
-[node name="Control" parent="VBoxContainer/Content/HeroTraits/GridContainer" unique_id=1153238161 instance=ExtResource("17_qwc0k")]
-layout_mode = 2
-
-[node name="Control2" parent="VBoxContainer/Content/HeroTraits/GridContainer" unique_id=1948091604 instance=ExtResource("17_qwc0k")]
-layout_mode = 2
-
-[node name="Control3" parent="VBoxContainer/Content/HeroTraits/GridContainer" unique_id=2139768480 instance=ExtResource("17_qwc0k")]
-layout_mode = 2
-
-[node name="Control4" parent="VBoxContainer/Content/HeroTraits/GridContainer" unique_id=1167172112 instance=ExtResource("17_qwc0k")]
-layout_mode = 2
 
 [node name="HireActionContainer" type="HBoxContainer" parent="VBoxContainer" unique_id=1059235148]
 layout_mode = 2

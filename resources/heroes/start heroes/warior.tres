@@ -2,10 +2,12 @@
 
 [ext_resource type="Script" uid="uid://dq5rnd3xwvu0m" path="res://scripts/resources/hero_data.gd" id="1_ljxfa"]
 [ext_resource type="Script" uid="uid://dj6u556tu1hxw" path="res://scripts/resources/trait.gd" id="2_pnx1n"]
+[ext_resource type="Resource" uid="uid://cmn3hbb6vcnaw" path="res://resources/traits/leader.tres" id="3_j284d"]
 
 [resource]
 script = ExtResource("1_ljxfa")
 name = "Годвин"
 atk = 2
 intellect = 1
+traits = Array[ExtResource("2_pnx1n")]([ExtResource("3_j284d")])
 metadata/_custom_type_script = "uid://dq5rnd3xwvu0m"

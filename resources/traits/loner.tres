@@ -2,10 +2,13 @@
 
 [ext_resource type="Script" uid="uid://dj6u556tu1hxw" path="res://scripts/resources/trait.gd" id="1_lmq6b"]
 
+[ext_resource type="Texture2D" uid="uid://dyk2fltemuius" path="res://assets/img/icons/loner.png" id="2_icon"]
+
 [resource]
 script = ExtResource("1_lmq6b")
 group = 0
 opposite = 1
+sprite = ExtResource("2_icon")
 title = "Одиночка"
 description = "+100% к характеристикам, если работает один или в паре"
 metadata/_custom_type_script = "uid://dj6u556tu1hxw"

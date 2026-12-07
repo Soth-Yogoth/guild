@@ -2,9 +2,12 @@
 
 [ext_resource type="Script" uid="uid://dj6u556tu1hxw" path="res://scripts/resources/trait.gd" id="1_je2c6"]
 
+[ext_resource type="Texture2D" uid="uid://b40yvev2fo6p6" path="res://assets/img/icons/soldier.png" id="2_icon"]
+
 [resource]
 script = ExtResource("1_je2c6")
 name = 6
+sprite = ExtResource("2_icon")
 title = "Боевая подготовка"
 description = "Профессионально владеет боевой подготовкой
 Эффективность тренировок выше в 2 раза за каждый уровень героя"

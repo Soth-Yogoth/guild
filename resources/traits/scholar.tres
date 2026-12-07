@@ -2,9 +2,12 @@
 
 [ext_resource type="Script" uid="uid://dj6u556tu1hxw" path="res://scripts/resources/trait.gd" id="1_kl3p0"]
 
+[ext_resource type="Texture2D" uid="uid://dj5w11uylys8f" path="res://assets/img/icons/scholar.png" id="2_icon"]
+
 [resource]
 script = ExtResource("1_kl3p0")
 name = 5
+sprite = ExtResource("2_icon")
 title = "Учёный"
 description = "Хорошо образован и знает древние языки
 Эффективность обучения выше в 2 раза за каждый уровень героя"

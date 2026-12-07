@@ -1,17 +1,22 @@
 extends Control
 
+const HeroTraitsView := preload("res://scripts/ui_elements/hero_view/hero_traits_view.gd")
+
 @onready var hero_name: RichTextLabel = %HeroName
 @onready var energy_bar: TextureProgressBar = %EnergyBar
+@onready var fatique_indicator: FatiqueIndicator = %FatiqueIndicator
 @onready var level_label: RichTextLabel = %LevelLabel
 @onready var experience_bar: TextureProgressBar = %ExperienceBar
 @onready var status_label: RichTextLabel = %StatusLabel
 @onready var stats := %HeroStats
+@onready var hero_traits: HeroTraitsView = %HeroTraits
 @onready var train_button: Button = %TrainButton
 @onready var learn_button: Button = %LearnButton
 
 var hero: Hero
 
 func _ready() -> void:
+	fatique_indicator.hide_fatique()
 	train_button.pressed.connect(_start_activity.bind(HeroManager.Activity.TRAINING))
 	learn_button.pressed.connect(_start_activity.bind(HeroManager.Activity.STUDY))
 
@@ -37,11 +42,18 @@ func clear() -> void:
 	if hero != null:
 		hero.stats_changed.disconnect(_refresh_stats)
 		hero = null
+	fatique_indicator.hide_fatique()
+	hero_traits.fill([])
 
 func _refresh_stats() -> void:
 	stats.fill(hero)
 	energy_bar.value = hero.energy
+	match hero.fatique:
+		Hero.FATIQUE.NO: fatique_indicator.hide_fatique()
+		Hero.FATIQUE.FULL: fatique_indicator.show_fatique_full()
+		_: fatique_indicator.show_fatique(hero.fatique)
 	_refresh_experience()
+	hero_traits.fill(hero.traits)
 
 func _refresh_experience() -> void:
 	

@@ -2,9 +2,12 @@
 
 [ext_resource type="Script" uid="uid://dj6u556tu1hxw" path="res://scripts/resources/trait.gd" id="1_6yl1l"]
 
+[ext_resource type="Texture2D" uid="uid://5qjnj65fetom" path="res://assets/img/icons/bard.png" id="2_icon"]
+
 [resource]
 script = ExtResource("1_6yl1l")
 name = 7
+sprite = ExtResource("2_icon")
 title = "Бард"
 description = "Умеет играть на музыкальном инструменте, 
 +10% к удаче отряда за уровень"
