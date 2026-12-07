@@ -33,17 +33,23 @@ func start_activity(hero: Hero, activity: Activity) -> void:
 	activities_changed.emit()
 
 func complete_daily_activities() -> void:
+	
+	for hero in guild_heroes:
+		
+		hero.bonus_atk = 0
+		hero.bonus_intellect = 0
+	
 	if _activities.is_empty():
 		return
 
 	for hero in _activities:
+		
 		match _activities[hero]:
 			Activity.TRAINING:
-				if hero.atk < HeroData.max_value:
-					hero.atk += 1
+				hero.bonus_atk = 2
 			Activity.STUDY:
-				if hero.intellect < HeroData.max_value:
-					hero.intellect += 1
+				hero.bonus_intellect = 2
+					
 	_activities.clear()
 	activities_changed.emit()
 
