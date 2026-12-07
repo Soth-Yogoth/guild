@@ -1,5 +1,7 @@
 class_name Hero
 
+const MAX_ENERGY := 8
+
 static var lastID := 0
 
 signal stats_changed
@@ -19,9 +21,9 @@ var hp_current: int :
 		hp_current = value
 		stats_changed.emit()
 
-var energy: int = 8:
+var energy: int = MAX_ENERGY:
 	set(value):
-		energy = value
+		energy = clampi(value, 0, MAX_ENERGY)
 		stats_changed.emit()
 
 var level: int = 1

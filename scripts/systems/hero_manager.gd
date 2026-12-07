@@ -47,9 +47,19 @@ func complete_daily_activities() -> void:
 	_activities.clear()
 	activities_changed.emit()
 
+func update_daily_energy(amount: int) -> void:
+	
+	for hero in guild_heroes:
+		if QuestManager.is_hero_on_mission(hero) or DungeonManager.is_hero_on_expedition(hero):
+			hero.energy -= 1
+		elif is_hero_available(hero):
+			hero.energy += amount
+
 func restore_daily_health(amount: int) -> void:
+	
 	if amount <= 0:
 		return
+		
 	for hero in guild_heroes:
 		if not is_hero_available(hero):
 			continue
@@ -73,7 +83,6 @@ func generate_hero_candidate() -> Hero:
 	hero_candidate.name = "Герой"
 	hero_candidate.hp_max = 8
 	hero_candidate.hp_current = hero_candidate.hp_max
-	hero_candidate.energy = 8
 
 	var stats: Array[int] = [1, 1, 1]
 	var bonus_points := randi_range(3, 5)

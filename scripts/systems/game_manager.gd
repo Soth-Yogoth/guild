@@ -14,6 +14,7 @@ func start_new_day() -> void:
 	
 	var meal_healing := GameState.get_daily_meal_healing()
 	HeroManager.restore_daily_health(meal_healing)
+	HeroManager.update_daily_energy(meal_healing)
 	HeroManager.complete_daily_activities()
 	
 	QuestManager.advance_quest_deadlines()
