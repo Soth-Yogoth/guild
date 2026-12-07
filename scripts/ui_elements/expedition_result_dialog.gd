@@ -27,6 +27,11 @@ func _on_expedition_finished(dungeon: Dungeon, result: DungeonManager.Expedition
 		
 	if not result.fallen_heroes.is_empty():
 		lines.append("Погибшие: %s." % ", ".join(result.fallen_heroes))
+
+	if result.reward_exp > 0:
+		lines.append("Каждый выживший герой получил %d ед. опыта." % result.reward_exp)
+	if result.reward_fame > 0:
+		lines.append("Гильдия получила %d очков славы." % result.reward_fame)
 		
 	_pending_results.append("\n".join(lines))
 	_show_next_result.call_deferred()

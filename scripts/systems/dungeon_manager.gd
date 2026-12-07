@@ -6,6 +6,13 @@ signal expedition_finished(dungeon: Dungeon, result: ExpeditionResult)
 signal dungeon_unlocked(dungeon: Dungeon)
 
 const MAX_PARTY_SIZE := 4
+const ARTIFACT_REWARD_EXP := {
+	Artifact.rare.ORDINARY: 10,
+	Artifact.rare.UNUSUAL: 50,
+	Artifact.rare.RARE: 200,
+	Artifact.rare.EPIC: 500,
+	Artifact.rare.LEGENDARY: 1000,
+}
 const DUNGEON_A := preload("res://resources/dungeons/dungeon_A.tres")
 const DUNGEON_B := preload("res://resources/dungeons/dungeon_B.tres")
 const DUNGEON_C := preload("res://resources/dungeons/dungeon_C.tres")
@@ -18,6 +25,8 @@ class Expedition:
 
 class ExpeditionResult:
 	var guardian_defeated := false
+	var reward_exp := 0
+	var reward_fame := 0
 	var artifacts: Array[Artifact]
 	var lost_artifact_count := 0
 	var fallen_heroes: Array[String]
@@ -120,6 +129,10 @@ func advance_expeditions() -> void:
 		_expeditions.erase(dungeon)
 		for hero in expedition.party:
 			hero.set_activity_bonuses(0, 0)
+			if result.reward_exp > 0 and hero in HeroManager.guild_heroes:
+				hero.exp += result.reward_exp
+		if result.reward_fame > 0:
+			GameState.fame += result.reward_fame
 		party_changed.emit()
 		expedition_changed.emit(dungeon)
 		expedition_finished.emit(dungeon, result)
@@ -157,7 +170,10 @@ func _resolve_expedition(dungeon: Dungeon, party: Array[Hero]) -> ExpeditionResu
 
 	var combat_score := luck + 2 * strength
 	result.guardian_defeated = combat_score * randf_range(0.0, 2.0) > 20 * dungeon.difficulty
-	if not result.guardian_defeated:
+	if result.guardian_defeated:
+		result.reward_exp += dungeon.guardian_reward_exp
+		result.reward_fame = dungeon.guardian_reward_fame
+	else:
 		result.lost_artifact_count = floori(result.artifacts.size() * 0.5)
 		result.artifacts.shuffle()
 		result.artifacts.resize(result.artifacts.size() - result.lost_artifact_count)
@@ -169,8 +185,11 @@ func _resolve_expedition(dungeon: Dungeon, party: Array[Hero]) -> ExpeditionResu
 				HeroManager.remove_dead_hero(hero)
 			else:
 				hero.hp_current = maxi(1, hero.hp_current - ceili(hero.hp_max * 0.5))
-
 	var counts: Dictionary = _artifact_counts.get_or_add(dungeon, {})
 	for artifact in result.artifacts:
 		counts[artifact] = counts.get(artifact, 0) + 1
+		result.reward_exp += ARTIFACT_REWARD_EXP[artifact.self_rare]
+
+	if result.fallen_heroes.size() == party.size():
+		result.reward_exp = 0
 	return result

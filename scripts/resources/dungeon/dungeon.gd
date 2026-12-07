@@ -11,6 +11,8 @@ enum Difficulty { LOW = 1, MEDIUM, HIGH }
 @export_multiline var description: String
 
 @export var guard : String
+@export var guardian_reward_exp: int = 0
+@export var guardian_reward_fame: int = 0
 @export var difficulty := Difficulty.LOW
 @export var travel_time: int
 

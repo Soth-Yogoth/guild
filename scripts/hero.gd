@@ -52,7 +52,7 @@ var exp_to_level_up: Array[int] = [0, 800, 2000, 4000, 8000, 20000]
 var exp: int = 0:
 	set(value):
 		exp = value
-		if level < exp_to_level_up.size() and exp > exp_to_level_up[level]:
+		while level < exp_to_level_up.size() and exp > exp_to_level_up[level]:
 			level_up()
 		stats_changed.emit()
 

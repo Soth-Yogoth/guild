@@ -9,4 +9,6 @@ unlock_price = 500000
 required_fame = 1000
 difficulty = 3
 travel_time = 7
+guardian_reward_exp = 2500
+guardian_reward_fame = 100
 metadata/_custom_type_script = "uid://dvqwy84y21jst"
