@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="QuestResult" format=3 uid="uid://b04o8qagf3c0o"]
+
+[ext_resource type="Script" uid="uid://dj6u556tu1hxw" path="res://scripts/resources/trait.gd" id="1_te80r"]
+[ext_resource type="Script" uid="uid://d1nxllvp3tcub" path="res://scripts/resources/quest/quest_result.gd" id="2_uquqc"]
+
+[resource]
+script = ExtResource("2_uquqc")
+id = "quest_2_bonus_success"
+title = "Урожай собран полностью"
+description = "Герои помогли фермеру собрать урожай."
+quest_duration = 2
+requirement_stats = Array[int]([6, 2, 6])
+reward_modifier = 1.0
+reward_fame = 5
+reward_exp = 100

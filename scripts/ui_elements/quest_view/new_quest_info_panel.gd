@@ -20,8 +20,10 @@ func fill(quest: Quest) -> void:
 	%Title.text = quest.title
 	%QuestDescription.text = quest.description
 	%Deadline.text = "Срок: " + str(quest.deadline) + " дня"
-	%RewardText.text = "Награда: " + str(quest.reward + quest.upfront) \
-		+ " (предоплата " + str(100.0/(quest.reward + quest.upfront) * quest.upfront) + "%)"
+	var total_money := quest.reward_money + quest.upfront
+	%RewardText.text = "Денежная награда: %d" % total_money
+	if total_money > 0 and quest.upfront > 0:
+		%RewardText.text += " (предоплата %s%%)" % str(100.0 * quest.upfront / total_money)
 	
 	%QuestDescription.start_animation()
 

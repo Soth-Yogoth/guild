@@ -5,7 +5,7 @@ var trait_dictionary : Dictionary
 
 func _ready() -> void:
 	
-	for t in trait_database:
+	for t in trait_database.traits:
 		trait_dictionary[t.name] = t
 
 func gain_trait(excluded_traits: Array[Trait]) -> Trait:

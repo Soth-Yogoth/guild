@@ -89,11 +89,16 @@ func finalize_current_quest() -> void:
 	if quest == null or quest.status != Quest.COMPLETED or quest not in accepted_quests:
 		return
 
-	var amount := quest.get_completion_reward()
+	var reward := quest.get_completion_reward()
 	accepted_quests.erase(quest)
-	if amount > 0:
-		quest.reward_claimed = true
-		GameState.gold += amount
+	quest.reward_claimed = reward.has_changes()
+
+	GameState.gold += reward.money
+	GameState.fame += reward.fame
+		
+	for hero in quest.assigned_party:
+			hero.exp += reward.exp
+
 	quest.progress_changed.emit()
 	on_quest_removed.emit(quest)
 

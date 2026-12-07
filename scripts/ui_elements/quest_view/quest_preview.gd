@@ -36,8 +36,13 @@ func _gui_input(event: InputEvent) -> void:
 		
 func _refresh_quest_state() -> void:
 	super._refresh_quest_state()
-	var reward := quest.get_completion_reward() if quest.status == Quest.COMPLETED else quest.reward
-	reward_label.text = "Награда: %d[img=12x12]res://assets/img/icons/coin.png[/img]" % reward
+	if quest.status == Quest.COMPLETED:
+		var reward := quest.get_completion_reward()
+		reward_label.text = "Награда: " + _format_completion_reward(reward, true)
+		tooltip_text = "Награда: " + _format_completion_reward(reward)
+	else:
+		reward_label.text = "Награда: %d[img=12x12]res://assets/img/icons/coin.png[/img]" % quest.reward_money
+		tooltip_text = ""
 	match quest.status:
 		Quest.ACCEPTED: %Panel.self_modulate = Color(0.75, 0.5, 0.275, 1.0)
 		Quest.IN_PROGRESS: %Panel.self_modulate = Color(0.5, 0.275, 0.275, 1.0)

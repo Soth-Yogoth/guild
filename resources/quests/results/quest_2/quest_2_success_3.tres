@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="QuestResult" format=3 uid="uid://c2brreslypdfi"]
+
+[ext_resource type="Script" uid="uid://dj6u556tu1hxw" path="res://scripts/resources/trait.gd" id="1_iljt6"]
+[ext_resource type="Script" uid="uid://d1nxllvp3tcub" path="res://scripts/resources/quest/quest_result.gd" id="2_2rcc4"]
+
+[resource]
+script = ExtResource("2_2rcc4")
+id = "quest_2_success"
+title = "Урожай собран частично"
+description = "Герои успели собрать только часть урожая, но за помощь фермер всё равно выплатил половину обещанной награды."
+reward_modifier = 0.5
+reward_fame = 2
+reward_exp = 50

@@ -11,6 +11,8 @@ class_name QuestResult extends Resource
 @export var requirement_traits: Array[Trait] = []
 
 @export var reward_modifier: float
+@export var reward_fame: int
+@export var reward_exp: int
 
 func check(party: Array[Hero]) -> bool:
 	

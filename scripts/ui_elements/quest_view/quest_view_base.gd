@@ -7,6 +7,17 @@ class_name QuestView extends Control
 
 var quest : Quest
 
+func _format_completion_reward(reward: Quest.Reward, compact: bool = false) -> String:
+	var parts := PackedStringArray()
+	if reward.money != 0:
+		var money_suffix := "[img=12x12]res://assets/img/icons/coin.png[/img]" if compact else " зол."
+		parts.append(str(reward.money) + money_suffix)
+	if reward.fame != 0:
+		parts.append("%+d изв." % reward.fame if compact else "%+d к известности" % reward.fame)
+	if reward.exp != 0:
+		parts.append("%+d оп." % reward.exp if compact else "%+d к опыту каждого героя" % reward.exp)
+	return ", ".join(parts) if not parts.is_empty() else "нет"
+
 func fill(quest: Quest) -> void:
 	
 	if quest == null:

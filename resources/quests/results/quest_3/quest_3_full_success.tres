@@ -1,11 +1,14 @@
 [gd_resource type="Resource" script_class="QuestResult" format=3 uid="uid://ln021bfp213o"]
 
+[ext_resource type="Script" uid="uid://dj6u556tu1hxw" path="res://scripts/resources/trait.gd" id="1_jrtlw"]
 [ext_resource type="Script" uid="uid://d1nxllvp3tcub" path="res://scripts/resources/quest/quest_result.gd" id="1_result"]
 
 [resource]
 script = ExtResource("1_result")
 id = "quest_3_full_success"
-title = "Подвал очищен"
-description = "Герои победили всех крыс. Писк из подвала больше никому не помешает."
+title = "Крысы уничтожены"
+description = "Герои победили всех крыс. Писк из подвала больше не помешает заказчику."
+requirement_stats = Array[int]([4, 0, 4])
 reward_modifier = 1.0
-base_chance = 2.0
+reward_fame = 2
+reward_exp = 100

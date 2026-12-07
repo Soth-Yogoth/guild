@@ -56,15 +56,18 @@ func _refresh_quest_state() -> void:
 	_on_party_reorganised(QuestManager.current_party)
 
 func _refresh_reward(is_completed: bool) -> void:
-	var amount := quest.get_completion_reward() if is_completed else quest.reward
 	claim_reward_button.visible = is_completed and quest in QuestManager.get_accepted_quests()
-	claim_reward_button.text = "Забрать награду" if amount > 0 else "Завершить"
+	if not is_completed:
+		reward_label.text = "Базовая денежная награда: %d" % quest.reward_money
+		return
+
+	var reward := quest.get_completion_reward()
+	var reward_text := _format_completion_reward(reward)
+	claim_reward_button.text = "Забрать награду" if reward.has_changes() else "Завершить"
 	if quest.reward_claimed:
-		reward_label.text = "Награда получена: %d" % amount
-	elif is_completed:
-		reward_label.text = "Награда: %d" % amount
+		reward_label.text = "Награда получена: " + reward_text
 	else:
-		reward_label.text = "Базовая награда: %d" % amount
+		reward_label.text = "Награда: " + reward_text
 
 func _get_result_description() -> String:
 	if quest.result == null:
