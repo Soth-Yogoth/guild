@@ -5,7 +5,9 @@
 
 [resource]
 script = ExtResource("2_wvk4u")
+title = "Заброшенный город"
 unlock_price = 40000
+required_fame = 500
 difficulty = 3
 travel_time = 5
 metadata/_custom_type_script = "uid://dvqwy84y21jst"

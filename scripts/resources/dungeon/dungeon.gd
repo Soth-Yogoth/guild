@@ -6,6 +6,7 @@ enum Difficulty { LOW = 1, MEDIUM, HIGH }
 
 @export var is_lock: bool = true
 @export var unlock_price: int = 0
+@export var required_fame: int = 0
 
 @export_multiline var description: String
 

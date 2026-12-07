@@ -1,0 +1,5 @@
+[gd_scene format=3 uid="uid://t10fmd8dh0g1"]
+
+[ext_resource type="PackedScene" uid="uid://bxogq5dm1dgpq" path="res://scenes/panels/daily_report/base_report.tscn" id="1_pxnfl"]
+
+[node name="Control" unique_id=1962579150 instance=ExtResource("1_pxnfl")]

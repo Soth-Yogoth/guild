@@ -6,6 +6,7 @@
 [resource]
 script = ExtResource("2_mu3vu")
 unlock_price = 500000
+required_fame = 1000
 difficulty = 3
 travel_time = 7
 metadata/_custom_type_script = "uid://dvqwy84y21jst"

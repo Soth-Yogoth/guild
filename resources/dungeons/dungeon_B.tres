@@ -18,6 +18,7 @@
 script = ExtResource("2_gmwka")
 title = "Проклятый склеп"
 unlock_price = 20000
+required_fame = 200
 guard = "Вампир-зомби"
 difficulty = 2
 travel_time = 3

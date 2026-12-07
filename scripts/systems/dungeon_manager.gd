@@ -6,6 +6,11 @@ signal expedition_finished(dungeon: Dungeon, result: ExpeditionResult)
 signal dungeon_unlocked(dungeon: Dungeon)
 
 const MAX_PARTY_SIZE := 4
+const DUNGEON_A := preload("res://resources/dungeons/dungeon_A.tres")
+const DUNGEON_B := preload("res://resources/dungeons/dungeon_B.tres")
+const DUNGEON_C := preload("res://resources/dungeons/dungeon_C.tres")
+const DUNGEON_D := preload("res://resources/dungeons/dungeon_D.tres")
+const FAME_DUNGEONS: Array[Dungeon] = [DUNGEON_B, DUNGEON_C, DUNGEON_D]
 
 class Expedition:
 	var party: Array[Hero]
@@ -61,11 +66,21 @@ func replace_draft_hero(previous: Hero, replacement: Hero) -> void:
 		return
 	party_changed.emit()
 
+func _ready() -> void:
+	GameState.fame_changed.connect(_unlock_dungeons)
+	_unlock_dungeons(GameState.fame)
+
+func _unlock_dungeons(fame: int) -> void:
+	for dungeon in FAME_DUNGEONS:
+		if dungeon.is_lock and fame >= dungeon.required_fame:
+			dungeon.is_lock = false
+			dungeon_unlocked.emit(dungeon)
+
 func is_open(dungeon: Dungeon) -> bool:
-	return _has_expedition_data(dungeon) and not dungeon.is_lock
+	return dungeon != null and dungeon.travel_time > 0 and not dungeon.is_lock
 
 func can_buy_access(dungeon: Dungeon) -> bool:
-	return _has_expedition_data(dungeon) and dungeon.is_lock and dungeon.unlock_price >= 0
+	return dungeon != null and dungeon.travel_time > 0 and dungeon.is_lock and dungeon.unlock_price >= 0
 
 func buy_access(dungeon: Dungeon) -> bool:
 	if not can_buy_access(dungeon) or GameState.gold < dungeon.unlock_price:
@@ -74,9 +89,6 @@ func buy_access(dungeon: Dungeon) -> bool:
 	GameState.gold -= dungeon.unlock_price
 	dungeon_unlocked.emit(dungeon)
 	return true
-
-func _has_expedition_data(dungeon: Dungeon) -> bool:
-	return dungeon != null and dungeon.travel_time > 0 and not dungeon.loot_counts_by_rarity.is_empty()
 
 func can_start_expedition(dungeon: Dungeon) -> bool:
 	return is_open(dungeon) and dungeon not in _expeditions and not _draft_party.is_empty()
