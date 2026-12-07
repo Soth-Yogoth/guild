@@ -1,0 +1,40 @@
+[gd_scene format=3 uid="uid://6omo01k8ajif"]
+
+[ext_resource type="Texture2D" uid="uid://c3c6py2iu631i" path="res://assets/img/icons/fatique_full.png" id="1_pchlk"]
+[ext_resource type="Script" uid="uid://cwdxs42rgib7f" path="res://scripts/ui_elements/hero_fatique.gd" id="1_w48w5"]
+[ext_resource type="Texture2D" uid="uid://ds3bx1gds78a3" path="res://assets/img/icons/fatique_half.png" id="2_esuyd"]
+
+[node name="FatiqueIndicator" type="Control" unique_id=920354661]
+layout_mode = 3
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+size_flags_horizontal = 3
+size_flags_vertical = 3
+script = ExtResource("1_w48w5")
+
+[node name="HalfFatiqueIcon" type="TextureRect" parent="." unique_id=723980519]
+unique_name_in_owner = true
+texture_filter = 1
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+tooltip_text = "Усталость ( x {degree}): характеристики героя снижены на 50%. Чтобы снять 1 ед. усталости, восстановите энергию героя. Чтобы снять усталость полностью, восстановите энергию полностью."
+texture = ExtResource("2_esuyd")
+stretch_mode = 2
+
+[node name="FullFatiqueIcon" type="TextureRect" parent="." unique_id=703499123]
+unique_name_in_owner = true
+texture_filter = 1
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+tooltip_text = "Хроническая усталость: характеристики героя снижены на 100%. Чтобы снять эффект, восстановите энергию героя полностью."
+texture = ExtResource("1_pchlk")
+stretch_mode = 2

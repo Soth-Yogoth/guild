@@ -14,16 +14,34 @@ var name: String = "nobody"
 var communication: int = 0
 var pace: int = 0
 
-#STATS
 var hp_max: int 
 var hp_current: int :
 	set(value):
 		hp_current = value
 		stats_changed.emit()
 
+var fatique := FATIQUE.NO
+
+enum FATIQUE
+{
+	NO = 0,
+	LOW = 1,
+	HALF = 2,
+	HIGH = 3,
+	FULL = 4
+}
+
 var energy: int = MAX_ENERGY:
 	set(value):
 		energy = clampi(value, 0, MAX_ENERGY)
+		
+		if energy == 0 and not fatique == FATIQUE.FULL :
+			fatique = (fatique + 1) as FATIQUE 
+		elif not fatique == FATIQUE.FULL and not fatique == FATIQUE.NO:
+			fatique = (fatique - 1) as FATIQUE 
+		if energy == 8:
+			fatique = FATIQUE.NO 
+		
 		stats_changed.emit()
 
 var level: int = 1
@@ -37,20 +55,39 @@ var exp: int = 0:
 			level_up()
 		stats_changed.emit()
 
+#STATS
 var atk: int :
 	set(value):
 		atk = value
 		stats_changed.emit()
+		
+	get: 
+		match fatique:
+			FATIQUE.NO: return atk
+			FATIQUE.FULL: return 0
+			_: return atk / 2
 		
 var intellect: int :
 	set(value):
 		intellect = value
 		stats_changed.emit()
 		
+	get: 
+		match fatique:
+			FATIQUE.NO: return intellect
+			FATIQUE.FULL: return 0
+			_: return intellect / 2
+		
 var luck: int :
 	set(value):
 		luck = value
 		stats_changed.emit()
+		
+	get: 
+		match fatique:
+			FATIQUE.NO: return luck
+			FATIQUE.FULL: return 0
+			_: return luck / 2
 
 #TRAITS
 var traits : Array[Trait]
@@ -73,12 +110,9 @@ func level_up() -> void:
 	for i in level:
 		
 		match randi_range(0, 2):
-			0:
-				atk += 1
-			1:
-				intellect += 1
-			2:
-				luck += 1
+			0: atk += 1
+			1: intellect += 1
+			2: luck += 1
 	
 	if (level % 3 == 0):
 		

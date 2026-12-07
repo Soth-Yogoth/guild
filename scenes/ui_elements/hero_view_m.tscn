@@ -8,6 +8,7 @@
 [ext_resource type="Texture2D" uid="uid://beeo4h7mvcxh0" path="res://assets/img/icons/power_icon_b.png" id="6_x3f0s"]
 [ext_resource type="Texture2D" uid="uid://da5us377tv7tt" path="res://assets/img/progress_bar/segments/progress_bar_blue.png" id="7_thujb"]
 [ext_resource type="Script" uid="uid://b6i20ivqmsqne" path="res://scripts/ui_elements/hero_view/hero_roster_card.gd" id="8_card"]
+[ext_resource type="PackedScene" uid="uid://6omo01k8ajif" path="res://scenes/ui_elements/hero_fatique.tscn" id="9_h26f2"]
 
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_asl68"]
 texture = ExtResource("1_3i7vl")
@@ -109,6 +110,10 @@ value = 8.0
 nine_patch_stretch = true
 texture_under = ExtResource("4_h3jv8")
 texture_progress = ExtResource("7_thujb")
+
+[node name="FatiqueIndicator" parent="MarginContainer/HBoxContainer/VBoxContainer/VBoxContainer/Energy" unique_id=920354661 instance=ExtResource("9_h26f2")]
+unique_name_in_owner = true
+layout_mode = 2
 
 [node name="Stats" type="RichTextLabel" parent="MarginContainer/HBoxContainer/VBoxContainer/VBoxContainer" unique_id=739527744]
 unique_name_in_owner = true

@@ -10,6 +10,7 @@ const DRAG_PREVIEW_PATH := "res://assets/img/hidden_object.png"
 @onready var stats: RichTextLabel = %Stats
 @onready var hero_status: RichTextLabel = %HeroStatus
 @onready var portrait: TextureRect = %Portrait
+@onready var fatique_inicator: FatiqueIndicator = %FatiqueIndicator
 
 var hero: Hero
 var _selectable := false
@@ -39,6 +40,7 @@ func show_status(status: String) -> void:
 	hero_status.show()
 
 func _refresh_stats() -> void:
+	
 	health_bar.max_value = maxi(1, hero.hp_max)
 	health_bar.value = hero.hp_current
 	energy_bar.value = hero.energy
@@ -46,6 +48,11 @@ func _refresh_stats() -> void:
 		+ "[img=24x24]res://assets/img/icons/brain.png[/img]: %d  "
 		+ "[img=24x24]res://assets/img/icons/clover.png[/img]: %d") \
 		% [hero.atk, hero.intellect, hero.luck]
+	
+	match hero.fatique:
+		Hero.FATIQUE.NO: fatique_inicator.hide_fatique()
+		Hero.FATIQUE.FULL: fatique_inicator.show_fatique_full()
+		_: fatique_inicator.show_fatique(hero.fatique)
 
 func _gui_input(event: InputEvent) -> void:
 	if not _selectable or hero == null:
